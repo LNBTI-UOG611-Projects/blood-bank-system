@@ -1,0 +1,63 @@
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK MANAGER
+Dashboard
+Inventory
+Hospital requests
+Unit transfers
+Camps
+Reports
+S. Gunawardena
+Log out
+SG
+Hospital requests
+Approve or reject requests from hospitals
+Pending (7)
+Approved
+Issued
+Rejected
+Pending requests
+REQUEST
+HOSPITAL
+Colombo 
+South TH
+REQ-1046
+Lady 
+Ridgeway
+REQ-1045
+Colombo 
+North TH
+REQ-1044
+GROUP
+O- RBC
+A+ PLT
+B+ RBC
+QTY
+2
+4
+1
+URGENCY
+Emergency
+Routine
+Routine
+Search…
+SG
+S. Gunawardena
+REQ-1046
+Hospital
+Ward
+Patient ref
+Requested
+Needed by
+In stock
+Reason (if rejecting)
+Optional
+Emergency
+Colombo South TH
+Ward 12 · Surgical
+CSTH-2026-04812
+O- red cells × 2
+12 Nov, 2:00 PM
+4 units
+Approve
+Reject

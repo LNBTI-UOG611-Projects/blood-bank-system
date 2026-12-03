@@ -1,0 +1,53 @@
+BBDMS
+Blood Bank & Donor System
+MEDICAL OFFICER IN-CHARGE
+Dashboard
+Donor records
+Approve camps
+Call-up campaigns
+Find eligible donors
+Dr. R. Fernando
+Log out
+RF
+Medical Officer dashboard
+National Blood Centre, Narahenpita
+Search…
+RF
+Dr. R. Fernando
+Camps to approve
+3
+Waiting for review
+Low stock groups
+2
+O- and AB-
+Call-ups this month
+4
+186 donors replied
+Active donors
+3,820
+Opted in to SMS
+O- stock is below the minimum
+6 units left. Start a call-up to reach eligible donors.
+Start call-up
+Camps waiting for approval
+VENUE
+DATE
+Town Hall, 
+Colombo 07
+22 Nov
+Kelaniya Temple 
+Hall
+29 Nov
+EXPECTED
+150
+90
+Review
+Review
+Low stock
+O-
+6 units
+Low
+AB-
+3 units
+Low
+Find eligible donors

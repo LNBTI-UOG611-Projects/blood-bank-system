@@ -1,0 +1,78 @@
+BBDMS
+Blood Bank & Donor System
+HOSPITAL REQUESTER
+Dashboard
+New request
+My requests
+Blood stock
+Profile
+Dr. N. Perera
+Log out
+NP
+My requests
+Track every request from submission to issue
+Search…
+NP
+Dr. N. Perera
+Open requests
+3
+Waiting for approval
+Approved
+2
+Being prepared
+Issued this month
+14
+Units received
+Rejected
+1
+See reason
+All requests
+REQUEST
+REQ-1046
+REQ-1042
+REQ-1038
+REQ-1031
+DATE
+10 Nov
+09 Nov
+07 Nov
+05 Nov
+GROUP
+O-
+A+
+B+
+AB-
+COMPONENT
+Red cells
+Platelets
+Red cells
+Plasma
+QTY
+2
+4
+1
+2
+All
+Open
+Issued
+Rejected
+URGENCY
+STATUS
+Emergency
+Pending
+Routine
+Approved
+Routine
+Issued
+Emergency
+Rejected
+REQ-1042 · progress
+A+ platelets × 4 for Ward 12
+Submitted
+✓
+✓
+Approved
+3
+Issued
+4
+Received

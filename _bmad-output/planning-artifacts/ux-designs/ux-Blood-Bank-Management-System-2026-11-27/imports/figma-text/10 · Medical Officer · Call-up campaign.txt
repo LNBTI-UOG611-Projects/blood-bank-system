@@ -1,0 +1,87 @@
+BBDMS
+Blood Bank & Donor System
+MEDICAL OFFICER IN-CHARGE
+Dashboard
+Donor records
+Approve camps
+Call-up campaigns
+Find eligible donors
+Dr. R. Fernando
+Log out
+RF
+SMS call-up campaign
+Find eligible donors and ask them to come in
+Search…
+RF
+Dr. R. Fernando
+O- stock is below the minimum
+6 units left at National Blood Centre. The minimum level is 20 units.
+Eligible donors
+48 donors match and have opted in to SMS
+Blood group
+District
+O-
+▾
+Colombo
+▾
+✓
+DONOR
+GROUP
+DISTRICT
+Nimal 
+Perera
+O-
+Colombo
+✓
+Dilini 
+Jayasinghe
+O-
+Dehiwala
+✓
+Tharindu 
+Fernando
+Maharag
+ama
+O-
+✓
+Ishara 
+Bandara
+O-
+Colombo
+Last donation before
+10 Jul 2026
+LAST 
+DONATION
+PHONE
+12 Jun 
+2026
+077 ••• 
+4521
+03 May 
+2026
+071 ••• 
+8830
+20 Apr 
+2026
+076 ••• 
+1192
+28 Mar 
+2026
+070 ••• 
+6604
+Compose SMS
+Campaign name
+O- shortage · Nov 2026
+Message
+Urgent: O- blood is needed at National Blood 
+Centre, Narahenpita. Please visit before 15 Nov. 
+Reply YES to confirm.
+SMS PREVIEW
+Urgent: O- blood is needed at National Blood 
+Centre, Narahenpita. Please visit before 15 
+Nov. Reply YES to confirm.
+Recipients
+47 selected
+Gateway
+Simulated
+Send SMS call-up

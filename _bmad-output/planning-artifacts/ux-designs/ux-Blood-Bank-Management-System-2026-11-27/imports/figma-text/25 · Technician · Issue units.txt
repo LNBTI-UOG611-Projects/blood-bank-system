@@ -1,0 +1,45 @@
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK TECHNICIAN
+Dashboard
+Pre-check & donation
+Blood units
+Issue units
+Deferrals
+Sachini Dias
+Log out
+SD
+Issue units
+Fulfil approved hospital requests
+Approved requests
+REQUEST
+HOSPITAL
+Colombo 
+South TH
+REQ-1042
+Lady 
+Ridgeway
+REQ-1040
+GROUP
+A+ platelets
+O+ red cells
+QTY
+4
+2
+Select
+Select
+Search…
+SD
+Sachini Dias
+Issue for REQ-1042
+A+ platelets × 4 · Ward 12
+BU-2026-1101 · exp 16 Nov
+✓
+BU-2026-1104 · exp 16 Nov
+✓
+BU-2026-1110 · exp 17 Nov
+✓
+BU-2026-1115 · exp 18 Nov
+✓
+Units that expire first are picked first.
+Issue 4 units

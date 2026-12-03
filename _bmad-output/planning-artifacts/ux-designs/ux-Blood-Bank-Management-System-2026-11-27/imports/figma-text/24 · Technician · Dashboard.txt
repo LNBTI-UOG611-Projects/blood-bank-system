@@ -1,0 +1,63 @@
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK TECHNICIAN
+Dashboard
+Pre-check & donation
+Blood units
+Issue units
+Deferrals
+Sachini Dias
+Log out
+SD
+Technician dashboard
+Town Hall camp, Colombo 07 · Today
+Search…
+Today's appointments
+42
+Pre-registered donors
+Checked in
+18
+Waiting for pre-check
+Collected
+15
+Units created
+Today's queue
+TIME
+09:30
+09:45
+10:00
+09:15
+DONOR
+Kasuni Silva
+Nimal Perera
+Dilini 
+Jayasinghe
+Tharindu 
+Fernando
+GROUP
+O+
+A+
+B-
+O-
+STATUS
+Checked in
+Checked in
+Waiting
+Donated
+Start pre-check
+Start pre-check
+Start pre-check
+View
+SD
+Sachini Dias
+Deferred
+3
+Recorded with reason
+Pending tasks
+34 units waiting for screening
+Update results in Blood units.
+9 units expiring in 7 days
+Issue these first.
+1 approved request to issue
+REQ-1042 · A+ platelets × 4
+Open blood units

@@ -1,0 +1,37 @@
+BBDMS
+Blood Bank & Donor System
+HOSPITAL REQUESTER
+Dashboard
+New request
+My requests
+Blood stock
+Profile
+Dr. N. Perera
+Log out
+NP
+Hospital profile
+Details used on every blood request
+Search…
+Hospital details
+Hospital name
+Colombo South Teaching Hospital
+District
+Phone
+Colombo
+▾
+011 XXX XXXX
+Address
+Kalubowila, Dehiwala
+Save changes
+NP
+Dr. N. Perera
+Requester account
+Name
+Dr. N. Perera
+Ward
+Ward 12 · Surgical
+Username
+csth_ward12
+Status
+Active
+Change password

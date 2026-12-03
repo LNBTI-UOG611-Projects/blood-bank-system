@@ -1,0 +1,45 @@
+BBDMS
+Blood Bank & Donor System
+CAMP MANAGER
+Dashboard
+Plan camp
+Registrations
+Camp SMS
+Camp outcomes
+Sponsors
+Amal Wickrama
+Log out
+AW
+Camp SMS notice
+Tell donors in the district about your camp
+Search…
+Compose notice
+Camp
+Send to
+Kelaniya Temple Hall · 29 Nov
+▾
+Opted-in donors in Gampaha
+▾
+Message
+Blood donation camp at Kelaniya Temple Hall on Sat 29 Nov, 8:30 AM to 3:00 
+PM. Pre-register on BBDMS or reply YES.
+Recipients
+Gateway
+612 donors
+Simulated
+Send camp notice
+Schedule
+AW
+Amal Wickrama
+Sent notices
+CAMP
+Gampaha · 18 
+Oct
+Panadura · 06 
+Dec
+SENT
+11 Oct
+Scheduled
+DELIVERED
+588 / 600
+—

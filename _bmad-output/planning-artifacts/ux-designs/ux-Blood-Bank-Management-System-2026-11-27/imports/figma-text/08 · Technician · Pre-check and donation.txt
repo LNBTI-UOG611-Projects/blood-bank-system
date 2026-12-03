@@ -1,0 +1,56 @@
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK TECHNICIAN
+Dashboard
+Pre-check & donation
+Blood units
+Issue units
+Deferrals
+Sachini Dias
+Log out
+SD
+Pre-check and record donation
+Town Hall camp, Colombo 07 · 22 Nov 2026
+KS
+Kasuni Silva
+Blood group O+
+Donor ID
+DN-00218
+Age
+27 years
+Last donation
+02 Aug 2026
+Appointment
+09:30 · pre-registered
+Consent
+Given
+SMS opt-in
+Yes
+Eligible by interval
+More than 4 months since last 
+donation.
+Search…
+SD
+Sachini Dias
+Pre-check
+Record the checks before collecting blood
+Weight (kg)
+Haemoglobin (g/dL)
+58
+13.2
+Meets the minimum criteria
+Weight at least 50 kg and haemoglobin at least 12.5 g/dL.
+Pre-check outcome
+Pass
+Defer
+Donation details
+Volume (ml)
+Bag / unit ID
+Collected at
+450
+BU-2026-1187
+Town Hall camp
+▾
+If deferred, choose a category and end date. The donor record is updated automatically.
+Save donation and create unit
+Cancel

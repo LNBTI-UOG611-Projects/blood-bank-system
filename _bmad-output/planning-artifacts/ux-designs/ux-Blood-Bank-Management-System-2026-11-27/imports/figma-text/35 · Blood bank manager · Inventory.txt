@@ -1,0 +1,89 @@
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK MANAGER
+Dashboard
+Inventory
+Hospital requests
+Unit transfers
+Camps
+Reports
+S. Gunawardena
+Log out
+SG
+Inventory
+Units by blood group and component
+Search…
+Total units
+412
+All components
+Red cells
+236
+42-day shelf life
+Platelets
+64
+Short shelf life
+Stock by group and component
+GROUP
+RED CELLS
+PLATELETS
+A+
+58
+14
+A-
+10
+3
+B+
+50
+12
+O+
+72
+18
+O-
+4
+1
+AB-
+2
+0
+PLASMA
+24
+5
+22
+31
+1
+1
+TOTAL
+96
+18
+84
+121
+6
+3
+Export
+LEVEL
+OK
+Watch
+OK
+OK
+Low
+Low
+SG
+S. Gunawardena
+Plasma
+112
+Frozen
+Expiring soon
+UNIT
+BU-2026-1
+142
+BU-2026-1
+120
+BU-2026-1
+096
+GROUP
+A-
+B+
+AB-
+EXPIRY
+18 Nov
+14 Nov
+16 Nov

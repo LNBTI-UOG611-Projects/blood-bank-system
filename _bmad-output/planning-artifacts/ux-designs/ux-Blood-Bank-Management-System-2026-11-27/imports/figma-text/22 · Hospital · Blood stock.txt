@@ -1,0 +1,64 @@
+BBDMS
+Blood Bank & Donor System
+HOSPITAL REQUESTER
+Dashboard
+New request
+My requests
+Blood stock
+Profile
+Dr. N. Perera
+Log out
+NP
+Blood stock
+See what is available before you request
+Blood bank
+National Blood Centre, Narahenpita
+▾
+Component
+Red cells
+▾
+Updated
+10 minutes ago
+Search…
+NP
+Dr. N. Perera
+Available units
+A+
+OK
+42 units
+A-
+8 units
+Watch
+B+
+36 units
+OK
+B-
+5 units
+Low
+Other blood banks
+O- red cells
+BLOOD BANK
+UNITS
+Kandy
+14
+Galle
+9
+Kurunegala
+3
+Request blood
+LEVEL
+OK
+Watch
+Low
+O+
+51 units
+OK
+O-
+6 units
+Low
+AB+
+14 units
+OK
+AB-
+3 units
+Low

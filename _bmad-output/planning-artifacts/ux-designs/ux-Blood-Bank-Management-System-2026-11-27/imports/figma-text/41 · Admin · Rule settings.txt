@@ -1,0 +1,41 @@
+BBDMS
+Blood Bank & Donor System
+ADMIN
+Users
+Banks & hospitals
+Rule settings
+Audit log
+System Admin
+Log out
+SA
+Rule settings
+Values used for eligibility and alerts
+Search…
+Users
+Banks & hospitals
+Rule settings
+Audit log
+Eligibility and alerts
+Minimum interval between donations (months)
+4
+Minimum weight (kg)
+50
+Expiry alert window (days)
+7
+Minimum haemoglobin (g/dL)
+12.5
+Minimum age (years)
+18
+Low stock level (units)
+20
+Save settings
+Reset
+SA
+System Admin
+Change history
+SETTING
+Low stock level → 20
+Expiry alert → 7 days
+CHANGED
+02 Nov
+15 Oct

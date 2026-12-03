@@ -1,0 +1,103 @@
+BBDMS
+Blood Bank & Donor System
+Dashboard
+National Blood Centre, Narahenpita · Today
+Search…
+SG
+S. Gunawardena
+BLOOD BANK MANAGER
+Dashboard
+Inventory
+Hospital requests
+Unit transfers
+Camps
+Reports
+Total units
+412
+Across all components
+Stock by blood group
+A+
+A-
+OK
+96 units
+18 units
+Watch
+B+
+84 units
+OK
+Generate report
+B-
+Watch
+11 units
+O+
+121 units
+OK
+O-
+6 units
+Low
+AB+
+33 units
+OK
+AB-
+3 units
+Low
+Pending requests
+7
+2 emergency
+Expiring in 7 days
+9
+Issue these first
+Alerts
+O- below minimum
+6 units left, minimum is 20
+3 AB- units expire in 2 days
+Issue or transfer them soon
+Camp waiting for approval
+Town Hall, Colombo 07 · 22 Nov
+Donations this month
+186
++12% on last month
+SG
+S. Gunawardena
+Log out
+Pending hospital requests
+HOSPITAL
+GROUP
+Colombo 
+South 
+Teaching 
+Hospital
+O-
+Lady 
+Ridgeway 
+Hospital
+A+
+Colombo 
+North 
+Teaching 
+Hospital
+B+
+QTY
+2
+4
+1
+URGENCY
+Emergency
+Routine
+Routine
+ACTION
+Approve
+Approve
+Approve
+Unit transfers
+TO
+Kandy Blood 
+Bank
+Galle Blood 
+Bank
+UNITS
+O+ × 10
+A- × 4
+ACTION
+Approve
+Approve

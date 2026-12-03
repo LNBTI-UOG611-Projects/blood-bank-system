@@ -1,0 +1,58 @@
+BBDMS
+Blood Bank & Donor System
+ADMIN
+Users
+Banks & hospitals
+Rule settings
+Audit log
+System Admin
+Log out
+SA
+Banks and hospitals
+Places that use the system
+Users
+Banks & hospitals
+Rule settings
+Audit log
+Blood banks
+5 registered
+NAME
+National Blood 
+Centre
+Kandy Blood Bank
+Galle Blood Bank
+Kurunegala Blood 
+Bank
+TYPE
+Central
+Regional
+Regional
+Regional
+DISTRICT
+Colombo
+Kandy
+Galle
+Kurunegala
+Search…
+SA
+System Admin
++ Add new
+Hospitals
+18 registered
+NAME
+Colombo South TH
+Lady Ridgeway 
+Hospital
+Colombo North TH
+Teaching Hospital 
+Kandy
+DISTRICT
+Colombo
+Colombo
+Gampaha
+Kandy
+USERS
+4
+3
+3
+5

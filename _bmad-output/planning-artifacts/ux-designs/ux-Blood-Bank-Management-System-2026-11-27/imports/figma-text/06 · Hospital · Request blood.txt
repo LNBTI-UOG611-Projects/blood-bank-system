@@ -1,0 +1,69 @@
+BBDMS
+Blood Bank & Donor System
+HOSPITAL REQUESTER
+Dashboard
+New request
+My requests
+Blood stock
+Profile
+Dr. N. Perera
+Log out
+NP
+New blood request
+Colombo South Teaching Hospital
+Request details
+Fields marked * are required
+Blood bank *
+Ward *
+National Blood Centre, 
+Narahenpita
+▾
+Ward 12 · Surgical
+Patient reference code *
+Needed by *
+CSTH-2026-04812
+12 Nov 2026, 2:00 PM
+Blood group *
+Component *
+Quantity (units) *
+O-
+▾
+Red cells
+▾
+2
+Urgency
+Emergency
+Routine
+Emergency requests are shown first
+The blood bank manager is alerted straight away.
+Submit request
+Cancel
+Search…
+NP
+Dr. N. Perera
+Stock at National Blood Centre
+Units available now
+A+
+A-
+OK
+42 units
+8 units
+Watch
+B+
+36 units
+OK
+B-
+5 units
+Low
+O+
+51 units
+OK
+O-
+6 units
+Low
+AB+
+14 units
+OK
+AB-
+3 units
+Low

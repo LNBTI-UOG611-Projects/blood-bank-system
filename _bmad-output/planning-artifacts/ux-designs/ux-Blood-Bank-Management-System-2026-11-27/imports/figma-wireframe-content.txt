@@ -1,0 +1,2798 @@
+
+
+===== 00 · Landing page =====
+BBDMS
+Blood Bank & Donor System
+How it works
+Upcoming camps
+For hospitals
+Sponsors
+Contact
+Log in
+Become a donor
+Sri Lanka · Blood donation network
+Give blood. Save lives.
+We make it simple.
+Register as a donor, find a camp near you and get an SMS when your blood group 
+is needed. Hospitals request blood, and blood banks track every unit from 
+donation to patient.
+Register as a donor
+Find a camp near you
+8
+SMS
+24/7
+blood groups tracked
+camp and call-up alerts
+hospital requests
+Live blood stock
+A+
+A-
+OK
+Watch
+96 units
+18 units
+B+
+84 units
+OK
+Updated 10 min ago
+B-
+Watch
+11 units
+O+
+121 units
+OK
+O-
+6 units
+Low
+AB+
+33 units
+OK
+AB-
+3 units
+Low
+O- donors are urgently needed
+Find a camp or visit National Blood Centre this week.
+1 donation
+can help up to 3 patients
+450 ml
+collected in one donation
+4 months
+between whole-blood donations
+About 10 min
+for the donation itself
+How blood donation works
+Four simple steps from sign-up to saving a life
+1
+Register once
+Create a donor account with your 
+blood group and district.
+2
+Pre-register for a camp
+Pick a nearby camp and a time slot 
+that suits you.
+3
+Quick health check
+Staff check your weight and 
+haemoglobin before you donate.
+4
+Donate and get updates
+We record each donation and tell you 
+when you can give again.
+Upcoming donation camps
+Pre-register now and skip the queue on the day
+View all camps
+Town Hall, Colombo 07
+Colombo · 8:30 AM – 3:00 PM
+Sponsored by
+Lanka Foods (Pvt) Ltd
+Availability
+42 slots left
+22
+NOV
+University of Colombo
+Colombo · 9:00 AM – 2:00 PM
+Sponsored by
+City Print House
+Availability
+12 slots left
+29
+NOV
+Gampaha Sports Complex
+Gampaha · 8:00 AM – 1:00 PM
+Sponsored by
+Gampaha Traders
+Availability
+60 slots left
+06
+DEC
+Pre-register
+Pre-register
+Pre-register
+One system for everyone
+Each role gets the screens it needs, nothing more
+Donors
+Register, pre-register for camps, see 
+your history and choose your SMS 
+alerts.
+Hospitals
+Request blood by group and 
+component, and follow each request 
+until it is issued.
+Camps and sponsors
+Plan camps, get approval, notify 
+donors and bring in sponsors for food 
+and publicity.
+Blood bank staff
+Screen donors, register and test 
+units, manage stock and approve 
+requests.
+Your blood group may be needed today.
+It takes two minutes to register as a donor.
+Register as a donor
+I am a hospital
+A student project for blood banks in Sri Lanka.
+© 2026 BBDMS · Sample prototype
+BBDMS
+Blood Bank & Donor System
+Donors
+Register
+Find a camp
+My donations
+Partners
+Hospitals
+Sponsors
+Camp managers
+Help
+Eligibility rules
+Contact us
+Privacy
+
+
+
+===== 01 · Login =====
+BBDMS
+Blood Bank & Donor System
+Every drop counts.
+Manage donors, camps, testing and blood stock in 
+one place, so the right blood reaches the right patient 
+on time.
+8
+24/7
+SMS
+Blood groups 
+tracked
+Hospital 
+requests
+Camp alerts
+Sri Lankan blood bank network · Sample prototype
+Welcome back
+Log in to continue to your dashboard.
+Username or email
+name@email.com
+Password
+••••••••
+Show
+Remember me
+Forgot password?
+Log in
+New donor? Create an account
+One login for every role
+You will be taken to the dashboard for your role.
+DEMO · OPEN AS ROLE
+Donor
+Sponsor
+Hospital
+Medical Officer
+Camp manager
+Manager
+Technician
+Admin
+
+
+
+===== 02 · Donor · Register =====
+BBDMS
+Blood Bank & Donor System
+Become a blood 
+donor.
+One donation can help up to three patients. Register 
+once, and we will let you know when a camp is near 
+you.
+8
+24/7
+SMS
+Blood groups 
+tracked
+Hospital 
+requests
+Camp alerts
+Sri Lankan blood bank network · Sample prototype
+✓
+Account
+2
+Personal details
+Tell us about yourself
+This helps us check your eligibility and match you to camps.
+Full name
+Kasuni Silva
+Date of birth
+Sex
+14 / 03 / 1999
+Female
+▾
+Blood group
+Mobile number
+O+
+▾
+077 123 4567
+District
+Colombo
+▾
+✓
+I consent to my details being stored for donation records
+✓
+Send me SMS alerts about camps and urgent call-ups
+Back
+Create donor account
+
+
+
+===== 03 · Donor · Upcoming camps =====
+BBDMS
+Blood Bank & Donor System
+DONOR
+Dashboard
+Upcoming camps
+My donations
+SMS preferences
+Profile
+Kasuni Silva
+Log out
+KS
+Upcoming camps
+Find a donation camp near you and pre-register
+Search…
+KS
+Kasuni Silva
+You are eligible to donate
+Your last donation was on 02 Aug 2026. You can donate again from 02 Dec 2026.
+View my donations
+Urgent call-up
+O+ donors are needed at National Blood Centre, Narahenpita before 15 Nov.
+I can donate
+Not now
+Camps near you
+8 camps in the next 30 days
+District
+From
+Search
+Colombo
+▾
+10 Nov 2026
+Venue or organiser
+DATE
+VENUE
+DISTRICT
+SLOTS
+Town Hall, 
+Colombo 07
+22 Nov
+Colombo
+Pre-register
+42 left
+University of 
+Colombo
+29 Nov
+Colombo
+Pre-register
+12 left
+Gampaha 
+Sports 
+Complex
+06 Dec
+Gampaha
+60 left
+Moratuwa 
+Town Hall
+13 Dec
+Colombo
+Registered
+Selected camp
+Venue
+Town Hall, Colombo 07
+Date
+Sat, 22 Nov 2026
+Time
+8:30 AM – 3:00 PM
+Organiser
+Colombo Youth Volunteers
+Sponsor
+Lanka Foods (Pvt) Ltd
+Pick a time slot
+9:00
+10:30
+12:00
+1:30
+Confirm pre-registration
+We will send you an SMS reminder the day before.
+Pre-register
+View
+
+
+
+===== 04 · Donor · Donation history and SMS =====
+BBDMS
+Blood Bank & Donor System
+DONOR
+Dashboard
+Upcoming camps
+My donations
+SMS preferences
+Profile
+Kasuni Silva
+Log out
+KS
+My donations
+Your donation record, deferrals and SMS settings
+Search…
+KS
+Kasuni Silva
+Total donations
+6
+Since 2022
+Volume donated
+2.7 L
+About 18 patients helped
+Last donation
+02 Aug 2026
+National Blood Centre
+Next eligible
+02 Dec 2026
+In 22 days
+Donation history
+DATE
+02 Aug 2026
+18 Mar 2026
+10 Oct 2025
+02 Jun 2025
+PLACE
+National Blood 
+Centre
+Town Hall camp, 
+Colombo 07
+University of 
+Colombo camp
+National Blood 
+Centre
+VOLUME
+450 ml
+450 ml
+—
+450 ml
+OUTCOME
+Completed
+Completed
+Deferred
+Completed
+SMS preferences
+Choose which messages you receive
+Camp notifications
+When a camp is planned in your district
+Urgent call-ups
+When your blood group is needed
+Appointment reminders
+One day before your camp slot
+Mobile number
+077 123 4567
+Save preferences
+Deferrals
+Temporary reasons you could not donate
+Low haemoglobin · 10 Oct 2025
+Deferred until 10 Jan 2026. This has now ended.
+
+
+
+===== 05 · Sponsor · Offer sponsorship =====
+BBDMS
+Blood Bank & Donor System
+SPONSOR
+Dashboard
+Offer sponsorship
+My sponsorships
+Upcoming camps
+Organisation profile
+Lanka Foods
+Log out
+LF
+Offer sponsorship
+Support a donation camp with publicity, food or other help
+Camps supported
+9
+Since 2025
+Pending offers
+1
+Waiting for camp manager
+Offer support for a camp
+Your offer goes to the camp manager for confirmation.
+Camp
+Town Hall, Colombo 07 · 22 Nov 2026
+▾
+Support type
+Estimated value (LKR)
+Refreshments for donors
+▾
+50,000
+Description
+Free breakfast and drinks for around 150 donors and volunteers.
+✓
+Show our organisation name on camp posters and SMS
+Save draft
+Submit offer
+Search…
+LF
+Lanka Foods
+Donors reached
+1,240
+Across supported camps
+My sponsorships
+CAMP
+SUPPORT
+Town Hall · 22 
+Nov
+Refreshments
+Kelaniya · 08 
+Nov
+Publicity
+Gampaha · 18 
+Oct
+Refreshments
+STATUS
+Pending
+Confirmed
+Completed
+
+
+
+===== 06 · Hospital · Request blood =====
+BBDMS
+Blood Bank & Donor System
+HOSPITAL REQUESTER
+Dashboard
+New request
+My requests
+Blood stock
+Profile
+Dr. N. Perera
+Log out
+NP
+New blood request
+Colombo South Teaching Hospital
+Request details
+Fields marked * are required
+Blood bank *
+Ward *
+National Blood Centre, 
+Narahenpita
+▾
+Ward 12 · Surgical
+Patient reference code *
+Needed by *
+CSTH-2026-04812
+12 Nov 2026, 2:00 PM
+Blood group *
+Component *
+Quantity (units) *
+O-
+▾
+Red cells
+▾
+2
+Urgency
+Emergency
+Routine
+Emergency requests are shown first
+The blood bank manager is alerted straight away.
+Submit request
+Cancel
+Search…
+NP
+Dr. N. Perera
+Stock at National Blood Centre
+Units available now
+A+
+A-
+OK
+42 units
+8 units
+Watch
+B+
+36 units
+OK
+B-
+5 units
+Low
+O+
+51 units
+OK
+O-
+6 units
+Low
+AB+
+14 units
+OK
+AB-
+3 units
+Low
+
+
+
+===== 07 · Hospital · Track requests =====
+BBDMS
+Blood Bank & Donor System
+HOSPITAL REQUESTER
+Dashboard
+New request
+My requests
+Blood stock
+Profile
+Dr. N. Perera
+Log out
+NP
+My requests
+Track every request from submission to issue
+Search…
+NP
+Dr. N. Perera
+Open requests
+3
+Waiting for approval
+Approved
+2
+Being prepared
+Issued this month
+14
+Units received
+Rejected
+1
+See reason
+All requests
+REQUEST
+REQ-1046
+REQ-1042
+REQ-1038
+REQ-1031
+DATE
+10 Nov
+09 Nov
+07 Nov
+05 Nov
+GROUP
+O-
+A+
+B+
+AB-
+COMPONENT
+Red cells
+Platelets
+Red cells
+Plasma
+QTY
+2
+4
+1
+2
+All
+Open
+Issued
+Rejected
+URGENCY
+STATUS
+Emergency
+Pending
+Routine
+Approved
+Routine
+Issued
+Emergency
+Rejected
+REQ-1042 · progress
+A+ platelets × 4 for Ward 12
+Submitted
+✓
+✓
+Approved
+3
+Issued
+4
+Received
+
+
+
+===== 08 · Technician · Pre-check and donation =====
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK TECHNICIAN
+Dashboard
+Pre-check & donation
+Blood units
+Issue units
+Deferrals
+Sachini Dias
+Log out
+SD
+Pre-check and record donation
+Town Hall camp, Colombo 07 · 22 Nov 2026
+KS
+Kasuni Silva
+Blood group O+
+Donor ID
+DN-00218
+Age
+27 years
+Last donation
+02 Aug 2026
+Appointment
+09:30 · pre-registered
+Consent
+Given
+SMS opt-in
+Yes
+Eligible by interval
+More than 4 months since last 
+donation.
+Search…
+SD
+Sachini Dias
+Pre-check
+Record the checks before collecting blood
+Weight (kg)
+Haemoglobin (g/dL)
+58
+13.2
+Meets the minimum criteria
+Weight at least 50 kg and haemoglobin at least 12.5 g/dL.
+Pre-check outcome
+Pass
+Defer
+Donation details
+Volume (ml)
+Bag / unit ID
+Collected at
+450
+BU-2026-1187
+Town Hall camp
+▾
+If deferred, choose a category and end date. The donor record is updated automatically.
+Save donation and create unit
+Cancel
+
+
+
+===== 09 · Technician · Blood units =====
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK TECHNICIAN
+Dashboard
+Pre-check & donation
+Blood units
+Issue units
+Deferrals
+Sachini Dias
+Log out
+SD
+Blood units
+Register, screen, issue and discard units
+Search…
+Available
+128
+Ready to issue
+Under screening
+34
+Waiting for results
+Expiring in 7 days
+9
+Issue these first
+All units
+Search by unit ID
+Group: All
+▾
+UNIT ID
+GROUP
+COMPONENT
+BU-2026-1
+187
+O+
+Whole blood
+BU-2026-1
+142
+A-
+Red cells
+BU-2026-1
+120
+B+
+Platelets
+BU-2026-1
+098
+O-
+Red cells
+BU-2026-1
+077
+AB+
+Plasma
++ Register unit
+Status: All
+▾
+Component: All
+▾
+EXPIRY
+SCREENING
+STATUS
+27 Dec
+Pending
+Testing
+18 Nov
+Passed
+Expiring
+14 Nov
+Passed
+Available
+02 Dec
+Passed
+Reserved
+—
+Failed
+Discarded
+SD
+Sachini Dias
+Discarded this month
+4
+With recorded reason
+BU-2026-1142
+A- · Red cells
+Donation
+Collected at
+Expiry date
+Screening
+Status
+DN-00197 · 18 Oct
+National Blood Centre
+18 Nov 2026
+Passed
+Expiring
+Issue unit
+Discard reason
+Select a reason
+Discard unit
+▾
+
+
+
+===== 10 · Medical Officer · Call-up campaign =====
+BBDMS
+Blood Bank & Donor System
+MEDICAL OFFICER IN-CHARGE
+Dashboard
+Donor records
+Approve camps
+Call-up campaigns
+Find eligible donors
+Dr. R. Fernando
+Log out
+RF
+SMS call-up campaign
+Find eligible donors and ask them to come in
+Search…
+RF
+Dr. R. Fernando
+O- stock is below the minimum
+6 units left at National Blood Centre. The minimum level is 20 units.
+Eligible donors
+48 donors match and have opted in to SMS
+Blood group
+District
+O-
+▾
+Colombo
+▾
+✓
+DONOR
+GROUP
+DISTRICT
+Nimal 
+Perera
+O-
+Colombo
+✓
+Dilini 
+Jayasinghe
+O-
+Dehiwala
+✓
+Tharindu 
+Fernando
+Maharag
+ama
+O-
+✓
+Ishara 
+Bandara
+O-
+Colombo
+Last donation before
+10 Jul 2026
+LAST 
+DONATION
+PHONE
+12 Jun 
+2026
+077 ••• 
+4521
+03 May 
+2026
+071 ••• 
+8830
+20 Apr 
+2026
+076 ••• 
+1192
+28 Mar 
+2026
+070 ••• 
+6604
+Compose SMS
+Campaign name
+O- shortage · Nov 2026
+Message
+Urgent: O- blood is needed at National Blood 
+Centre, Narahenpita. Please visit before 15 Nov. 
+Reply YES to confirm.
+SMS PREVIEW
+Urgent: O- blood is needed at National Blood 
+Centre, Narahenpita. Please visit before 15 
+Nov. Reply YES to confirm.
+Recipients
+47 selected
+Gateway
+Simulated
+Send SMS call-up
+
+
+
+===== 11 · Medical Officer · Approve camps =====
+BBDMS
+Blood Bank & Donor System
+MEDICAL OFFICER IN-CHARGE
+Dashboard
+Donor records
+Approve camps
+Call-up campaigns
+Find eligible donors
+Dr. R. Fernando
+Log out
+RF
+Approve donation camps
+Review camps planned by camp managers
+Pending (3)
+Approved (12)
+Rejected (1)
+Pending camps
+CAMP 
+MANAGER
+VENUE
+Town Hall, 
+Colombo 07
+Amal 
+Wickrama
+Kelaniya 
+Temple Hall
+Ruwan Silva
+Panadura 
+Public 
+Library
+Nadeesha 
+Peiris
+DATE
+22 Nov 2026
+29 Nov 2026
+06 Dec 2026
+EXPECTED
+150
+90
+70
+ACTION
+Review
+Review
+Review
+Search…
+RF
+Dr. R. Fernando
+Review camp
+Pending approval
+Venue
+Town Hall, Colombo 07
+District
+Colombo
+Date
+Sat, 22 Nov 2026
+Blood bank
+National Blood Centre
+Camp manager
+Amal Wickrama
+Organiser phone
+077 456 1290
+Expected donors
+150
+Sponsors
+Lanka Foods (Pvt) Ltd
+Comment to camp manager
+Optional note
+Approve camp
+Reject
+
+
+
+===== 12 · Camp manager · Plan camp =====
+BBDMS
+Blood Bank & Donor System
+CAMP MANAGER
+Dashboard
+Plan camp
+Registrations
+Camp SMS
+Camp outcomes
+Sponsors
+Amal Wickrama
+Log out
+AW
+Plan a donation camp
+New camps are sent to the Medical Officer for approval
+Search…
+1
+Draft
+2
+Pending approval
+3
+Approved
+4
+Completed
+Camp details
+Organising blood bank
+National Blood Centre, Narahenpita
+▾
+Camp date
+District
+22 Nov 2026
+Colombo
+▾
+Venue
+Town Hall, Colombo 07
+Organiser phone
+Expected donors
+077 456 1290
+150
+Sponsors
+Lanka Foods (Pvt) Ltd  ×
+City Print House  ×
++ Add sponsor
+Submit for approval
+Save draft
+AW
+Amal Wickrama
+After approval
+These unlock once the camp is approved
+Manage registrations
+See donors who pre-registered
+Send camp SMS notice
+Notify opted-in donors in the district
+Record camp outcome
+Donors attended and units collected
+Locked
+Locked
+Locked
+
+
+
+===== 13 · Blood bank manager · Dashboard =====
+BBDMS
+Blood Bank & Donor System
+Dashboard
+National Blood Centre, Narahenpita · Today
+Search…
+SG
+S. Gunawardena
+BLOOD BANK MANAGER
+Dashboard
+Inventory
+Hospital requests
+Unit transfers
+Camps
+Reports
+Total units
+412
+Across all components
+Stock by blood group
+A+
+A-
+OK
+96 units
+18 units
+Watch
+B+
+84 units
+OK
+Generate report
+B-
+Watch
+11 units
+O+
+121 units
+OK
+O-
+6 units
+Low
+AB+
+33 units
+OK
+AB-
+3 units
+Low
+Pending requests
+7
+2 emergency
+Expiring in 7 days
+9
+Issue these first
+Alerts
+O- below minimum
+6 units left, minimum is 20
+3 AB- units expire in 2 days
+Issue or transfer them soon
+Camp waiting for approval
+Town Hall, Colombo 07 · 22 Nov
+Donations this month
+186
++12% on last month
+SG
+S. Gunawardena
+Log out
+Pending hospital requests
+HOSPITAL
+GROUP
+Colombo 
+South 
+Teaching 
+Hospital
+O-
+Lady 
+Ridgeway 
+Hospital
+A+
+Colombo 
+North 
+Teaching 
+Hospital
+B+
+QTY
+2
+4
+1
+URGENCY
+Emergency
+Routine
+Routine
+ACTION
+Approve
+Approve
+Approve
+Unit transfers
+TO
+Kandy Blood 
+Bank
+Galle Blood 
+Bank
+UNITS
+O+ × 10
+A- × 4
+ACTION
+Approve
+Approve
+
+
+
+===== 14 · Admin · Users and settings =====
+BBDMS
+Blood Bank & Donor System
+User accounts
+Manage who can sign in and what they can do
+Search…
+SA
+System Admin
+ADMIN
+Users
+Banks & hospitals
+Rule settings
+Audit log
+Users
+Banks & hospitals
+Rule settings
+Audit log
+All users
+24 accounts
+USERNAME
+sdias
+rfernando
+awickrama
+csth_ward12
+lankafoods
+FULL NAME
+Sachini Dias
+Dr. R. Fernando
+Amal Wickrama
+Dr. N. Perera
+Lanka Foods
+ROLE
+Technician
+Medical Officer
+Camp manager
+Hospital
+Sponsor
+LINKED TO
+National Blood Centre
+National Blood Centre
+National Blood Centre
+Colombo South TH
+—
+ACTIVE
+LAST LOGIN
+Today
+Today
+Yesterday
+2 days ago
+3 weeks ago
+Search users
++ Add user
+SA
+System Admin
+Log out
+Rule settings
+Used for eligibility checks
+Minimum interval between donations
+Minimum haemoglobin
+Minimum weight
+Expiry alert window
+4 months
+12.5 g/dL
+50 kg
+7 days
+Recent audit log
+TIME
+10:42
+10:15
+09:58
+USER
+sdias
+rfernando
+admin
+ACTION
+Created unit 
+BU-2026-1187
+Sent SMS call-up 
+(47)
+Disabled user 
+lankafoods
+
+
+
+===== 15 · Donor · Dashboard =====
+BBDMS
+Blood Bank & Donor System
+DONOR
+Dashboard
+Upcoming camps
+My donations
+SMS preferences
+Profile
+Kasuni Silva
+Log out
+KS
+Welcome back, Kasuni
+Your donation summary
+Search…
+KS
+Kasuni Silva
+Next eligible date
+02 Dec 2026
+In 18 days
+Total donations
+6
+Since 2022
+Next appointment
+22 Nov · 10:30
+Town Hall, Colombo 07
+Urgent call-up: O+ donors needed
+National Blood Centre, Narahenpita needs O+ donors before 15 Nov.
+I can donate
+Your next camp
+Pre-registered
+Venue
+Date
+Time slot
+Status
+View camps
+Quick actions
+Find a camp
+My donations
+SMS preferences
+Edit profile
+Town Hall, Colombo 07
+Sat, 22 Nov 2026
+10:30 AM
+Confirmed
+Cancel booking
+
+
+
+===== 16 · Donor · Profile =====
+BBDMS
+Blood Bank & Donor System
+DONOR
+Dashboard
+Upcoming camps
+My donations
+SMS preferences
+Profile
+Kasuni Silva
+Log out
+KS
+My profile
+Keep your details up to date
+Search…
+Personal details
+Full name
+Email
+Kasuni Silva
+kasuni@email.com
+Date of birth
+Sex
+14 / 03 / 1999
+Female
+▾
+Mobile number
+District
+077 123 4567
+Colombo
+▾
+I consent to my details being stored for donation records
+✓
+Change password
+Save changes
+KS
+Kasuni Silva
+Donor card
+Kasuni Silva
+KS
+Blood group O+
+Donor ID
+Registered
+Status
+DN-00218
+12 Jan 2022
+Active
+QR code
+Show this at the camp to check in quickly.
+
+
+
+===== 17 · Sponsor · Dashboard =====
+BBDMS
+Blood Bank & Donor System
+SPONSOR
+Dashboard
+Offer sponsorship
+My sponsorships
+Upcoming camps
+Organisation profile
+Lanka Foods
+Log out
+LF
+Sponsor dashboard
+Lanka Foods (Pvt) Ltd
+Search…
+Camps supported
+9
+Since 2025
+Pending offers
+1
+Waiting for camp manager
+Upcoming supported camps
+CAMP
+DATE
+Town Hall, 
+Colombo 07
+22 Nov
+Kelaniya Temple 
+Hall
+29 Nov
+SUPPORT
+Refreshments
+Publicity
+STATUS
+Pending
+Confirmed
+LF
+Lanka Foods
+Donors reached
+1,240
+Across supported camps
+Quick actions
+Offer sponsorship
+Find camps to support
+View my sponsorships
+
+
+
+===== 18 · Sponsor · My sponsorships =====
+BBDMS
+Blood Bank & Donor System
+SPONSOR
+Dashboard
+Offer sponsorship
+My sponsorships
+Upcoming camps
+Organisation profile
+Lanka Foods
+Log out
+LF
+My sponsorships
+Every offer you have made and its status
+Search…
+LF
+Lanka Foods
+All (4)
+Pending (1)
+Confirmed (1)
+Completed (2)
+Sponsorship history
+CAMP
+Town Hall, Colombo 07
+Kelaniya Temple Hall
+Gampaha Sports Complex
+University of Colombo
+DATE
+22 Nov 2026
+29 Nov 2026
+18 Oct 2026
+12 Sep 2026
+SUPPORT
+Refreshments
+Publicity
+Refreshments
+T-shirts
+VALUE (LKR)
+50,000
+25,000
+40,000
+60,000
++ New offer
+STATUS
+Pending
+Confirmed
+Completed
+Completed
+
+
+
+===== 19 · Sponsor · Upcoming camps =====
+BBDMS
+Blood Bank & Donor System
+SPONSOR
+Dashboard
+Offer sponsorship
+My sponsorships
+Upcoming camps
+Organisation profile
+Lanka Foods
+Log out
+LF
+Camps looking for sponsors
+Choose a camp and offer your support
+Search…
+LF
+Lanka Foods
+3 approved camps need support
+Food, drinks and publicity help more donors turn up.
+Needs
+Publicity
+Gampaha Sports 
+Complex
+Gampaha · 200 donors expected
+T-shirts
+Offer support
+22
+NOV
+29
+NOV
+06
+DEC
+Town Hall, Colombo 07
+Colombo · 150 donors expected
+Needs
+Refreshments
+Posters
+Offer support
+University of Colombo
+Colombo · 120 donors expected
+Needs
+Refreshments
+Offer support
+
+
+
+===== 20 · Sponsor · Organisation profile =====
+BBDMS
+Blood Bank & Donor System
+SPONSOR
+Dashboard
+Offer sponsorship
+My sponsorships
+Upcoming camps
+Organisation profile
+Lanka Foods
+Log out
+LF
+Organisation profile
+Shown to camp managers and on camp publicity
+Search…
+Organisation details
+Organisation name
+Lanka Foods (Pvt) Ltd
+Contact person
+Phone
+Ruwan Jayasuriya
+011 234 5678
+Email
+contact@lankafoods.example
+Address
+No. 45, Galle Road, Colombo 03
+Save changes
+LF
+Lanka Foods
+Account
+Username
+Member since
+Status
+Change password
+lankafoods
+March 2025
+Active
+
+
+
+===== 21 · Hospital · Dashboard =====
+BBDMS
+Blood Bank & Donor System
+HOSPITAL REQUESTER
+Dashboard
+New request
+My requests
+Blood stock
+Profile
+Dr. N. Perera
+Log out
+NP
+Hospital dashboard
+Colombo South Teaching Hospital
+Search…
+Open requests
+3
+Waiting for approval
+Approved
+2
+Being prepared
+Issued this month
+14
+Units received
+Recent requests
+REQUEST
+REQ-1046
+REQ-1042
+REQ-1038
+GROUP
+O-
+A+
+B+
+QTY
+2
+4
+1
+STATUS
+Pending
+Approved
+Issued
+NP
+Dr. N. Perera
+Emergency today
+1
+O- red cells
+Quick actions
+New blood request
+Track my requests
+Check blood stock
+
+
+
+===== 22 · Hospital · Blood stock =====
+BBDMS
+Blood Bank & Donor System
+HOSPITAL REQUESTER
+Dashboard
+New request
+My requests
+Blood stock
+Profile
+Dr. N. Perera
+Log out
+NP
+Blood stock
+See what is available before you request
+Blood bank
+National Blood Centre, Narahenpita
+▾
+Component
+Red cells
+▾
+Updated
+10 minutes ago
+Search…
+NP
+Dr. N. Perera
+Available units
+A+
+OK
+42 units
+A-
+8 units
+Watch
+B+
+36 units
+OK
+B-
+5 units
+Low
+Other blood banks
+O- red cells
+BLOOD BANK
+UNITS
+Kandy
+14
+Galle
+9
+Kurunegala
+3
+Request blood
+LEVEL
+OK
+Watch
+Low
+O+
+51 units
+OK
+O-
+6 units
+Low
+AB+
+14 units
+OK
+AB-
+3 units
+Low
+
+
+
+===== 23 · Hospital · Profile =====
+BBDMS
+Blood Bank & Donor System
+HOSPITAL REQUESTER
+Dashboard
+New request
+My requests
+Blood stock
+Profile
+Dr. N. Perera
+Log out
+NP
+Hospital profile
+Details used on every blood request
+Search…
+Hospital details
+Hospital name
+Colombo South Teaching Hospital
+District
+Phone
+Colombo
+▾
+011 XXX XXXX
+Address
+Kalubowila, Dehiwala
+Save changes
+NP
+Dr. N. Perera
+Requester account
+Name
+Dr. N. Perera
+Ward
+Ward 12 · Surgical
+Username
+csth_ward12
+Status
+Active
+Change password
+
+
+
+===== 24 · Technician · Dashboard =====
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK TECHNICIAN
+Dashboard
+Pre-check & donation
+Blood units
+Issue units
+Deferrals
+Sachini Dias
+Log out
+SD
+Technician dashboard
+Town Hall camp, Colombo 07 · Today
+Search…
+Today's appointments
+42
+Pre-registered donors
+Checked in
+18
+Waiting for pre-check
+Collected
+15
+Units created
+Today's queue
+TIME
+09:30
+09:45
+10:00
+09:15
+DONOR
+Kasuni Silva
+Nimal Perera
+Dilini 
+Jayasinghe
+Tharindu 
+Fernando
+GROUP
+O+
+A+
+B-
+O-
+STATUS
+Checked in
+Checked in
+Waiting
+Donated
+Start pre-check
+Start pre-check
+Start pre-check
+View
+SD
+Sachini Dias
+Deferred
+3
+Recorded with reason
+Pending tasks
+34 units waiting for screening
+Update results in Blood units.
+9 units expiring in 7 days
+Issue these first.
+1 approved request to issue
+REQ-1042 · A+ platelets × 4
+Open blood units
+
+
+
+===== 25 · Technician · Issue units =====
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK TECHNICIAN
+Dashboard
+Pre-check & donation
+Blood units
+Issue units
+Deferrals
+Sachini Dias
+Log out
+SD
+Issue units
+Fulfil approved hospital requests
+Approved requests
+REQUEST
+HOSPITAL
+Colombo 
+South TH
+REQ-1042
+Lady 
+Ridgeway
+REQ-1040
+GROUP
+A+ platelets
+O+ red cells
+QTY
+4
+2
+Select
+Select
+Search…
+SD
+Sachini Dias
+Issue for REQ-1042
+A+ platelets × 4 · Ward 12
+BU-2026-1101 · exp 16 Nov
+✓
+BU-2026-1104 · exp 16 Nov
+✓
+BU-2026-1110 · exp 17 Nov
+✓
+BU-2026-1115 · exp 18 Nov
+✓
+Units that expire first are picked first.
+Issue 4 units
+
+
+
+===== 26 · Technician · Deferrals =====
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK TECHNICIAN
+Dashboard
+Pre-check & donation
+Blood units
+Issue units
+Deferrals
+Sachini Dias
+Log out
+SD
+Donor deferrals
+Record why a donor cannot donate for now
+Deferral records
+DONOR
+CATEGORY
+Dilini 
+Jayasinghe
+Low 
+haemoglobin
+Ishara 
+Bandara
+Recent travel
+Low 
+haemoglobin
+Kasuni Silva
+FROM
+22 Nov
+10 Oct
+10 Oct 25
+UNTIL
+22 Jan
+10 Dec
+10 Jan 26
+STATUS
+Active
+Active
+Ended
+Search…
+SD
+Sachini Dias
+Record a deferral
+Donor
+Search by name or ID
+Category
+Low haemoglobin
+▾
+Start date
+End date
+22 Nov 2026
+22 Jan 2027
+Notes
+Hb 11.8 g/dL
+Save deferral
+
+
+
+===== 27 · Medical Officer · Dashboard =====
+BBDMS
+Blood Bank & Donor System
+MEDICAL OFFICER IN-CHARGE
+Dashboard
+Donor records
+Approve camps
+Call-up campaigns
+Find eligible donors
+Dr. R. Fernando
+Log out
+RF
+Medical Officer dashboard
+National Blood Centre, Narahenpita
+Search…
+RF
+Dr. R. Fernando
+Camps to approve
+3
+Waiting for review
+Low stock groups
+2
+O- and AB-
+Call-ups this month
+4
+186 donors replied
+Active donors
+3,820
+Opted in to SMS
+O- stock is below the minimum
+6 units left. Start a call-up to reach eligible donors.
+Start call-up
+Camps waiting for approval
+VENUE
+DATE
+Town Hall, 
+Colombo 07
+22 Nov
+Kelaniya Temple 
+Hall
+29 Nov
+EXPECTED
+150
+90
+Review
+Review
+Low stock
+O-
+6 units
+Low
+AB-
+3 units
+Low
+Find eligible donors
+
+
+
+===== 28 · Medical Officer · Donor records =====
+BBDMS
+Blood Bank & Donor System
+MEDICAL OFFICER IN-CHARGE
+Dashboard
+Donor records
+Approve camps
+Call-up campaigns
+Find eligible donors
+Dr. R. Fernando
+Log out
+RF
+Donor records
+Search and review registered donors
+Search…
+RF
+Dr. R. Fernando
+Search by name, ID or phone
+Blood group: All
+▾
+District: All
+▾
+Status: All
+▾
+Donors
+3,820 registered
+DONOR ID
+DN-00218
+DN-00197
+DN-00154
+DN-00121
+NAME
+Kasuni Silva
+Nimal Perera
+Dilini 
+Jayasinghe
+Ishara 
+Bandara
+GROUP
+O+
+A-
+B-
+B+
+DISTRICT
+Colombo
+Colombo
+Dehiwala
+Gampaha
+LAST 
+DONATION
+02 Aug 2026
+18 Oct 2026
+03 May 
+2026
+28 Mar 2026
+STATUS
+Active
+Active
+Deferred
+Active
+Kasuni Silva
+DN-00218 · O+
+Donations
+Last donation
+Next eligible
+Deferrals
+SMS opt-in
+View full history
+6
+02 Aug 2026
+02 Dec 2026
+1 (ended)
+Yes
+
+
+
+===== 29 · Medical Officer · Find eligible donors =====
+BBDMS
+Blood Bank & Donor System
+MEDICAL OFFICER IN-CHARGE
+Dashboard
+Donor records
+Approve camps
+Call-up campaigns
+Find eligible donors
+Dr. R. Fernando
+Log out
+RF
+Find eligible donors
+Donors who can safely donate now
+Search…
+RF
+Dr. R. Fernando
+Filters
+Blood group
+O-
+▾
+District
+Colombo
+▾
+Last donation before
+10 Jul 2026
+SMS opt-in
+Yes
+▾
+Results
+48 eligible donors
+DONOR
+Nimal Perera
+Chamara Wijesinghe
+Tharindu Fernando
+Ishara Bandara
+GROUP
+O-
+O-
+O-
+O-
+DISTRICT
+Colombo
+Dehiwala
+Maharagama
+Colombo
+LAST DONATION
+12 Jun 2026
+03 May 2026
+20 Apr 2026
+28 Mar 2026
+Start SMS call-up
+DONATIONS
+8
+3
+11
+2
+
+
+
+===== 30 · Camp manager · Dashboard =====
+BBDMS
+Blood Bank & Donor System
+CAMP MANAGER
+Dashboard
+Plan camp
+Registrations
+Camp SMS
+Camp outcomes
+Sponsors
+Amal Wickrama
+Log out
+AW
+Camp manager dashboard
+Your donation camps at a glance
+Search…
+AW
+Amal Wickrama
+Upcoming camps
+3
+Next on 22 Nov
+Pending approval
+1
+Sent to Medical Officer
+Pre-registered donors
+214
+Across upcoming camps
+Units collected
+1,120
+This year
+My camps
+VENUE
+Town Hall, Colombo 07
+Kelaniya Temple Hall
+Panadura Public Library
+Gampaha Sports Complex
+DATE
+22 Nov 2026
+29 Nov 2026
+06 Dec 2026
+18 Oct 2026
+STATUS
+Pending approval
+Approved
+Approved
+Completed
+REGISTERED
+—
+86
+42
+190
+Edit
+Registrations
+Send SMS
+Outcome
++ Plan new camp
+
+
+
+===== 31 · Camp manager · Registrations =====
+BBDMS
+Blood Bank & Donor System
+CAMP MANAGER
+Dashboard
+Plan camp
+Registrations
+Camp SMS
+Camp outcomes
+Sponsors
+Amal Wickrama
+Log out
+AW
+Camp registrations
+Donors who pre-registered for your camp
+Camp
+Kelaniya Temple Hall · 29 Nov 2026
+▾
+Time slot
+All slots
+▾
+Search
+Donor name or phone
+Search…
+AW
+Amal Wickrama
+Registered
+86
+Target 90
+Confirmed by SMS
+71
+Replied YES
+Walk-in capacity
+20
+Extra donors
+Registered donors
+SLOT
+09:00
+09:00
+10:30
+12:00
+DONOR
+Kasuni Silva
+Nimal Perera
+Ishara Bandara
+Chamara Wijesinghe
+GROUP
+O+
+A-
+B+
+O-
+PHONE
+077 ••• 4567
+077 ••• 4521
+070 ••• 6604
+071 ••• 3310
+Export list
+STATUS
+Confirmed
+Confirmed
+No reply
+Cancelled
+
+
+
+===== 32 · Camp manager · Camp SMS =====
+BBDMS
+Blood Bank & Donor System
+CAMP MANAGER
+Dashboard
+Plan camp
+Registrations
+Camp SMS
+Camp outcomes
+Sponsors
+Amal Wickrama
+Log out
+AW
+Camp SMS notice
+Tell donors in the district about your camp
+Search…
+Compose notice
+Camp
+Send to
+Kelaniya Temple Hall · 29 Nov
+▾
+Opted-in donors in Gampaha
+▾
+Message
+Blood donation camp at Kelaniya Temple Hall on Sat 29 Nov, 8:30 AM to 3:00 
+PM. Pre-register on BBDMS or reply YES.
+Recipients
+Gateway
+612 donors
+Simulated
+Send camp notice
+Schedule
+AW
+Amal Wickrama
+Sent notices
+CAMP
+Gampaha · 18 
+Oct
+Panadura · 06 
+Dec
+SENT
+11 Oct
+Scheduled
+DELIVERED
+588 / 600
+—
+
+
+
+===== 33 · Camp manager · Camp outcomes =====
+BBDMS
+Blood Bank & Donor System
+CAMP MANAGER
+Dashboard
+Plan camp
+Registrations
+Camp SMS
+Camp outcomes
+Sponsors
+Amal Wickrama
+Log out
+AW
+Record camp outcome
+What happened on the day
+Search…
+Outcome
+Camp
+Gampaha Sports Complex · 18 Oct 2026
+▾
+Donors attended
+Donations collected
+Deferred
+214
+190
+24
+Units sent to
+National Blood Centre, Narahenpita
+▾
+Notes
+Good turnout in the morning. Refreshments ran out at 1 PM.
+Save outcome
+AW
+Amal Wickrama
+Past camps
+CAMP
+Gampaha · 18 Oct
+Moratuwa · 20 Sep
+Colombo · 30 Aug
+DONATIONS
+190
+142
+168
+
+
+
+===== 34 · Camp manager · Sponsors =====
+BBDMS
+Blood Bank & Donor System
+CAMP MANAGER
+Dashboard
+Plan camp
+Registrations
+Camp SMS
+Camp outcomes
+Sponsors
+Amal Wickrama
+Log out
+AW
+Camp sponsors
+Review support offered by sponsors
+Search…
+AW
+Amal Wickrama
+Offers (2)
+Confirmed (3)
+All sponsors
+Sponsor offers
+SPONSOR
+Lanka Foods (Pvt) Ltd
+City Print House
+CAMP
+Town Hall · 22 Nov
+Town Hall · 22 Nov
+SUPPORT
+Refreshments
+Posters and banners
+VALUE (LKR)
+50,000
+15,000
+ACTION
+Accept
+Decline
+Accept
+Decline
+Confirmed sponsors
+SPONSOR
+Lanka Foods (Pvt) Ltd
+Gampaha Traders
+City Print House
+CAMP
+Kelaniya · 29 Nov
+Gampaha · 18 Oct
+Panadura · 06 Dec
+SUPPORT
+Publicity
+Refreshments
+Posters
+
+
+
+===== 35 · Blood bank manager · Inventory =====
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK MANAGER
+Dashboard
+Inventory
+Hospital requests
+Unit transfers
+Camps
+Reports
+S. Gunawardena
+Log out
+SG
+Inventory
+Units by blood group and component
+Search…
+Total units
+412
+All components
+Red cells
+236
+42-day shelf life
+Platelets
+64
+Short shelf life
+Stock by group and component
+GROUP
+RED CELLS
+PLATELETS
+A+
+58
+14
+A-
+10
+3
+B+
+50
+12
+O+
+72
+18
+O-
+4
+1
+AB-
+2
+0
+PLASMA
+24
+5
+22
+31
+1
+1
+TOTAL
+96
+18
+84
+121
+6
+3
+Export
+LEVEL
+OK
+Watch
+OK
+OK
+Low
+Low
+SG
+S. Gunawardena
+Plasma
+112
+Frozen
+Expiring soon
+UNIT
+BU-2026-1
+142
+BU-2026-1
+120
+BU-2026-1
+096
+GROUP
+A-
+B+
+AB-
+EXPIRY
+18 Nov
+14 Nov
+16 Nov
+
+
+
+===== 36 · Blood bank manager · Hospital requests =====
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK MANAGER
+Dashboard
+Inventory
+Hospital requests
+Unit transfers
+Camps
+Reports
+S. Gunawardena
+Log out
+SG
+Hospital requests
+Approve or reject requests from hospitals
+Pending (7)
+Approved
+Issued
+Rejected
+Pending requests
+REQUEST
+HOSPITAL
+Colombo 
+South TH
+REQ-1046
+Lady 
+Ridgeway
+REQ-1045
+Colombo 
+North TH
+REQ-1044
+GROUP
+O- RBC
+A+ PLT
+B+ RBC
+QTY
+2
+4
+1
+URGENCY
+Emergency
+Routine
+Routine
+Search…
+SG
+S. Gunawardena
+REQ-1046
+Hospital
+Ward
+Patient ref
+Requested
+Needed by
+In stock
+Reason (if rejecting)
+Optional
+Emergency
+Colombo South TH
+Ward 12 · Surgical
+CSTH-2026-04812
+O- red cells × 2
+12 Nov, 2:00 PM
+4 units
+Approve
+Reject
+
+
+
+===== 37 · Blood bank manager · Unit transfers =====
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK MANAGER
+Dashboard
+Inventory
+Hospital requests
+Unit transfers
+Camps
+Reports
+S. Gunawardena
+Log out
+SG
+Unit transfers
+Move units between blood banks
+Search…
+Transfer requests
+TRANSFER
+FROM
+National Blood 
+Centre
+TR-0031
+National Blood 
+Centre
+TR-0030
+TR-0028
+Kurunegala
+TO
+Kandy
+Galle
+National Blood 
+Centre
+UNITS
+O+ × 10
+A- × 4
+O- × 6
+STATUS
+Pending
+Pending
+Received
+SG
+S. Gunawardena
+New transfer
+From
+National Blood Centre
+▾
+To
+Kandy Blood Bank
+▾
+Group
+Component
+O+
+▾
+Red cells
+▾
+Units
+10
+Create transfer
+
+
+
+===== 38 · Blood bank manager · Camps =====
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK MANAGER
+Dashboard
+Inventory
+Hospital requests
+Unit transfers
+Camps
+Reports
+S. Gunawardena
+Log out
+SG
+Donation camps
+Camps organised by this blood bank
+Search…
+SG
+S. Gunawardena
+Upcoming
+5
+Next on 22 Nov
+Waiting for approval
+1
+With Medical Officer
+Completed this year
+24
+3,960 donations
+All camps
+VENUE
+Town Hall, Colombo 07
+Kelaniya Temple Hall
+Gampaha Sports Complex
+Moratuwa Town Hall
+DATE
+22 Nov 2026
+29 Nov 2026
+18 Oct 2026
+20 Sep 2026
+CAMP MANAGER
+Amal Wickrama
+Ruwan Silva
+Amal Wickrama
+Nadeesha Peiris
+STATUS
+Pending
+Approved
+Completed
+Completed
+DONATIONS
+—
+—
+190
+142
+
+
+
+===== 39 · Blood bank manager · Reports =====
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK MANAGER
+Dashboard
+Inventory
+Hospital requests
+Unit transfers
+Camps
+Reports
+S. Gunawardena
+Log out
+SG
+Reports
+Download stock, donation and request reports
+Generate a report
+Report type
+Monthly stock summary
+▾
+From
+To
+01 Oct 2026
+31 Oct 2026
+Format
+PDF
+CSV
+Generate report
+Search…
+SG
+S. Gunawardena
+Recent reports
+REPORT
+Stock summary 
+· Oct
+Donations by 
+camp · Q3
+Expired units · 
+Sep
+DATE
+01 Nov
+05 Oct
+01 Oct
+Download
+Download
+Download
+
+
+
+===== 40 · Admin · Banks and hospitals =====
+BBDMS
+Blood Bank & Donor System
+ADMIN
+Users
+Banks & hospitals
+Rule settings
+Audit log
+System Admin
+Log out
+SA
+Banks and hospitals
+Places that use the system
+Users
+Banks & hospitals
+Rule settings
+Audit log
+Blood banks
+5 registered
+NAME
+National Blood 
+Centre
+Kandy Blood Bank
+Galle Blood Bank
+Kurunegala Blood 
+Bank
+TYPE
+Central
+Regional
+Regional
+Regional
+DISTRICT
+Colombo
+Kandy
+Galle
+Kurunegala
+Search…
+SA
+System Admin
++ Add new
+Hospitals
+18 registered
+NAME
+Colombo South TH
+Lady Ridgeway 
+Hospital
+Colombo North TH
+Teaching Hospital 
+Kandy
+DISTRICT
+Colombo
+Colombo
+Gampaha
+Kandy
+USERS
+4
+3
+3
+5
+
+
+
+===== 41 · Admin · Rule settings =====
+BBDMS
+Blood Bank & Donor System
+ADMIN
+Users
+Banks & hospitals
+Rule settings
+Audit log
+System Admin
+Log out
+SA
+Rule settings
+Values used for eligibility and alerts
+Search…
+Users
+Banks & hospitals
+Rule settings
+Audit log
+Eligibility and alerts
+Minimum interval between donations (months)
+4
+Minimum weight (kg)
+50
+Expiry alert window (days)
+7
+Minimum haemoglobin (g/dL)
+12.5
+Minimum age (years)
+18
+Low stock level (units)
+20
+Save settings
+Reset
+SA
+System Admin
+Change history
+SETTING
+Low stock level → 20
+Expiry alert → 7 days
+CHANGED
+02 Nov
+15 Oct
+
+
+
+===== 42 · Admin · Audit log =====
+BBDMS
+Blood Bank & Donor System
+ADMIN
+Users
+Banks & hospitals
+Rule settings
+Audit log
+System Admin
+Log out
+SA
+Audit log
+Every important change is recorded
+Search…
+SA
+System Admin
+Users
+Banks & hospitals
+Search actions
+Rule settings
+Audit log
+User: All
+▾
+Table: All
+▾
+Date: Today
+▾
+Log entries
+TIME
+10:42
+10:15
+09:58
+09:30
+09:05
+USER
+sdias
+rfernando
+admin
+awickrama
+sgunawardena
+ACTION
+Created blood unit
+Sent SMS call-up
+Disabled user
+Submitted camp
+Approved request
+Export CSV
+RECORD
+BLOOD_UNITS · BU-2026-1187
+SMS_CAMPAIGNS · 47 donors
+USERS · lankafoods
+BLOOD_CAMPS · Town Hall
+BLOOD_REQUESTS · REQ-1042
+
+
+
+===== Row label · Admin =====
+dmin
+
+
+
+===== Row label · Blood bank manager =====
+lood bank manager
+
+
+
+===== Row label · Blood bank technician =====
+lood bank technician
+
+
+
+===== Row label · Camp manager =====
+amp manager
+
+
+
+===== Row label · Donor =====
+onor
+
+
+
+===== Row label · Hospital requester =====
+ospital requester
+
+
+
+===== Row label · Medical Officer In-charge =====
+edical Officer In-charge
+
+
+
+===== Row label · Sponsor =====
+ponsor

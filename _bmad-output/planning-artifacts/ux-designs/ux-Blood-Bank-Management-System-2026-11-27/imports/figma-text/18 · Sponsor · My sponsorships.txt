@@ -1,0 +1,47 @@
+BBDMS
+Blood Bank & Donor System
+SPONSOR
+Dashboard
+Offer sponsorship
+My sponsorships
+Upcoming camps
+Organisation profile
+Lanka Foods
+Log out
+LF
+My sponsorships
+Every offer you have made and its status
+Search…
+LF
+Lanka Foods
+All (4)
+Pending (1)
+Confirmed (1)
+Completed (2)
+Sponsorship history
+CAMP
+Town Hall, Colombo 07
+Kelaniya Temple Hall
+Gampaha Sports Complex
+University of Colombo
+DATE
+22 Nov 2026
+29 Nov 2026
+18 Oct 2026
+12 Sep 2026
+SUPPORT
+Refreshments
+Publicity
+Refreshments
+T-shirts
+VALUE (LKR)
+50,000
+25,000
+40,000
+60,000
++ New offer
+STATUS
+Pending
+Confirmed
+Completed
+Completed
