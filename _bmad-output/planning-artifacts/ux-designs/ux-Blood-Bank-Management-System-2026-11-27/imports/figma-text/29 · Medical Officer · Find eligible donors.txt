@@ -1,0 +1,56 @@
+BBDMS
+Blood Bank & Donor System
+MEDICAL OFFICER IN-CHARGE
+Dashboard
+Donor records
+Approve camps
+Call-up campaigns
+Find eligible donors
+Dr. R. Fernando
+Log out
+RF
+Find eligible donors
+Donors who can safely donate now
+Search…
+RF
+Dr. R. Fernando
+Filters
+Blood group
+O-
+▾
+District
+Colombo
+▾
+Last donation before
+10 Jul 2026
+SMS opt-in
+Yes
+▾
+Results
+48 eligible donors
+DONOR
+Nimal Perera
+Chamara Wijesinghe
+Tharindu Fernando
+Ishara Bandara
+GROUP
+O-
+O-
+O-
+O-
+DISTRICT
+Colombo
+Dehiwala
+Maharagama
+Colombo
+LAST DONATION
+12 Jun 2026
+03 May 2026
+20 Apr 2026
+28 Mar 2026
+Start SMS call-up
+DONATIONS
+8
+3
+11
+2

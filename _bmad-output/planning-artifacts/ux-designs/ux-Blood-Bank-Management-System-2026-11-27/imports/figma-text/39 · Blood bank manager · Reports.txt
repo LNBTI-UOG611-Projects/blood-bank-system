@@ -1,0 +1,44 @@
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK MANAGER
+Dashboard
+Inventory
+Hospital requests
+Unit transfers
+Camps
+Reports
+S. Gunawardena
+Log out
+SG
+Reports
+Download stock, donation and request reports
+Generate a report
+Report type
+Monthly stock summary
+▾
+From
+To
+01 Oct 2026
+31 Oct 2026
+Format
+PDF
+CSV
+Generate report
+Search…
+SG
+S. Gunawardena
+Recent reports
+REPORT
+Stock summary 
+· Oct
+Donations by 
+camp · Q3
+Expired units · 
+Sep
+DATE
+01 Nov
+05 Oct
+01 Oct
+Download
+Download
+Download

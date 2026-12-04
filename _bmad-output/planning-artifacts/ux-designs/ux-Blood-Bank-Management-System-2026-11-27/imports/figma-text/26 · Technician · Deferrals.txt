@@ -1,0 +1,54 @@
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK TECHNICIAN
+Dashboard
+Pre-check & donation
+Blood units
+Issue units
+Deferrals
+Sachini Dias
+Log out
+SD
+Donor deferrals
+Record why a donor cannot donate for now
+Deferral records
+DONOR
+CATEGORY
+Dilini 
+Jayasinghe
+Low 
+haemoglobin
+Ishara 
+Bandara
+Recent travel
+Low 
+haemoglobin
+Kasuni Silva
+FROM
+22 Nov
+10 Oct
+10 Oct 25
+UNTIL
+22 Jan
+10 Dec
+10 Jan 26
+STATUS
+Active
+Active
+Ended
+Search…
+SD
+Sachini Dias
+Record a deferral
+Donor
+Search by name or ID
+Category
+Low haemoglobin
+▾
+Start date
+End date
+22 Nov 2026
+22 Jan 2027
+Notes
+Hb 11.8 g/dL
+Save deferral

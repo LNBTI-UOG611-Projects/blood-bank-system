@@ -1,0 +1,49 @@
+BBDMS
+Blood Bank & Donor System
+HOSPITAL REQUESTER
+Dashboard
+New request
+My requests
+Blood stock
+Profile
+Dr. N. Perera
+Log out
+NP
+Hospital dashboard
+Colombo South Teaching Hospital
+Search…
+Open requests
+3
+Waiting for approval
+Approved
+2
+Being prepared
+Issued this month
+14
+Units received
+Recent requests
+REQUEST
+REQ-1046
+REQ-1042
+REQ-1038
+GROUP
+O-
+A+
+B+
+QTY
+2
+4
+1
+STATUS
+Pending
+Approved
+Issued
+NP
+Dr. N. Perera
+Emergency today
+1
+O- red cells
+Quick actions
+New blood request
+Track my requests
+Check blood stock

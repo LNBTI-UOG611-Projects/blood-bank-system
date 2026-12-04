@@ -1,0 +1,72 @@
+BBDMS
+Blood Bank & Donor System
+MEDICAL OFFICER IN-CHARGE
+Dashboard
+Donor records
+Approve camps
+Call-up campaigns
+Find eligible donors
+Dr. R. Fernando
+Log out
+RF
+Donor records
+Search and review registered donors
+Search…
+RF
+Dr. R. Fernando
+Search by name, ID or phone
+Blood group: All
+▾
+District: All
+▾
+Status: All
+▾
+Donors
+3,820 registered
+DONOR ID
+DN-00218
+DN-00197
+DN-00154
+DN-00121
+NAME
+Kasuni Silva
+Nimal Perera
+Dilini 
+Jayasinghe
+Ishara 
+Bandara
+GROUP
+O+
+A-
+B-
+B+
+DISTRICT
+Colombo
+Colombo
+Dehiwala
+Gampaha
+LAST 
+DONATION
+02 Aug 2026
+18 Oct 2026
+03 May 
+2026
+28 Mar 2026
+STATUS
+Active
+Active
+Deferred
+Active
+Kasuni Silva
+DN-00218 · O+
+Donations
+Last donation
+Next eligible
+Deferrals
+SMS opt-in
+View full history
+6
+02 Aug 2026
+02 Dec 2026
+1 (ended)
+Yes

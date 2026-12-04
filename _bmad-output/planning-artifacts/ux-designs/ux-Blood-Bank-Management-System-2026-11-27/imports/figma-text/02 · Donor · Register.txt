@@ -1,0 +1,43 @@
+BBDMS
+Blood Bank & Donor System
+Become a blood 
+donor.
+One donation can help up to three patients. Register 
+once, and we will let you know when a camp is near 
+you.
+8
+24/7
+SMS
+Blood groups 
+tracked
+Hospital 
+requests
+Camp alerts
+Sri Lankan blood bank network · Sample prototype
+✓
+Account
+2
+Personal details
+Tell us about yourself
+This helps us check your eligibility and match you to camps.
+Full name
+Kasuni Silva
+Date of birth
+Sex
+14 / 03 / 1999
+Female
+▾
+Blood group
+Mobile number
+O+
+▾
+077 123 4567
+District
+Colombo
+▾
+✓
+I consent to my details being stored for donation records
+✓
+Send me SMS alerts about camps and urgent call-ups
+Back
+Create donor account

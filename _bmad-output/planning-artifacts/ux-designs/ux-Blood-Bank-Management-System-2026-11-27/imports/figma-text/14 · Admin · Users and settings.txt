@@ -1,0 +1,80 @@
+BBDMS
+Blood Bank & Donor System
+User accounts
+Manage who can sign in and what they can do
+Search…
+SA
+System Admin
+ADMIN
+Users
+Banks & hospitals
+Rule settings
+Audit log
+Users
+Banks & hospitals
+Rule settings
+Audit log
+All users
+24 accounts
+USERNAME
+sdias
+rfernando
+awickrama
+csth_ward12
+lankafoods
+FULL NAME
+Sachini Dias
+Dr. R. Fernando
+Amal Wickrama
+Dr. N. Perera
+Lanka Foods
+ROLE
+Technician
+Medical Officer
+Camp manager
+Hospital
+Sponsor
+LINKED TO
+National Blood Centre
+National Blood Centre
+National Blood Centre
+Colombo South TH
+—
+ACTIVE
+LAST LOGIN
+Today
+Today
+Yesterday
+2 days ago
+3 weeks ago
+Search users
++ Add user
+SA
+System Admin
+Log out
+Rule settings
+Used for eligibility checks
+Minimum interval between donations
+Minimum haemoglobin
+Minimum weight
+Expiry alert window
+4 months
+12.5 g/dL
+50 kg
+7 days
+Recent audit log
+TIME
+10:42
+10:15
+09:58
+USER
+sdias
+rfernando
+admin
+ACTION
+Created unit 
+BU-2026-1187
+Sent SMS call-up 
+(47)
+Disabled user 
+lankafoods

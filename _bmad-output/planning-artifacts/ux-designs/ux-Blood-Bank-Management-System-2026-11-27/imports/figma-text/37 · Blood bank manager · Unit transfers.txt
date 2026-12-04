@@ -1,0 +1,57 @@
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK MANAGER
+Dashboard
+Inventory
+Hospital requests
+Unit transfers
+Camps
+Reports
+S. Gunawardena
+Log out
+SG
+Unit transfers
+Move units between blood banks
+Search…
+Transfer requests
+TRANSFER
+FROM
+National Blood 
+Centre
+TR-0031
+National Blood 
+Centre
+TR-0030
+TR-0028
+Kurunegala
+TO
+Kandy
+Galle
+National Blood 
+Centre
+UNITS
+O+ × 10
+A- × 4
+O- × 6
+STATUS
+Pending
+Pending
+Received
+SG
+S. Gunawardena
+New transfer
+From
+National Blood Centre
+▾
+To
+Kandy Blood Bank
+▾
+Group
+Component
+O+
+▾
+Red cells
+▾
+Units
+10
+Create transfer

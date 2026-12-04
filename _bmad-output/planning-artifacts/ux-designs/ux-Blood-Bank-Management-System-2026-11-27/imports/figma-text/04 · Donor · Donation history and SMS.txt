@@ -1,0 +1,68 @@
+BBDMS
+Blood Bank & Donor System
+DONOR
+Dashboard
+Upcoming camps
+My donations
+SMS preferences
+Profile
+Kasuni Silva
+Log out
+KS
+My donations
+Your donation record, deferrals and SMS settings
+Search…
+KS
+Kasuni Silva
+Total donations
+6
+Since 2022
+Volume donated
+2.7 L
+About 18 patients helped
+Last donation
+02 Aug 2026
+National Blood Centre
+Next eligible
+02 Dec 2026
+In 22 days
+Donation history
+DATE
+02 Aug 2026
+18 Mar 2026
+10 Oct 2025
+02 Jun 2025
+PLACE
+National Blood 
+Centre
+Town Hall camp, 
+Colombo 07
+University of 
+Colombo camp
+National Blood 
+Centre
+VOLUME
+450 ml
+450 ml
+—
+450 ml
+OUTCOME
+Completed
+Completed
+Deferred
+Completed
+SMS preferences
+Choose which messages you receive
+Camp notifications
+When a camp is planned in your district
+Urgent call-ups
+When your blood group is needed
+Appointment reminders
+One day before your camp slot
+Mobile number
+077 123 4567
+Save preferences
+Deferrals
+Temporary reasons you could not donate
+Low haemoglobin · 10 Oct 2025
+Deferred until 10 Jan 2026. This has now ended.

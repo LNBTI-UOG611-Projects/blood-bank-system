@@ -1,0 +1,95 @@
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK TECHNICIAN
+Dashboard
+Pre-check & donation
+Blood units
+Issue units
+Deferrals
+Sachini Dias
+Log out
+SD
+Blood units
+Register, screen, issue and discard units
+Search…
+Available
+128
+Ready to issue
+Under screening
+34
+Waiting for results
+Expiring in 7 days
+9
+Issue these first
+All units
+Search by unit ID
+Group: All
+▾
+UNIT ID
+GROUP
+COMPONENT
+BU-2026-1
+187
+O+
+Whole blood
+BU-2026-1
+142
+A-
+Red cells
+BU-2026-1
+120
+B+
+Platelets
+BU-2026-1
+098
+O-
+Red cells
+BU-2026-1
+077
+AB+
+Plasma
++ Register unit
+Status: All
+▾
+Component: All
+▾
+EXPIRY
+SCREENING
+STATUS
+27 Dec
+Pending
+Testing
+18 Nov
+Passed
+Expiring
+14 Nov
+Passed
+Available
+02 Dec
+Passed
+Reserved
+—
+Failed
+Discarded
+SD
+Sachini Dias
+Discarded this month
+4
+With recorded reason
+BU-2026-1142
+A- · Red cells
+Donation
+Collected at
+Expiry date
+Screening
+Status
+DN-00197 · 18 Oct
+National Blood Centre
+18 Nov 2026
+Passed
+Expiring
+Issue unit
+Discard reason
+Select a reason
+Discard unit
+▾

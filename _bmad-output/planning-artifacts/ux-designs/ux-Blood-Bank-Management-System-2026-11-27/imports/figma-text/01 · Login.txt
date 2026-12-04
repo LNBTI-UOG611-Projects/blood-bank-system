@@ -1,0 +1,37 @@
+BBDMS
+Blood Bank & Donor System
+Every drop counts.
+Manage donors, camps, testing and blood stock in 
+one place, so the right blood reaches the right patient 
+on time.
+8
+24/7
+SMS
+Blood groups 
+tracked
+Hospital 
+requests
+Camp alerts
+Sri Lankan blood bank network · Sample prototype
+Welcome back
+Log in to continue to your dashboard.
+Username or email
+name@email.com
+Password
+••••••••
+Show
+Remember me
+Forgot password?
+Log in
+New donor? Create an account
+One login for every role
+You will be taken to the dashboard for your role.
+DEMO · OPEN AS ROLE
+Donor
+Sponsor
+Hospital
+Medical Officer
+Camp manager
+Manager
+Technician
+Admin

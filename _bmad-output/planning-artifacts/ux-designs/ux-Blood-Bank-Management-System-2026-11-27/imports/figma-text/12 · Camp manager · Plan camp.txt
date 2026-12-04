@@ -1,0 +1,57 @@
+BBDMS
+Blood Bank & Donor System
+CAMP MANAGER
+Dashboard
+Plan camp
+Registrations
+Camp SMS
+Camp outcomes
+Sponsors
+Amal Wickrama
+Log out
+AW
+Plan a donation camp
+New camps are sent to the Medical Officer for approval
+Search…
+1
+Draft
+2
+Pending approval
+3
+Approved
+4
+Completed
+Camp details
+Organising blood bank
+National Blood Centre, Narahenpita
+▾
+Camp date
+District
+22 Nov 2026
+Colombo
+▾
+Venue
+Town Hall, Colombo 07
+Organiser phone
+Expected donors
+077 456 1290
+150
+Sponsors
+Lanka Foods (Pvt) Ltd  ×
+City Print House  ×
++ Add sponsor
+Submit for approval
+Save draft
+AW
+Amal Wickrama
+After approval
+These unlock once the camp is approved
+Manage registrations
+See donors who pre-registered
+Send camp SMS notice
+Notify opted-in donors in the district
+Record camp outcome
+Donors attended and units collected
+Locked
+Locked
+Locked

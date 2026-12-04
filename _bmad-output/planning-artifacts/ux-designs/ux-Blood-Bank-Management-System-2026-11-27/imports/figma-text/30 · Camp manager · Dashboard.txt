@@ -1,0 +1,55 @@
+BBDMS
+Blood Bank & Donor System
+CAMP MANAGER
+Dashboard
+Plan camp
+Registrations
+Camp SMS
+Camp outcomes
+Sponsors
+Amal Wickrama
+Log out
+AW
+Camp manager dashboard
+Your donation camps at a glance
+Search…
+AW
+Amal Wickrama
+Upcoming camps
+3
+Next on 22 Nov
+Pending approval
+1
+Sent to Medical Officer
+Pre-registered donors
+214
+Across upcoming camps
+Units collected
+1,120
+This year
+My camps
+VENUE
+Town Hall, Colombo 07
+Kelaniya Temple Hall
+Panadura Public Library
+Gampaha Sports Complex
+DATE
+22 Nov 2026
+29 Nov 2026
+06 Dec 2026
+18 Oct 2026
+STATUS
+Pending approval
+Approved
+Approved
+Completed
+REGISTERED
+—
+86
+42
+190
+Edit
+Registrations
+Send SMS
+Outcome
++ Plan new camp

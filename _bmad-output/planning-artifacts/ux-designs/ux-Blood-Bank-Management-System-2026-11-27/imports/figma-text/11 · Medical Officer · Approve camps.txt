@@ -1,0 +1,69 @@
+BBDMS
+Blood Bank & Donor System
+MEDICAL OFFICER IN-CHARGE
+Dashboard
+Donor records
+Approve camps
+Call-up campaigns
+Find eligible donors
+Dr. R. Fernando
+Log out
+RF
+Approve donation camps
+Review camps planned by camp managers
+Pending (3)
+Approved (12)
+Rejected (1)
+Pending camps
+CAMP 
+MANAGER
+VENUE
+Town Hall, 
+Colombo 07
+Amal 
+Wickrama
+Kelaniya 
+Temple Hall
+Ruwan Silva
+Panadura 
+Public 
+Library
+Nadeesha 
+Peiris
+DATE
+22 Nov 2026
+29 Nov 2026
+06 Dec 2026
+EXPECTED
+150
+90
+70
+ACTION
+Review
+Review
+Review
+Search…
+RF
+Dr. R. Fernando
+Review camp
+Pending approval
+Venue
+Town Hall, Colombo 07
+District
+Colombo
+Date
+Sat, 22 Nov 2026
+Blood bank
+National Blood Centre
+Camp manager
+Amal Wickrama
+Organiser phone
+077 456 1290
+Expected donors
+150
+Sponsors
+Lanka Foods (Pvt) Ltd
+Comment to camp manager
+Optional note
+Approve camp
+Reject

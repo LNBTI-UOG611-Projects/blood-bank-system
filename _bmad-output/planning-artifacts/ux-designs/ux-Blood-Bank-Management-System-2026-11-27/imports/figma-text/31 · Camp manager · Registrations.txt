@@ -1,0 +1,61 @@
+BBDMS
+Blood Bank & Donor System
+CAMP MANAGER
+Dashboard
+Plan camp
+Registrations
+Camp SMS
+Camp outcomes
+Sponsors
+Amal Wickrama
+Log out
+AW
+Camp registrations
+Donors who pre-registered for your camp
+Camp
+Kelaniya Temple Hall · 29 Nov 2026
+▾
+Time slot
+All slots
+▾
+Search
+Donor name or phone
+Search…
+AW
+Amal Wickrama
+Registered
+86
+Target 90
+Confirmed by SMS
+71
+Replied YES
+Walk-in capacity
+20
+Extra donors
+Registered donors
+SLOT
+09:00
+09:00
+10:30
+12:00
+DONOR
+Kasuni Silva
+Nimal Perera
+Ishara Bandara
+Chamara Wijesinghe
+GROUP
+O+
+A-
+B+
+O-
+PHONE
+077 ••• 4567
+077 ••• 4521
+070 ••• 6604
+071 ••• 3310
+Export list
+STATUS
+Confirmed
+Confirmed
+No reply
+Cancelled

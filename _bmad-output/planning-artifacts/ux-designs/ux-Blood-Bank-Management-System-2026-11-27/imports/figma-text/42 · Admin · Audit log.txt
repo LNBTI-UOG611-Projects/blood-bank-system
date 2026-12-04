@@ -1,0 +1,52 @@
+BBDMS
+Blood Bank & Donor System
+ADMIN
+Users
+Banks & hospitals
+Rule settings
+Audit log
+System Admin
+Log out
+SA
+Audit log
+Every important change is recorded
+Search…
+SA
+System Admin
+Users
+Banks & hospitals
+Search actions
+Rule settings
+Audit log
+User: All
+▾
+Table: All
+▾
+Date: Today
+▾
+Log entries
+TIME
+10:42
+10:15
+09:58
+09:30
+09:05
+USER
+sdias
+rfernando
+admin
+awickrama
+sgunawardena
+ACTION
+Created blood unit
+Sent SMS call-up
+Disabled user
+Submitted camp
+Approved request
+Export CSV
+RECORD
+BLOOD_UNITS · BU-2026-1187
+SMS_CAMPAIGNS · 47 donors
+USERS · lankafoods
+BLOOD_CAMPS · Town Hall
+BLOOD_REQUESTS · REQ-1042

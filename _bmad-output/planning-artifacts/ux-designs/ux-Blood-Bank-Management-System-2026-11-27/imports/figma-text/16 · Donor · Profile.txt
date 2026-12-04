@@ -1,0 +1,47 @@
+BBDMS
+Blood Bank & Donor System
+DONOR
+Dashboard
+Upcoming camps
+My donations
+SMS preferences
+Profile
+Kasuni Silva
+Log out
+KS
+My profile
+Keep your details up to date
+Search…
+Personal details
+Full name
+Email
+Kasuni Silva
+kasuni@email.com
+Date of birth
+Sex
+14 / 03 / 1999
+Female
+▾
+Mobile number
+District
+077 123 4567
+Colombo
+▾
+I consent to my details being stored for donation records
+✓
+Change password
+Save changes
+KS
+Kasuni Silva
+Donor card
+Kasuni Silva
+KS
+Blood group O+
+Donor ID
+Registered
+Status
+DN-00218
+12 Jan 2022
+Active
+QR code
+Show this at the camp to check in quickly.

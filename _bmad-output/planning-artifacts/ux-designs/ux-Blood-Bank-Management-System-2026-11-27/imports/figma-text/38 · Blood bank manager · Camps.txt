@@ -1,0 +1,52 @@
+BBDMS
+Blood Bank & Donor System
+BLOOD BANK MANAGER
+Dashboard
+Inventory
+Hospital requests
+Unit transfers
+Camps
+Reports
+S. Gunawardena
+Log out
+SG
+Donation camps
+Camps organised by this blood bank
+Search…
+SG
+S. Gunawardena
+Upcoming
+5
+Next on 22 Nov
+Waiting for approval
+1
+With Medical Officer
+Completed this year
+24
+3,960 donations
+All camps
+VENUE
+Town Hall, Colombo 07
+Kelaniya Temple Hall
+Gampaha Sports Complex
+Moratuwa Town Hall
+DATE
+22 Nov 2026
+29 Nov 2026
+18 Oct 2026
+20 Sep 2026
+CAMP MANAGER
+Amal Wickrama
+Ruwan Silva
+Amal Wickrama
+Nadeesha Peiris
+STATUS
+Pending
+Approved
+Completed
+Completed
+DONATIONS
+—
+—
+190
+142

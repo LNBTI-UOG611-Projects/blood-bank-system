@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UX Validation — Blood Bank Management System</title>
+<style>
+:root { --bg:#fafaf9; --surface:#fff; --border:#e7e5e4; --text:#1c1917; --muted:#626875; --critical:#dc2626; --high:#ea580c; --medium:#ca8a04; --low:#64748b; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+.container { max-width:960px; margin:0 auto; padding:32px 24px 64px; }
+header { border-bottom:1px solid var(--border); margin-bottom:24px; padding-bottom:16px; }
+h1 { margin:0; font-size:22px; } h2 { font-size:16px; } h3 { font-size:14px; color:var(--muted); }
+.synthesis { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--muted); border-radius:8px; padding:18px 22px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:24px 0; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px 14px; }
+section { margin-bottom:14px; }
+details { background:var(--surface); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+summary { cursor:pointer; padding:14px 20px; font-weight:600; }
+.body { padding:4px 20px 18px; }
+.badge { display:inline-block; font-size:11px; padding:3px 8px; border-radius:4px; color:white; margin-right:8px; }
+.critical { background:var(--critical); } .high { background:var(--high); } .medium { background:var(--medium); } .low { background:var(--low); }
+.finding { border-top:1px solid var(--border); padding:12px 0; } .finding:first-child { border-top:0; }
+footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-family:ui-monospace,monospace; font-size:12px; }
+</style>
+</head>
+<body><div class="container">
+<header><h1>Blood Bank Management System — UX Design Validation Report</h1><div>_bmad-output/planning-artifacts/ux-designs/ux-Blood-Bank-Management-System-2026-11-27</div></header>
+<div class="synthesis"><p><strong>Overall verdict:</strong> Structurally complete and aligned on role scoping and safety boundaries, but not implementation-ready until critical PRD conflicts and missing acceptance-critical states are resolved.</p></div>
+<div class="grid">
+<div class="card">Flow coverage<br><strong>Adequate</strong></div><div class="card">Token completeness<br><strong>Adequate</strong></div><div class="card">Component coverage<br><strong>Adequate</strong></div><div class="card">State coverage<br><strong>Thin</strong></div><div class="card">Visual coverage<br><strong>Adequate</strong></div><div class="card">Shape fit<br><strong>Strong</strong></div>
+</div>
+<section><details open><summary>Critical findings</summary><div class="body">
+<div class="finding"><span class="badge critical">Critical</span><strong>Patient identity field</strong><p>Remove patient-reference capture and presentation from the hospital request flow.</p></div>
+<div class="finding"><span class="badge critical">Critical</span><strong>Eligibility and urgency copy</strong><p>Replace eligible/final eligibility wording and Emergency/Routine controls with candidate-review language and High/Standard urgency.</p></div>
+<div class="finding"><span class="badge critical">Critical</span><strong>Two-technician issue confirmation</strong><p>Add separate initiating and confirming technician states with expiry and hard-block rechecks.</p></div>
+<div class="finding"><span class="badge critical">Critical</span><strong>Responsive and accessibility states</strong><p>Add mobile/reflow, keyboard, focus, semantics, touch, dialog, table, live-region, and zoom acceptance criteria.</p></div>
+</div></details></section>
+<section><details><summary>High findings</summary><div class="body">
+<div class="finding"><span class="badge high">High</span>Complete account recovery, disablement, inventory correction, 30-minute reservation, partial cancellation, transfer, and restore states or mark them explicitly deferred.</div>
+<div class="finding"><span class="badge high">High</span>Resolve warning/muted contrast and 3:1 control/focus boundaries at browser rendering.</div>
+</div></details></section>
+<section><details><summary>Reviewer files</summary><div class="body">
+<p><code>review-rubric.md</code> · <code>review-prd-traceability.md</code> · <code>review-accessibility.md</code> · <code>review-cross-document.md</code></p>
+</div></details></section>
+<footer><div>DESIGN.md: `_bmad-output/planning-artifacts/ux-designs/ux-Blood-Bank-Management-System-2026-11-27/DESIGN.md`</div><div>EXPERIENCE.md: `_bmad-output/planning-artifacts/ux-designs/ux-Blood-Bank-Management-System-2026-11-27/EXPERIENCE.md`</div><div>Validated: 2026-11-27</div></footer>
+</div></body></html>
