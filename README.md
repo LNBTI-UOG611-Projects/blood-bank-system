@@ -50,103 +50,140 @@ Blood banks that rely on manual records struggle to track donors, monitor expiry
 - Track expiry dates and flag units close to expiry
 - Prevent issuing of expired units
 ### Blood Requests and Issuing
-- Create and manage blood requests from hospitals
-- Handle emergency requests
-- Issue the oldest compatible unit first
-### Security and Auditing
-- Role-based access to features and data
-- Audit log of important actions
-## User Roles
- 
+- Create and manage blood requests from hospitals (no patient identity)
+- High-urgency requests first, first-in first-out within each urgency
+- Units offered earliest-expiry-first (FEFO) for a technician to select
+- Two different technicians must initiate and confirm each prototype issue
+### Camps, Sponsors and Call-ups
+- Camp planning with Medical Officer approval before publication
+- Non-monetary sponsorship offers
+- Human-reviewed, consent-aware simulated SMS call-ups
 
- 
+### Security and Auditing
+- Role-based and institution-scoped access, enforced by the API
+- Append-only audit log of important actions
+## User Roles
+
+Eight roles, each with least-privilege access enforced by the Rails API (PRD §2.2):
+
 | Role | What they can do |
 |---|---|
-| **Admin** | Manage users, view all records and audit logs |
-| **Blood bank staff** | Manage donors, inventory and blood requests |
-| **Hospital user** | Submit and track blood requests |
-| **Donor** | View own profile and donation history |
- 
-## Tech Stack
- 
+| **Donor** | Register, manage own profile and SMS consent, view own donation history and published camps, preregister, answer call-ups |
+| **Sponsor** | Register, view published camps, offer and track non-monetary support |
+| **Hospital requester** | Submit and track blood requests (no patient identity), view aggregate stock of the assigned bank |
+| **Medical Officer In-Charge** | Maintain donor records, review candidate donors, run simulated call-up campaigns, approve camps |
+| **Blood bank technician** | Record donations and supplied screening status, manage units, work the request queue, reserve units, initiate/confirm issues (two different technicians) |
+| **Camp manager** | Plan camps, manage registrations and outcomes, simulated camp notices, sponsor offers |
+| **Blood bank manager** | Monitor stock and risks, override request priority with a reason, release reservations |
+| **Admin** | Provision accounts and institutions, manage rule sets, read the audit log |
 
- 
+## Tech Stack
+
 | Layer | Technology |
 |---|---|
-| Frontend | _e.g. HTML, CSS, JavaScript_ |
-| Backend | _e.g. Laravel / PHP_ |
-| Database | _e.g. MySQL_ |
-| Version control | Git and GitHub |
- 
-## Getting Started
- 
+| Frontend | React 19, Vite, Material UI, React Router, axios |
+| Backend | Ruby 3.3, Ruby on Rails 8.1 (API-only) |
+| Database | PostgreSQL 16 |
+| Auth | `has_secure_password` (bcrypt) + signed JWT session tokens, Rack::Attack login throttling |
+| Tests | Minitest (Rails), ESLint (React) |
+| IDE | JetBrains RubyMine — see [docs/RUBYMINE.md](docs/RUBYMINE.md) |
+| Version control / CI | Git, GitHub, GitHub Actions |
 
- 
+## Getting Started
+
 ### Prerequisites
- 
-- _List the software needed (for example PHP, Composer, MySQL, Node.js)_
-- Git
+
+- Ruby 3.3.6 and Bundler
+- Node.js 20+ (22 recommended)
+- PostgreSQL 16 (or Docker to run it)
+- JetBrains RubyMine (recommended) — setup guide: [docs/RUBYMINE.md](docs/RUBYMINE.md)
+
 ### Installation
- 
+
 ```bash
 # 1. Clone the repository
-git clone <your-repository-url>
- 
-# 2. Go into the project folder
-cd <project-folder>
- 
-# 3. Install dependencies
- 
-# 4. Create your environment file and set the database details
- 
-# 5. Set up the database
- 
-# 6. Start the application
+git clone https://github.com/LNBTI-UOG611-Projects/blood-bank-system.git
+cd blood-bank-system
+
+# 2. Start PostgreSQL (or use a local install with user/password bbms/bbms)
+docker compose up -d db
+
+# 3. Backend: install gems, create the database, load synthetic data
+cd backend
+cp .env.example .env
+bundle install
+bin/rails db:prepare db:seed
+
+# 4. Start the API on http://localhost:3000
+bin/rails server -p 3000
+
+# 5. In a second terminal: frontend on http://localhost:5173
+cd frontend
+cp .env.example .env
+npm install
+npm run dev
 ```
- 
-# Project Structure
+
+In RubyMine, the shared **Full stack (Rails + React)** run configuration starts both servers.
+
+Sign in with any seeded account, for example `tech1.a@bbms.test` / `Synthetic#2026`.
+The full list of demo accounts is in [docs/RUBYMINE.md](docs/RUBYMINE.md#5-sign-in).
+
+### Tests
+
+```bash
+cd backend && bin/rails test          # authorization, state rules, concurrency, audit
+cd frontend && npm run lint && npm run build
+```
+
+## Project Structure
 
 ```text
 blood-bank-system/
-│
-├── .github/
-│
-├── backend/
-│   ├── .env.example
+├── .github/                 CI workflow, PR template, BMAD agent definitions
+├── .idea/runConfigurations/ Shared RubyMine run configurations
+├── _bmad/                   BMAD method installation
+├── _bmad-output/            BMAD artifacts
+│   ├── specs/                 SPEC.md (controlling specification)
+│   └── planning-artifacts/    PRD, UX design (DESIGN.md, EXPERIENCE.md), architecture
+├── backend/                 Ruby on Rails API
+│   ├── app/
+│   │   ├── controllers/api/v1/  JSON endpoints (admin/ namespace for Admin)
+│   │   ├── models/              Validations and state machines
+│   │   ├── serializers/         Role-appropriate JSON views
+│   │   └── services/            Audited, transactional business operations
+│   ├── config/
+│   ├── db/                      Migrations, structure.sql, synthetic seeds
+│   ├── lib/                     Errors, vocabularies, rake tasks
+│   ├── script/                  Backup / restore
+│   └── test/                    Minitest suite
+├── frontend/                React + Vite
 │   └── src/
-│
-├── frontend/
-│   ├── .env.example
-│   ├── .gitignore
-│   ├── README.md
-│   ├── eslint.config.js
-│   ├── index.html
-│   ├── package.json
-│   ├── package-lock.json
-│   │
-│   ├── public/
-│   │
-│   ├── src/
-│   │
-│   └── vite.config.js
-│
-├── docs/
-│   └── BMAD.md
-│
-├── .gitignore
-└── docker-compose.yml
+│       ├── components/          Shared UI (tables, dialogs, status chips)
+│       ├── context/             Auth provider
+│       ├── controllers/         Hooks (useAuth, useApi)
+│       ├── layouts/             App shell, role sidebar
+│       ├── routes/              Role areas and route guard
+│       ├── services/            API client
+│       ├── theme/               Design tokens from DESIGN.md
+│       ├── utils/
+│       └── views/               One folder per role
+├── docs/                    BMAD.md, RUBYMINE.md
+├── docker-compose.yml       Local PostgreSQL
+└── README.md
 ```
 
-**Note:** This structure is based on the previously shared terminal output. The root `README.md` and `docker-compose.yml` may have since been deleted. The internal contents of `backend/src`, `frontend/src`, and `.github` have not yet been fully inspected.
-
-
- 
 ## Documentation
- 
+
 | Document | Description |
 |---|---|
 | [BMAD Method](docs/BMAD.md) | Explains the BMAD method we use to plan and build this project |
- 
+| [Specification](_bmad-output/specs/spec-blood-bank-management-system/SPEC.md) | Controlling capabilities, constraints and non-goals |
+| [PRD](_bmad-output/planning-artifacts/prds/prd-blood-bank-management-system-2026-11-18/prd.md) | Functional requirements (FR-xx) and acceptance criteria (AC-xx) |
+| [UX: Experience](_bmad-output/planning-artifacts/ux-designs/ux-Blood-Bank-Management-System-2026-11-27/EXPERIENCE.md) / [Design](_bmad-output/planning-artifacts/ux-designs/ux-Blood-Bank-Management-System-2026-11-27/DESIGN.md) | Behaviour and visual design |
+| [Architecture](_bmad-output/planning-artifacts/architecture/architecture-blood-bank-management-system-2026-12-06/ARCHITECTURE.md) | Stack decisions, structure, where each safety rule is enforced |
+| [RubyMine setup](docs/RUBYMINE.md) | IDE setup, run configurations, demo accounts |
+
 ## Development Approach
  
 We use the **BMAD Method** (Breakthrough Method for Agile AI-Driven Development). Instead of prompting an AI to "build a blood inventory page", we write requirements, architecture and acceptance criteria first, and keep every decision in files in this repository. AI assists with drafting and coding, and the team reviews and approves the results.
@@ -161,7 +198,8 @@ See [docs/BMAD.md](docs/BMAD.md) for details.
  
 - [x] Requirements
 - [x] Design
-- [ ] Implementation
+- [x] Architecture
+- [ ] Implementation (core Must-have flows in place; see the architecture doc for deferred Should items)
 - [ ] Testing
 - [ ] Final presentation
 

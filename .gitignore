@@ -1,5 +1,19 @@
+# Dependencies and builds
 node_modules/
-.env
 dist/
 coverage/
+
+# Environment files (copy the .env.example files instead)
+.env
+.env.*
+!.env.example
+
+# OS / editor noise
 .DS_Store
+Thumbs.db
+
+# JetBrains RubyMine: share run configurations and code style, keep personal state local
+.idea/*
+!.idea/runConfigurations/
+!.idea/codeStyles/
+*.iml

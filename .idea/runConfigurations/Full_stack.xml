@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Full stack (Rails + React)" type="CompoundRunConfigurationType">
+    <toRun name="Backend: Rails server" type="ShConfigurationType" />
+    <toRun name="Frontend: Vite dev server" type="js.build_tools.npm" />
+    <method v="2" />
+  </configuration>
+</component>

@@ -1,0 +1,17 @@
+# Environment and secrets — never commit
+/.env
+/.env.*
+!/.env.example
+/config/master.key
+/config/credentials/*.key
+
+# Logs, temp files, backups
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/tmp/backups/
+
+# Bundler
+/.bundle
+/vendor/bundle

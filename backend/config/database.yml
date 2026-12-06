@@ -1,0 +1,23 @@
+# PostgreSQL. Connection details come from backend/.env (see .env.example)
+# or from DATABASE_URL, which overrides everything below when set.
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV.fetch("DB_HOST", "localhost") %>
+  port: <%= ENV.fetch("DB_PORT", 5432) %>
+  username: <%= ENV.fetch("DB_USERNAME", "bbms") %>
+  password: <%= ENV.fetch("DB_PASSWORD", "bbms") %>
+
+development:
+  <<: *default
+  database: bbms_development
+
+test:
+  <<: *default
+  database: bbms_test
+
+production:
+  <<: *default
+  database: bbms_production
+  url: <%= ENV["DATABASE_URL"] %>
