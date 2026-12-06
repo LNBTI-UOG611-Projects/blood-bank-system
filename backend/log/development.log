@@ -1,0 +1,422 @@
+[dotenv] Set [36mSUPABASE_DATABASE_URL[0m
+[dotenv] Loaded [33m.env[0m
+[dotenv] Set [36mSUPABASE_DATABASE_URL[0m
+[dotenv] Loaded [33m.env[0m
+  [1m[35m (56976.0ms)[0m  [1m[34mselect version() /*application='Backend'*/[0m
+[dotenv] Set [36mSUPABASE_DATABASE_URL[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/" for 127.0.0.1 at 2026-12-06 22:08:44 +0530
+  [1m[35m (193.2ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='Backend'*/[0m
+  [1m[35m (177.7ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Backend'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (341.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Backend'*/[0m
+Processing by Rails::WelcomeController#index as HTML
+  Rendering C:/Ruby40-x64/lib/ruby/gems/4.0.0/gems/railties-8.1.4.1/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered C:/Ruby40-x64/lib/ruby/gems/4.0.0/gems/railties-8.1.4.1/lib/rails/templates/rails/welcome/index.html.erb (Duration: 1.5ms | GC: 0.0ms)
+Completed 200 OK in 256ms (Views: 56.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/icon.png" for 127.0.0.1 at 2026-12-06 22:08:56 +0530
+  
+ActionController::RoutingError (No route matches [GET] "/icon.png"):
+  
+[dotenv] Set [36mSUPABASE_DATABASE_URL[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/api/v1/health" for ::1 at 2026-12-06 22:22:54 +0530
+  
+ActiveRecord::ConnectionNotEstablished (could not translate host name "db.oofqrpcofgcekzafuxjd.supabase.co" to address: Name or service not known
+)
+Caused by: PG::ConnectionBad (could not translate host name "db.oofqrpcofgcekzafuxjd.supabase.co" to address: Name or service not known
+)
+
+Information for: ActiveRecord::ConnectionNotEstablished (could not translate host name "db.oofqrpcofgcekzafuxjd.supabase.co" to address: Name or service not known
+):
+  
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql_adapter.rb:61:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter.new_client'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql_adapter.rb:960:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter#connect'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql_adapter.rb:972:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter#reconnect'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:724:in 'block (2 levels) in ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:1302:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#attempt_configure_connection'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:721:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activesupport (8.1.4.1) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:720:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:835:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#verify!'
+activesupport (8.1.4.1) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:822:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#verify!'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:844:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#connect!'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:1061:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#with_raw_connection'
+activesupport (8.1.4.1) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:1060:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#with_raw_connection'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql/quoting.rb:128:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::Quoting#quote_string'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract/quoting.rb:75:in 'ActiveRecord::ConnectionAdapters::Quoting#quote'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql/quoting.rb:122:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::Quoting#quote'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql/schema_statements.rb:1192:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::SchemaStatements#quoted_scope'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql/schema_statements.rb:1169:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::SchemaStatements#data_source_sql'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract/schema_statements.rb:61:in 'ActiveRecord::ConnectionAdapters::SchemaStatements#table_exists?'
+activerecord (8.1.4.1) lib/active_record/schema_migration.rb:55:in 'block in ActiveRecord::SchemaMigration#create_table'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract/connection_pool.rb:465:in 'ActiveRecord::ConnectionAdapters::ConnectionPool#with_connection'
+activerecord (8.1.4.1) lib/active_record/schema_migration.rb:54:in 'ActiveRecord::SchemaMigration#create_table'
+activerecord (8.1.4.1) lib/active_record/migration.rb:1440:in 'ActiveRecord::Migrator#initialize'
+activerecord (8.1.4.1) lib/active_record/migration.rb:1288:in 'ActiveRecord::MigrationContext#open'
+activerecord (8.1.4.1) lib/active_record/migration.rb:763:in 'block (2 levels) in ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.4.1) lib/active_record/migration/pending_migration_connection.rb:8:in 'ActiveRecord::PendingMigrationConnection.with_temporary_pool'
+activerecord (8.1.4.1) lib/active_record/migration.rb:762:in 'block in ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.4.1) lib/active_record/migration.rb:761:in 'Array#each'
+activerecord (8.1.4.1) lib/active_record/migration.rb:761:in 'ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.4.1) lib/active_record/migration.rb:740:in 'ActiveRecord::Migration.check_pending_migrations'
+activerecord (8.1.4.1) lib/active_record/migration.rb:660:in 'block (2 levels) in ActiveRecord::Migration::CheckPending#call'
+activesupport (8.1.4.1) lib/active_support/file_update_checker.rb:88:in 'ActiveSupport::FileUpdateChecker#execute'
+activerecord (8.1.4.1) lib/active_record/migration.rb:665:in 'block in ActiveRecord::Migration::CheckPending#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:657:in 'Thread::Mutex#synchronize'
+activerecord (8.1.4.1) lib/active_record/migration.rb:657:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+rack-cors (3.0.0) lib/rack/cors.rb:102:in 'Rack::Cors#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+
+Information for cause: PG::ConnectionBad (could not translate host name "db.oofqrpcofgcekzafuxjd.supabase.co" to address: Name or service not known
+):
+  
+pg-1.7.1-x64-mingw (ucrt) lib/pg/connection.rb:1034:in 'PG::Connection.connect_start'
+pg-1.7.1-x64-mingw (ucrt) lib/pg/connection.rb:1034:in 'PG::Connection.connect_to_hosts'
+pg-1.7.1-x64-mingw (ucrt) lib/pg/connection.rb:953:in 'PG::Connection.new'
+pg-1.7.1-x64-mingw (ucrt) lib/pg.rb:88:in 'PG.connect'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql_adapter.rb:58:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter.new_client'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql_adapter.rb:960:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter#connect'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql_adapter.rb:972:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter#reconnect'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:724:in 'block (2 levels) in ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:1302:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#attempt_configure_connection'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:721:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activesupport (8.1.4.1) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:720:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:835:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#verify!'
+activesupport (8.1.4.1) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:822:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#verify!'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:844:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#connect!'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:1061:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#with_raw_connection'
+activesupport (8.1.4.1) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:1060:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#with_raw_connection'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql/quoting.rb:128:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::Quoting#quote_string'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract/quoting.rb:75:in 'ActiveRecord::ConnectionAdapters::Quoting#quote'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql/quoting.rb:122:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::Quoting#quote'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql/schema_statements.rb:1192:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::SchemaStatements#quoted_scope'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql/schema_statements.rb:1169:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::SchemaStatements#data_source_sql'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract/schema_statements.rb:61:in 'ActiveRecord::ConnectionAdapters::SchemaStatements#table_exists?'
+activerecord (8.1.4.1) lib/active_record/schema_migration.rb:55:in 'block in ActiveRecord::SchemaMigration#create_table'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract/connection_pool.rb:465:in 'ActiveRecord::ConnectionAdapters::ConnectionPool#with_connection'
+activerecord (8.1.4.1) lib/active_record/schema_migration.rb:54:in 'ActiveRecord::SchemaMigration#create_table'
+activerecord (8.1.4.1) lib/active_record/migration.rb:1440:in 'ActiveRecord::Migrator#initialize'
+activerecord (8.1.4.1) lib/active_record/migration.rb:1288:in 'ActiveRecord::MigrationContext#open'
+activerecord (8.1.4.1) lib/active_record/migration.rb:763:in 'block (2 levels) in ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.4.1) lib/active_record/migration/pending_migration_connection.rb:8:in 'ActiveRecord::PendingMigrationConnection.with_temporary_pool'
+activerecord (8.1.4.1) lib/active_record/migration.rb:762:in 'block in ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.4.1) lib/active_record/migration.rb:761:in 'Array#each'
+activerecord (8.1.4.1) lib/active_record/migration.rb:761:in 'ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.4.1) lib/active_record/migration.rb:740:in 'ActiveRecord::Migration.check_pending_migrations'
+activerecord (8.1.4.1) lib/active_record/migration.rb:660:in 'block (2 levels) in ActiveRecord::Migration::CheckPending#call'
+activesupport (8.1.4.1) lib/active_support/file_update_checker.rb:88:in 'ActiveSupport::FileUpdateChecker#execute'
+activerecord (8.1.4.1) lib/active_record/migration.rb:665:in 'block in ActiveRecord::Migration::CheckPending#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:657:in 'Thread::Mutex#synchronize'
+activerecord (8.1.4.1) lib/active_record/migration.rb:657:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+rack-cors (3.0.0) lib/rack/cors.rb:102:in 'Rack::Cors#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/favicon.ico" for ::1 at 2026-12-06 22:23:19 +0530
+  
+ActiveRecord::ConnectionNotEstablished (could not translate host name "db.oofqrpcofgcekzafuxjd.supabase.co" to address: Name or service not known
+)
+Caused by: PG::ConnectionBad (could not translate host name "db.oofqrpcofgcekzafuxjd.supabase.co" to address: Name or service not known
+)
+
+Information for: ActiveRecord::ConnectionNotEstablished (could not translate host name "db.oofqrpcofgcekzafuxjd.supabase.co" to address: Name or service not known
+):
+  
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql_adapter.rb:61:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter.new_client'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql_adapter.rb:960:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter#connect'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql_adapter.rb:972:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter#reconnect'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:724:in 'block (2 levels) in ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:1302:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#attempt_configure_connection'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:721:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activesupport (8.1.4.1) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:720:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:835:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#verify!'
+activesupport (8.1.4.1) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:822:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#verify!'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:844:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#connect!'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:1061:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#with_raw_connection'
+activesupport (8.1.4.1) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:1060:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#with_raw_connection'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql/quoting.rb:128:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::Quoting#quote_string'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract/quoting.rb:75:in 'ActiveRecord::ConnectionAdapters::Quoting#quote'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql/quoting.rb:122:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::Quoting#quote'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql/schema_statements.rb:1192:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::SchemaStatements#quoted_scope'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql/schema_statements.rb:1169:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::SchemaStatements#data_source_sql'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract/schema_statements.rb:61:in 'ActiveRecord::ConnectionAdapters::SchemaStatements#table_exists?'
+activerecord (8.1.4.1) lib/active_record/schema_migration.rb:55:in 'block in ActiveRecord::SchemaMigration#create_table'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract/connection_pool.rb:465:in 'ActiveRecord::ConnectionAdapters::ConnectionPool#with_connection'
+activerecord (8.1.4.1) lib/active_record/schema_migration.rb:54:in 'ActiveRecord::SchemaMigration#create_table'
+activerecord (8.1.4.1) lib/active_record/migration.rb:1440:in 'ActiveRecord::Migrator#initialize'
+activerecord (8.1.4.1) lib/active_record/migration.rb:1288:in 'ActiveRecord::MigrationContext#open'
+activerecord (8.1.4.1) lib/active_record/migration.rb:763:in 'block (2 levels) in ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.4.1) lib/active_record/migration/pending_migration_connection.rb:8:in 'ActiveRecord::PendingMigrationConnection.with_temporary_pool'
+activerecord (8.1.4.1) lib/active_record/migration.rb:762:in 'block in ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.4.1) lib/active_record/migration.rb:761:in 'Array#each'
+activerecord (8.1.4.1) lib/active_record/migration.rb:761:in 'ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.4.1) lib/active_record/migration.rb:740:in 'ActiveRecord::Migration.check_pending_migrations'
+activerecord (8.1.4.1) lib/active_record/migration.rb:660:in 'block (2 levels) in ActiveRecord::Migration::CheckPending#call'
+activesupport (8.1.4.1) lib/active_support/file_update_checker.rb:88:in 'ActiveSupport::FileUpdateChecker#execute'
+activerecord (8.1.4.1) lib/active_record/migration.rb:665:in 'block in ActiveRecord::Migration::CheckPending#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:657:in 'Thread::Mutex#synchronize'
+activerecord (8.1.4.1) lib/active_record/migration.rb:657:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+rack-cors (3.0.0) lib/rack/cors.rb:102:in 'Rack::Cors#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+
+Information for cause: PG::ConnectionBad (could not translate host name "db.oofqrpcofgcekzafuxjd.supabase.co" to address: Name or service not known
+):
+  
+pg-1.7.1-x64-mingw (ucrt) lib/pg/connection.rb:1034:in 'PG::Connection.connect_start'
+pg-1.7.1-x64-mingw (ucrt) lib/pg/connection.rb:1034:in 'PG::Connection.connect_to_hosts'
+pg-1.7.1-x64-mingw (ucrt) lib/pg/connection.rb:953:in 'PG::Connection.new'
+pg-1.7.1-x64-mingw (ucrt) lib/pg.rb:88:in 'PG.connect'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql_adapter.rb:58:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter.new_client'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql_adapter.rb:960:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter#connect'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql_adapter.rb:972:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter#reconnect'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:724:in 'block (2 levels) in ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:1302:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#attempt_configure_connection'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:721:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activesupport (8.1.4.1) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:720:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:835:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#verify!'
+activesupport (8.1.4.1) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:822:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#verify!'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:844:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#connect!'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:1061:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#with_raw_connection'
+activesupport (8.1.4.1) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract_adapter.rb:1060:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#with_raw_connection'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql/quoting.rb:128:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::Quoting#quote_string'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract/quoting.rb:75:in 'ActiveRecord::ConnectionAdapters::Quoting#quote'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql/quoting.rb:122:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::Quoting#quote'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql/schema_statements.rb:1192:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::SchemaStatements#quoted_scope'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/postgresql/schema_statements.rb:1169:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::SchemaStatements#data_source_sql'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract/schema_statements.rb:61:in 'ActiveRecord::ConnectionAdapters::SchemaStatements#table_exists?'
+activerecord (8.1.4.1) lib/active_record/schema_migration.rb:55:in 'block in ActiveRecord::SchemaMigration#create_table'
+activerecord (8.1.4.1) lib/active_record/connection_adapters/abstract/connection_pool.rb:465:in 'ActiveRecord::ConnectionAdapters::ConnectionPool#with_connection'
+activerecord (8.1.4.1) lib/active_record/schema_migration.rb:54:in 'ActiveRecord::SchemaMigration#create_table'
+activerecord (8.1.4.1) lib/active_record/migration.rb:1440:in 'ActiveRecord::Migrator#initialize'
+activerecord (8.1.4.1) lib/active_record/migration.rb:1288:in 'ActiveRecord::MigrationContext#open'
+activerecord (8.1.4.1) lib/active_record/migration.rb:763:in 'block (2 levels) in ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.4.1) lib/active_record/migration/pending_migration_connection.rb:8:in 'ActiveRecord::PendingMigrationConnection.with_temporary_pool'
+activerecord (8.1.4.1) lib/active_record/migration.rb:762:in 'block in ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.4.1) lib/active_record/migration.rb:761:in 'Array#each'
+activerecord (8.1.4.1) lib/active_record/migration.rb:761:in 'ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.4.1) lib/active_record/migration.rb:740:in 'ActiveRecord::Migration.check_pending_migrations'
+activerecord (8.1.4.1) lib/active_record/migration.rb:660:in 'block (2 levels) in ActiveRecord::Migration::CheckPending#call'
+activesupport (8.1.4.1) lib/active_support/file_update_checker.rb:88:in 'ActiveSupport::FileUpdateChecker#execute'
+activerecord (8.1.4.1) lib/active_record/migration.rb:665:in 'block in ActiveRecord::Migration::CheckPending#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:657:in 'Thread::Mutex#synchronize'
+activerecord (8.1.4.1) lib/active_record/migration.rb:657:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+rack-cors (3.0.0) lib/rack/cors.rb:102:in 'Rack::Cors#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+[dotenv] Set [36mSUPABASE_DATABASE_URL[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/api/v1/health" for ::1 at 2026-12-06 22:34:51 +0530
+  [1m[36mActiveRecord::SchemaMigration Load (189.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Backend'*/[0m
+  
+ArgumentError (Invalid route name, already in use: 'rails_health_check' 
+You may have defined two routes with the same name using the `:as` option, or you may be overriding a route already defined by a resource with the same naming. For the latter, you can restrict the routes created with `resources` as explained here: 
+https://guides.rubyonrails.org/routing.html#restricting-the-routes-created):
+  
+config/routes.rb:7:in 'block in <main>'
+config/routes.rb:1:in '<main>'
+Started GET "/favicon.ico" for ::1 at 2026-12-06 22:34:56 +0530
+  
+ArgumentError (Invalid route name, already in use: 'rails_health_check' 
+You may have defined two routes with the same name using the `:as` option, or you may be overriding a route already defined by a resource with the same naming. For the latter, you can restrict the routes created with `resources` as explained here: 
+https://guides.rubyonrails.org/routing.html#restricting-the-routes-created):
+  
+config/routes.rb:7:in 'block in <main>'
+config/routes.rb:1:in '<main>'
+[dotenv] Set [36mSUPABASE_DATABASE_URL[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/api/v1/health" for ::1 at 2026-12-06 22:35:58 +0530
+  [1m[36mActiveRecord::SchemaMigration Load (709.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Backend'*/[0m
+Processing by Api::V1::HealthController#show as HTML
+  [1m[35m (3734.2ms)[0m  [1m[34mSELECT 1 /*action='show',application='Backend',controller='health'*/[0m
+  ↳ app/controllers/api/v1/health_controller.rb:6:in 'Api::V1::HealthController#show'
+Completed 200 OK in 3791ms (Views: 0.9ms | ActiveRecord: 4983.5ms (1 query, 0 cached) | GC: 15.6ms)
+
+
+Started GET "/favicon.ico" for ::1 at 2026-12-06 22:36:10 +0530
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+[dotenv] Set [36mSUPABASE_DATABASE_URL[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/api/v1/health" for ::1 at 2026-12-06 22:41:53 +0530
+Started GET "/api/v1/health" for ::1 at 2026-12-06 22:41:59 +0530
+Started GET "/api/v1/health" for ::1 at 2026-12-06 22:42:08 +0530
+  [1m[36mActiveRecord::SchemaMigration Load (7100.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Backend'*/[0m
+Processing by Api::V1::HealthController#show as JSON
+Processing by Api::V1::HealthController#show as JSON
+Processing by Api::V1::HealthController#show as JSON
+  [1m[35m (96711.3ms)[0m  [1m[34mSELECT 1 /*action='show',application='Backend',controller='health'*/[0m
+  ↳ app/controllers/api/v1/health_controller.rb:6:in 'Api::V1::HealthController#show'
+  [1m[35m (96895.5ms)[0m  [1m[34mSELECT 1 /*action='show',application='Backend',controller='health'*/[0m
+  ↳ app/controllers/api/v1/health_controller.rb:6:in 'Api::V1::HealthController#show'
+  [1m[35m (96898.8ms)[0m  [1m[34mSELECT 1 /*action='show',application='Backend',controller='health'*/[0m
+  ↳ app/controllers/api/v1/health_controller.rb:6:in 'Api::V1::HealthController#show'
+Completed 200 OK in 96946ms (Views: 0.4ms | ActiveRecord: 145232.3ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Completed 200 OK in 96947ms (Views: 0.1ms | ActiveRecord: 145512.4ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Completed 200 OK in 96947ms (Views: 0.1ms | ActiveRecord: 145507.6ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/health" for ::1 at 2026-12-06 22:45:47 +0530
+Started GET "/api/v1/health" for ::1 at 2026-12-06 22:45:47 +0530
+Started GET "/api/v1/health" for ::1 at 2026-12-06 22:45:47 +0530
+Processing by Api::V1::HealthController#show as JSON
+Processing by Api::V1::HealthController#show as JSON
+Processing by Api::V1::HealthController#show as JSON
+  [1m[35m (3981.9ms)[0m  [1m[34mSELECT 1 /*action='show',application='Backend',controller='health'*/[0m
+  ↳ app/controllers/api/v1/health_controller.rb:6:in 'Api::V1::HealthController#show'
+Completed 200 OK in 3986ms (Views: 0.3ms | ActiveRecord: 3981.9ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  [1m[35m (3983.6ms)[0m  [1m[34mSELECT 1 /*action='show',application='Backend',controller='health'*/[0m
+  ↳ app/controllers/api/v1/health_controller.rb:6:in 'Api::V1::HealthController#show'
+Completed 200 OK in 3989ms (Views: 0.2ms | ActiveRecord: 3983.6ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  [1m[35m (3983.8ms)[0m  [1m[34mSELECT 1 /*action='show',application='Backend',controller='health'*/[0m
+  ↳ app/controllers/api/v1/health_controller.rb:6:in 'Api::V1::HealthController#show'
+Completed 200 OK in 3994ms (Views: 0.2ms | ActiveRecord: 3983.7ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/health" for ::1 at 2026-12-06 22:45:51 +0530
+Processing by Api::V1::HealthController#show as JSON
+  [1m[35m (4593.9ms)[0m  [1m[34mSELECT 1 /*action='show',application='Backend',controller='health'*/[0m
+  ↳ app/controllers/api/v1/health_controller.rb:6:in 'Api::V1::HealthController#show'
+Completed 200 OK in 4596ms (Views: 0.2ms | ActiveRecord: 4593.9ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/health" for ::1 at 2026-12-06 22:46:41 +0530
+Processing by Api::V1::HealthController#show as JSON
+  [1m[35m (192.5ms)[0m  [1m[34mSELECT 1 /*action='show',application='Backend',controller='health'*/[0m
+  ↳ app/controllers/api/v1/health_controller.rb:6:in 'Api::V1::HealthController#show'
+Completed 200 OK in 194ms (Views: 0.3ms | ActiveRecord: 192.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/health" for ::1 at 2026-12-06 22:46:41 +0530
+Processing by Api::V1::HealthController#show as JSON
+  [1m[35m (201.5ms)[0m  [1m[34mSELECT 1 /*action='show',application='Backend',controller='health'*/[0m
+  ↳ app/controllers/api/v1/health_controller.rb:6:in 'Api::V1::HealthController#show'
+Completed 200 OK in 205ms (Views: 0.3ms | ActiveRecord: 201.4ms (1 query, 0 cached) | GC: 0.0ms)
+
+
