@@ -11,7 +11,8 @@ covers `backend/` (Rails API) and `frontend/` (React + Vite).
 | Ruby | 3.3.6 (see `backend/.ruby-version`) | Use rbenv, asdf, or RubyInstaller (Windows, with the MSYS2 devkit) |
 | Bundler | 2.5+ | `gem install bundler` |
 | Node.js | 20+ (22 recommended) | For the React frontend |
-| PostgreSQL | 16 | Either Docker (`docker compose up -d db`) or a local install |
+| Supabase project | — | Hosted PostgreSQL for development — see [SUPABASE.md](SUPABASE.md) |
+| PostgreSQL client (`psql`, `pg_dump`) | Same major version as Supabase | Needed for `db/structure.sql` and backups; a local server is only needed to run tests locally |
 | RubyMine | 2025.x or newer | JetBrains Student licence is free with a university email |
 
 ## 2. Open the project
@@ -36,11 +37,14 @@ no semicolons, single quotes in JS). Everything else in `.idea/` stays personal 
 cp backend/.env.example backend/.env
 ```
 
-Then either start PostgreSQL in Docker with the **Database: Start PostgreSQL (Docker)**
-run configuration, or create a `bbms` role with password `bbms` in your local PostgreSQL.
+Set `SUPABASE_DATABASE_URL` in `backend/.env` to your project's **Session pooler**
+connection string. The full walkthrough is in [SUPABASE.md](SUPABASE.md).
 
-Optional: open the **Database** tool window › **+** › **Data Source › PostgreSQL**,
-host `localhost`, user `bbms`, password `bbms`, database `bbms_development` to browse tables.
+Optional: browse the tables from RubyMine. Open the **Database** tool window › **+** ›
+**Data Source › PostgreSQL**, paste the connection string into the **URL** field
+(change the `postgresql://` prefix to `jdbc:postgresql://`, or fill in host, port,
+user and password separately), and on the **SSH/SSL** tab tick **Use SSL**.
+Treat it as the shared team database: avoid editing rows by hand.
 
 ## 4. Shared run configurations
 
@@ -48,14 +52,13 @@ Pick these from the run/debug selector in the toolbar:
 
 | Configuration | What it does |
 |---|---|
-| **Backend: Setup database (create, migrate, seed)** | `bin/rails db:prepare db:seed` — run once, and after pulling new migrations |
+| **Backend: Migrate and seed (Supabase)** | `bin/rails db:migrate db:seed` — run once, and after pulling new migrations |
 | **Backend: Rails server** | API on http://localhost:3000 |
 | **Frontend: Vite dev server** | React app on http://localhost:5173 (proxies `/api` to Rails) |
 | **Full stack (Rails + React)** | Starts both of the above together |
-| **Backend: Rails tests** | Full Minitest suite |
+| **Backend: Rails tests** | Full Minitest suite (needs a disposable local test database — never Supabase; see SUPABASE.md §4) |
 | **Frontend: Lint** | ESLint over `frontend/` |
 | **Backend: Expiry sweep** | Marks expired units and lapsed 30-minute reservations |
-| **Database: Start PostgreSQL (Docker)** | `docker compose up -d db` |
 
 The shell-based configurations need RubyMine's bundled *Shell Script* plugin (enabled by default).
 On Windows, set the interpreter path in each configuration to Git Bash or WSL if RubyMine asks.

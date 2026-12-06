@@ -25,9 +25,8 @@ jobs:
           --health-retries 10
     env:
       RAILS_ENV: test
-      DB_HOST: localhost
-      DB_USERNAME: bbms
-      DB_PASSWORD: bbms
+      # Disposable CI database. Supabase is never used for tests.
+      TEST_DATABASE_URL: postgres://bbms:bbms@localhost:5432/bbms_test
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1

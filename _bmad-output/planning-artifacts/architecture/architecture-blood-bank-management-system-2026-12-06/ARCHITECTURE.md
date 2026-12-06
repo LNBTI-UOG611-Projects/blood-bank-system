@@ -21,7 +21,7 @@ named React on the frontend and Ruby on Rails on the backend; this document adop
 |---|---|---|
 | AD-1 | **Ruby on Rails 8.1 (API-only)** backend, Ruby 3.3 | Team constraint; strong conventions, built-in transactions/validations, Minitest |
 | AD-2 | **React 19 + Vite + MUI** single-page frontend | Team constraint; MUI supplies accessible components (DESIGN.md: "inherit accessible component behavior") |
-| AD-3 | **PostgreSQL 16** | Row locks (`SELECT … FOR UPDATE`), partial unique indexes, check constraints and triggers enforce safety rules in the database as well as in code |
+| AD-3 | **PostgreSQL hosted on Supabase** (development), connected via the session pooler | Managed PostgreSQL with no local install. Row locks (`SELECT … FOR UPDATE`), partial unique indexes, check constraints and triggers enforce safety rules in the database as well as in code. Supabase Auth/Storage/client SDK are **not** used; Rails remains the only way in |
 | AD-4 | **JetBrains RubyMine** as the team IDE | Rails + JavaScript support in one IDE; shared run configurations in `.idea/runConfigurations` |
 | AD-5 | **JSON API under `/api/v1`**, stateless JWT bearer tokens carrying a `session_version` | Logout, disable and password reset revoke every token by incrementing the version (PRD §7.1) |
 | AD-6 | **Authorization in controllers + services, never in the UI** | `allow!(roles)` and `scoped!(record, institution_id)` in `ApplicationController`; cross-institution IDs return 404 and are audited (FR-03, AC-03) |
@@ -29,6 +29,8 @@ named React on the frontend and Ruby on Rails on the backend; this document adop
 | AD-8 | **One availability predicate** — `BloodUnit.available` | Used by stock counts, dashboards, candidate lists, reservation and issue so they always agree (PRD §5.1 rule 5) |
 | AD-9 | **`db/structure.sql`** schema format | Preserves the append-only audit trigger in every environment |
 | AD-10 | **Simulated SMS gateway** (`Campaigns::SimulatedGateway`) | No external integration in v1; deterministic failure path for tests |
+| AD-11 | **Row level security on, with no policies, on every table** | Supabase's auto-generated Data API would otherwise expose tables to anyone with the public anon key, bypassing Rails authorization. Enforced by a test |
+| AD-12 | **Tests run on a disposable local/CI PostgreSQL, never Supabase** | The suite truncates tables. Development reads `SUPABASE_DATABASE_URL` (not `DATABASE_URL`) and `test_helper.rb` refuses non-`*_test` databases |
 
 ## 2. Repository structure
 
@@ -57,8 +59,7 @@ blood-bank-system/
 │       ├── theme/                MUI theme from DESIGN.md tokens
 │       └── utils/                roles, navigation, vocabulary, time (Asia/Colombo)
 ├── .idea/runConfigurations/      Shared RubyMine run configurations
-├── docker-compose.yml            Local PostgreSQL
-└── docs/                         BMAD.md, RUBYMINE.md
+└── docs/                         BMAD.md, RUBYMINE.md, SUPABASE.md
 ```
 
 ## 3. How the safety rules are enforced
@@ -77,7 +78,8 @@ blood-bank-system/
 | Patient identity excluded (FR-04) | No patient fields exist; notes/reference codes matching identifier patterns are rejected |
 | Consent rechecked per attempt (FR-39) | `Campaigns::Dispatch.attempt!` reloads the donor before every attempt; unique `(campaign_id, donor_id)` |
 | Audit append-only and atomic (FR-43) | `Audit.record!` inside each service transaction; PostgreSQL trigger blocks UPDATE/DELETE on `audit_events` |
-| Backup/restore (FR-44) | `script/backup.sh`, `script/restore.sh` → `bin/rails bbms:verify_restore` |
+| Backup/restore (FR-44) | `script/backup.sh`, `script/restore.sh` (public schema, into a scratch database) → `bin/rails bbms:verify_restore` |
+| Data reachable only through Rails | Row level security on every table (Supabase Data API blocked) |
 
 ## 4. Recorded interpretations
 

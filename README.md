@@ -83,7 +83,7 @@ Eight roles, each with least-privilege access enforced by the Rails API (PRD §2
 |---|---|
 | Frontend | React 19, Vite, Material UI, React Router, axios |
 | Backend | Ruby 3.3, Ruby on Rails 8.1 (API-only) |
-| Database | PostgreSQL 16 |
+| Database | PostgreSQL hosted on Supabase (used as a plain managed PostgreSQL server) |
 | Auth | `has_secure_password` (bcrypt) + signed JWT session tokens, Rack::Attack login throttling |
 | Tests | Minitest (Rails), ESLint (React) |
 | IDE | JetBrains RubyMine — see [docs/RUBYMINE.md](docs/RUBYMINE.md) |
@@ -95,7 +95,8 @@ Eight roles, each with least-privilege access enforced by the Rails API (PRD §2
 
 - Ruby 3.3.6 and Bundler
 - Node.js 20+ (22 recommended)
-- PostgreSQL 16 (or Docker to run it)
+- A Supabase project — setup: [docs/SUPABASE.md](docs/SUPABASE.md)
+- PostgreSQL client tools (`psql`, `pg_dump`) matching the Supabase server version
 - JetBrains RubyMine (recommended) — setup guide: [docs/RUBYMINE.md](docs/RUBYMINE.md)
 
 ### Installation
@@ -105,19 +106,16 @@ Eight roles, each with least-privilege access enforced by the Rails API (PRD §2
 git clone https://github.com/LNBTI-UOG611-Projects/blood-bank-system.git
 cd blood-bank-system
 
-# 2. Start PostgreSQL (or use a local install with user/password bbms/bbms)
-docker compose up -d db
-
-# 3. Backend: install gems, create the database, load synthetic data
+# 2. Backend: configure Supabase, install gems, create tables, load synthetic data
 cd backend
-cp .env.example .env
+cp .env.example .env          # then set SUPABASE_DATABASE_URL (see docs/SUPABASE.md)
 bundle install
-bin/rails db:prepare db:seed
+bin/rails db:migrate db:seed
 
-# 4. Start the API on http://localhost:3000
+# 3. Start the API on http://localhost:3000
 bin/rails server -p 3000
 
-# 5. In a second terminal: frontend on http://localhost:5173
+# 4. In a second terminal: frontend on http://localhost:5173
 cd frontend
 cp .env.example .env
 npm install
@@ -130,6 +128,8 @@ Sign in with any seeded account, for example `tech1.a@bbms.test` / `Synthetic#20
 The full list of demo accounts is in [docs/RUBYMINE.md](docs/RUBYMINE.md#5-sign-in).
 
 ### Tests
+
+Tests never touch Supabase: they need a disposable PostgreSQL test database (they also run automatically in GitHub Actions). See [docs/SUPABASE.md](docs/SUPABASE.md#4-tests-use-a-different-database).
 
 ```bash
 cd backend && bin/rails test          # authorization, state rules, concurrency, audit
@@ -168,8 +168,7 @@ blood-bank-system/
 │       ├── theme/               Design tokens from DESIGN.md
 │       ├── utils/
 │       └── views/               One folder per role
-├── docs/                    BMAD.md, RUBYMINE.md
-├── docker-compose.yml       Local PostgreSQL
+├── docs/                    BMAD.md, RUBYMINE.md, SUPABASE.md
 └── README.md
 ```
 
@@ -183,6 +182,7 @@ blood-bank-system/
 | [UX: Experience](_bmad-output/planning-artifacts/ux-designs/ux-Blood-Bank-Management-System-2026-11-27/EXPERIENCE.md) / [Design](_bmad-output/planning-artifacts/ux-designs/ux-Blood-Bank-Management-System-2026-11-27/DESIGN.md) | Behaviour and visual design |
 | [Architecture](_bmad-output/planning-artifacts/architecture/architecture-blood-bank-management-system-2026-12-06/ARCHITECTURE.md) | Stack decisions, structure, where each safety rule is enforced |
 | [RubyMine setup](docs/RUBYMINE.md) | IDE setup, run configurations, demo accounts |
+| [Supabase database](docs/SUPABASE.md) | Connecting Rails to Supabase, row level security, tests, backups |
 
 ## Development Approach
  

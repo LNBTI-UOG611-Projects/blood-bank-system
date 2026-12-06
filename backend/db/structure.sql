@@ -10,6 +10,18 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
+-- Name: public; Type: SCHEMA; Schema: -; Owner: -
+--
+
+
+--
+-- Name: SCHEMA public; Type: COMMENT; Schema: -; Owner: -
+--
+
+COMMENT ON SCHEMA public IS 'standard public schema';
+
+
+--
 -- Name: audit_events_append_only(); Type: FUNCTION; Schema: public; Owner: -
 --
 
@@ -2009,12 +2021,145 @@ ALTER TABLE ONLY public.issues
 
 
 --
+-- Name: ar_internal_metadata; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.ar_internal_metadata ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: audit_events; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.audit_events ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: blood_units; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.blood_units ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: camp_registrations; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.camp_registrations ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: campaign_messages; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.campaign_messages ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: campaigns; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.campaigns ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: camps; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.camps ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: deferrals; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.deferrals ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: donations; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.donations ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: donors; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.donors ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: hospital_requests; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.hospital_requests ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: institutions; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.institutions ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: issues; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.issues ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: reservations; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.reservations ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: rule_sets; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.rule_sets ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: schema_migrations; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.schema_migrations ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: screening_events; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.screening_events ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: service_links; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.service_links ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: sponsors; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.sponsors ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: sponsorship_offers; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.sponsorship_offers ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: state_transitions; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.state_transitions ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: users; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
+
+--
 -- PostgreSQL database dump complete
 --
 
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261206000006'),
 ('20261206000005'),
 ('20261206000004'),
 ('20261206000003'),

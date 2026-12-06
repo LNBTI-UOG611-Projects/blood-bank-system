@@ -47,6 +47,8 @@ module Bbms
 
     # db/structure.sql keeps the append-only audit trigger (FR-43) in the test schema.
     config.active_record.schema_format = :sql
+    # Supabase adds its own schemas (auth, storage, …); only dump ours.
+    config.active_record.dump_schemas = "public"
 
     config.middleware.use Rack::Attack
   end
