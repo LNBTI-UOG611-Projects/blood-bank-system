@@ -1,6 +1,7 @@
 module Api
   module V1
     class RegistrationsController < ApplicationController
+      skip_before_action :authenticate_user!
       REGISTER_LIMIT_STORE = ActiveSupport::Cache::MemoryStore.new
 
       # Stop scripts creating hundreds of accounts

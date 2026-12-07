@@ -7,8 +7,7 @@ module Api
       rate_limit to: 5, within: 1.minute, only: :create, store: LOGIN_LIMIT_STORE,
                  with: -> { render json: { error: "Too many login attempts. Try again in a minute." }, status: :too_many_requests }
 
-      before_action :authenticate_user!, only: :destroy
-
+      skip_before_action :authenticate_user!, only: :create # login is public; logout is not
       # POST /api/v1/auth/login
       def create
         user = User.authenticate_by(email: params[:email].to_s, password: params[:password].to_s)
@@ -26,6 +25,11 @@ module Api
       def destroy
         current_user.increment!(:session_version) # every existing token stops working
         head :no_content
+      end
+
+      # GET /api/v1/auth/me — React calls this on page load to restore the session
+      def show
+        render json: { user: current_user.as_api_json }
       end
     end
   end

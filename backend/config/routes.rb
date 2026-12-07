@@ -9,7 +9,12 @@ Rails.application.routes.draw do
       get "health", to: "health#show"
       post   "auth/login",  to: "sessions#create"
       delete "auth/logout", to: "sessions#destroy"
+      get    "auth/me",       to: "sessions#show"
       post   "auth/register", to: "registrations#create"
+
+      namespace :admin do
+        get "users", to: "users#index"
+      end
     end
   end
   # Defines the root path route ("/")

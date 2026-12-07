@@ -68,3 +68,41 @@ POST http://localhost:3000/api/v1/auth/login
 Content-Type: application/json
 
 { "email": "{{newEmail}}", "password": "Synthetic#2026" }
+
+### 12. Login as technician
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "technician@bbms.test", "password": "Synthetic#2026" }
+
+> {% client.global.set("techToken", response.body.token); %}
+
+### 13. Who am I (expect 200 + technician)
+GET http://localhost:3000/api/v1/auth/me
+Authorization: Bearer {{techToken}}
+
+### 14. Who am I without a token (expect 401)
+GET http://localhost:3000/api/v1/auth/me
+
+### 15. Garbage token (expect 401)
+GET http://localhost:3000/api/v1/auth/me
+Authorization: Bearer not-a-real-token
+
+### 16. Health is still public (expect 200)
+GET http://localhost:3000/api/v1/health
+
+### 17. Technician tries the admin list (expect 403)
+GET http://localhost:3000/api/v1/admin/users
+Authorization: Bearer {{techToken}}
+
+### 18. Login as admin
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "admin@bbms.test", "password": "Synthetic#2026" }
+
+> {% client.global.set("adminToken", response.body.token); %}
+
+### 19. Admin opens the admin list (expect 200 + all users)
+GET http://localhost:3000/api/v1/admin/users
+Authorization: Bearer {{adminToken}}
