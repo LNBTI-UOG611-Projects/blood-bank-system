@@ -1,26 +1,16 @@
-# BBMS frontend — React + Vite
+# React + Vite
 
-```bash
-cp .env.example .env
-npm install
-npm run dev     # http://localhost:5173 — /api is proxied to Rails on :3000
-npm run lint
-npm run build
-```
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Folder conventions (`src/`):
+Currently, two official plugins are available:
 
-| Folder | Contents |
-|---|---|
-| `services/` | `api.js` (axios client, error normalisation) and `bbms.service.js` (one function per Rails endpoint) |
-| `controllers/` | Hooks: `useAuth`, `useApi` (loading + last-updated), `useMutation` |
-| `context/` | `AuthProvider` |
-| `routes/` | `AppRoutes` (one area per role) and `ProtectedRoute` |
-| `layouts/` | App shell: sidebar (drawer on mobile), navbar |
-| `components/` | `DataTable`, `StatusBadge`, `ConfirmDialog`, `FormField`, `ErrorAlert`, … |
-| `views/<role>/` | Screens per role; `views/shared/` for screens used by several roles |
-| `theme/` | MUI theme built from the DESIGN.md tokens |
-| `utils/` | Roles, navigation, vocabularies, Asia/Colombo time formatting |
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-The UI hides actions a role cannot take, but the Rails API is the authority: every
-request is checked for role and institution scope on the server.
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

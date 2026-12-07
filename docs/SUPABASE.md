@@ -1,92 +1,62 @@
 # Database: PostgreSQL on Supabase
 
-The Rails API stores its data in a PostgreSQL database hosted by
-[Supabase](https://supabase.com). Supabase is used **only as a managed PostgreSQL server**:
-sign-in, roles and every business rule stay in Rails. Do not use Supabase Auth,
-Storage, or the Supabase JavaScript client from the React app — the frontend talks
-only to the Rails API.
+The Rails API stores its data in a PostgreSQL database hosted by [Supabase](https://supabase.com). Supabase is used **only as a managed PostgreSQL server** (ARCHITECTURE.md AD-3): sign-in, roles and every business rule stay in Rails. Do not use Supabase Auth, Storage or the Supabase JavaScript client. The React app talks only to the Rails API.
 
 > Synthetic data only. Never load real donor, patient or screening data into the project.
 
-## 1. Create the project (once, by one team member)
+## 1. The team project
 
-1. Create a Supabase project. Note the **database password** you choose.
-2. Share access with teammates via **Organization → Team** in the Supabase dashboard,
-   or share the connection string privately (never in Git, chat logs or screenshots).
+One Supabase project, `blood-bank-system` (region South Asia, Mumbai), is shared by the whole team. The project leader created it and shares the connection string **privately** with each member. Never put it in Git, a group chat or a screenshot.
+
+Supabase's auto-generated **Data API** should stay unused: it would let anyone with the project's public key reach tables directly, bypassing Rails authorization. Choosing **Only Connection String** under *Security options* when creating a project turns it off. Whether or not it is on, the rule in §4 keeps every table closed to it.
 
 ## 2. Connect Rails
 
-1. In Supabase: **Connect** (top bar) or **Project Settings → Database → Connection string**.
-2. Choose **Session pooler** (port `5432`). It works on IPv4 networks and supports
-   everything Rails needs (prepared statements, migrations' advisory locks).
-   The *direct connection* is IPv6-only unless you buy the IPv4 add-on; the
-   *transaction pooler* (port `6543`) needs `DB_PREPARED_STATEMENTS=false`.
-3. Put it in `backend/.env` (copied from `.env.example`):
+1. In the Supabase dashboard: **Connect** (top bar) › **Direct** tab › **Type: URI** › **Method: Session pooler**.
+2. Check the string contains **`pooler.supabase.com:5432`** and the username is **`postgres.<project-ref>`** (with a dot).
 
-   ```bash
-   SUPABASE_DATABASE_URL=postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require
+   | String contains | Use it? |
+   |---|---|
+   | `db.<ref>.supabase.co:5432` | No. Direct connection, IPv6 only, fails on most Sri Lankan networks. |
+   | `pooler.supabase.com:6543` | No. Transaction pooler, no prepared statements. |
+   | `pooler.supabase.com:5432` | **Yes.** Session pooler. |
+
+3. Copy `backend\.env.example` to `backend\.env` and paste the string, replacing `[YOUR-PASSWORD]` **including the brackets**:
+
+   ```
+   SUPABASE_DATABASE_URL=postgresql://postgres.<project-ref>:<password>@aws-0-ap-south-1.pooler.supabase.com:5432/postgres
    ```
 
-4. Create the tables and load the synthetic demo data:
+4. Test it from `backend`:
 
-   ```bash
-   cd backend
-   bin/rails db:migrate
-   bin/rails db:seed
+   ```cmd
+   rails runner "puts ActiveRecord::Base.connection.select_value('select version()')"
    ```
 
-   Supabase already provides the `postgres` database, so `db:create` is not needed.
+   Expected: one line starting with `PostgreSQL`.
 
-Everyone on the team shares this one database, so coordinate migrations: pull,
-run `bin/rails db:migrate`, and commit the updated `db/structure.sql`.
+`config/database.yml` reads this variable **only in the `development` environment**. We use the name `SUPABASE_DATABASE_URL` instead of `DATABASE_URL` on purpose: Rails applies `DATABASE_URL` to every environment, including `test`.
 
-## 3. Row level security (why the migrations enable it)
+## 3. Team rules for the shared database
 
-Supabase publishes every table in the `public` schema through its auto-generated
-REST/GraphQL Data API, callable with the project's public *anon* key. That would
-bypass all Rails authorization. Migration `EnableRowLevelSecurity` turns on RLS with
-**no policies** for every table, so the Data API can read and write nothing, while
-Rails (connected as the table owner) works normally.
+1. **One person runs migrations on Supabase**, and only after the migration is merged into `main`. Everyone else pulls `main`, and their `db/schema.rb` updates.
+2. **Never** run `rails db:drop`, `db:reset`, `db:rollback` or the test suite against Supabase.
+3. **Never edit a migration after it has run** on Supabase. Write a new migration instead.
+4. **Never create or change tables in the Supabase dashboard.** Rails migrations own the schema; otherwise `db/schema.rb` stops matching the database.
+5. Don't edit rows by hand in the Table Editor. Use the app or `db/seeds.rb`.
 
-**Every new table needs it too.** Add this to the migration that creates the table:
+## 4. Row level security for new tables
+
+ARCHITECTURE.md AD-11: every table gets row level security switched on, with no policies, as a second safety layer in case the Data API is ever re-enabled. Rails connects as the table owner and is not affected. Add this to each migration that creates a table:
 
 ```ruby
 execute "ALTER TABLE my_new_table ENABLE ROW LEVEL SECURITY"
 ```
 
-`test/models/row_level_security_test.rb` fails if any table is missing it, and the
-Supabase dashboard's *Security Advisor* should report no "RLS disabled" warnings.
+## 5. Tests never use Supabase
 
-## 4. Tests use a different database
+Running the test suite empties the test database, so tests use a separate, disposable PostgreSQL database (`backend_test` in `config/database.yml`), never Supabase (ARCHITECTURE.md AD-12). Setting up a local PostgreSQL for tests on Windows is planned for when the first tests are written.
 
-The test suite truncates tables, so it must **never** run against Supabase. Rails
-reads the Supabase URL only in the development environment, and
-`test/test_helper.rb` refuses to run unless the database name ends in `_test`.
+## 6. Schema file
 
-Tests use a disposable PostgreSQL database, set with `TEST_DATABASE_URL`
-(default `postgres://bbms:bbms@localhost:5432/bbms_test`). Options:
-
-- **GitHub Actions** runs the suite on every push and pull request — no local setup needed.
-- **A local PostgreSQL install** (Postgres.app on macOS, the EDB installer on Windows,
-  `apt install postgresql` on Linux) with a `bbms` user, then `bin/rails db:test:prepare`.
-
-## 5. Schema dump
-
-`db/structure.sql` contains only the `public` schema (Supabase's `auth`, `storage`,
-etc. are excluded). `pg_dump` must be the same major version as the Supabase server
-(see **Project Settings → Infrastructure**) or newer; install a matching PostgreSQL
-client if `bin/rails db:migrate` reports a version mismatch.
-
-## 6. Backup and restore (FR-44)
-
-Supabase makes its own daily backups. The project's own demonstration is:
-
-```bash
-script/backup.sh                                       # dumps the public schema to tmp/backups/
-script/restore.sh tmp/backups/<file>.dump "<scratch-database-url>"
-```
-
-Restore into a **scratch** database (a second Supabase project, or a local
-`*_restore_check` database); it replaces the target's `public` schema and then runs
-`bin/rails bbms:verify_restore`. The script refuses to overwrite the URL in
-`SUPABASE_DATABASE_URL` unless you pass `CONFIRM_OVERWRITE=yes`.
+We use Rails' default `db/schema.rb` (ARCHITECTURE.md AD-9). Commit it whenever a migration changes it.

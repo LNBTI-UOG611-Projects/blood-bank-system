@@ -1,17 +1,19 @@
-# Environment and secrets — never commit
-/.env
-/.env.*
+/.env*
 !/.env.example
-/config/master.key
-/config/credentials/*.key
-
-# Logs, temp files, backups
 /log/*
 /tmp/*
 !/log/.keep
 !/tmp/.keep
-/tmp/backups/
+/tmp/pids/*
+!/tmp/pids/
+!/tmp/pids/.keep
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/
+!/tmp/storage/.keep
+/config/*.key
 
-# Bundler
-/.bundle
-/vendor/bundle
+# Ignore key files for decrypting credentials and more.
+/config/*.key
+

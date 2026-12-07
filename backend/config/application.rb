@@ -1,24 +1,12 @@
 require_relative "boot"
 
-require "rails"
-# Pick the frameworks you want:
-require "active_model/railtie"
-require "active_job/railtie"
-require "active_record/railtie"
-# require "active_storage/engine"
-require "action_controller/railtie"
-require "action_mailer/railtie"
-# require "action_mailbox/engine"
-# require "action_text/engine"
-require "action_view/railtie"
-# require "action_cable/engine"
-require "rails/test_unit/railtie"
+require "rails/all"
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
-module Bbms
+module Backend
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
@@ -26,7 +14,7 @@ module Bbms
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
-    config.autoload_lib(ignore: %w[assets tasks bbms])
+    config.autoload_lib(ignore: %w[assets tasks])
 
     # Configuration for the application, engines, and railties goes here.
     #
@@ -41,15 +29,6 @@ module Bbms
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
 
-    # PRD A-6: store UTC, display Asia/Colombo.
-    config.time_zone = "Asia/Colombo"
-    config.active_record.default_timezone = :utc
-
-    # db/structure.sql keeps the append-only audit trigger (FR-43) in the test schema.
-    config.active_record.schema_format = :sql
-    # Supabase adds its own schemas (auth, storage, …); only dump ours.
-    config.active_record.dump_schemas = "public"
-
-    config.middleware.use Rack::Attack
+    config.time_zone = "Sri Jayawardenepura"   # Rails' name for Asia/Colombo
   end
 end
