@@ -17,3 +17,28 @@ Thumbs.db
 !.idea/runConfigurations/
 !.idea/codeStyles/
 *.iml
+
+# Environment files (secrets) — keep only the template
+/.env*
+!/.env.example
+
+# Logs and temporary files — keep the empty folders
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+# Process IDs
+/tmp/pids/*
+!/tmp/pids/
+!/tmp/pids/.keep
+
+# Uploaded files in development
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/
+!/tmp/storage/.keep
+
+# Key that decrypts config/credentials.yml.enc — NEVER commit
+/config/master.key
