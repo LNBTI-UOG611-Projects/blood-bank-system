@@ -25,3 +25,46 @@ Authorization: Bearer {{token}}
 ### 5. Logout again with the SAME token (expect 401 — it was cancelled)
 DELETE http://localhost:3000/api/v1/auth/logout
 Authorization: Bearer {{token}}
+
+### 6. Register a new donor (expect 201 + token)
+POST http://localhost:3000/api/v1/auth/register
+Content-Type: application/json
+
+{ "user": { "full_name": "Synthetic New Donor", "email": "donor{{$timestamp}}@bbms.test",
+  "password": "Synthetic#2026", "password_confirmation": "Synthetic#2026", "role": "donor" } }
+
+> {% client.global.set("newEmail", response.body.user.email); %}
+
+### 7. Same email again (expect 422 — email taken)
+POST http://localhost:3000/api/v1/auth/register
+Content-Type: application/json
+
+{ "user": { "full_name": "Copy", "email": "{{newEmail}}", "password": "Synthetic#2026",
+  "password_confirmation": "Synthetic#2026", "role": "donor" } }
+
+### 8. Try to register as admin (expect 422 — role refused)
+POST http://localhost:3000/api/v1/auth/register
+Content-Type: application/json
+
+{ "user": { "full_name": "Hacker", "email": "hacker{{$timestamp}}@bbms.test", "password": "Synthetic#2026",
+  "password_confirmation": "Synthetic#2026", "role": "admin" } }
+
+### 9. Sneak in a bank (expect 201, but institution = null)
+POST http://localhost:3000/api/v1/auth/register
+Content-Type: application/json
+
+{ "user": { "full_name": "Sneaky Sponsor", "email": "sponsor{{$timestamp}}@bbms.test", "password": "Synthetic#2026",
+  "password_confirmation": "Synthetic#2026", "role": "sponsor", "institution_id": 1, "active": false } }
+
+### 10. Passwords don't match + too short (expect 422 with both errors)
+POST http://localhost:3000/api/v1/auth/register
+Content-Type: application/json
+
+{ "user": { "full_name": "Typo", "email": "typo{{$timestamp}}@bbms.test", "password": "short",
+  "password_confirmation": "different", "role": "donor" } }
+
+### 11. Log in with the donor from request 6 (expect 201)
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "{{newEmail}}", "password": "Synthetic#2026" }
