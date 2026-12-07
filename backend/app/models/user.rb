@@ -40,6 +40,16 @@ class User < ApplicationRecord
     update!(active: false, disabled_at: Time.current, session_version: session_version + 1)
   end
 
+  # What the API may reveal about a user (never password_digest or session_version)
+  def as_api_json
+    {
+      id: id,
+      email: email,
+      full_name: full_name,
+      role: role,
+      institution: institution && { id: institution.id, name: institution.name, kind: institution.kind }
+    }
+  end
   private
 
   def institution_matches_role

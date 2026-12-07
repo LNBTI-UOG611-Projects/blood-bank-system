@@ -47,3 +47,5 @@ group :development, :test do
   # Loads backend/.env (Supabase URL) in development and test
   gem "dotenv", groups: %i[development test]
 end
+
+gem "jwt", "~> 3.4"

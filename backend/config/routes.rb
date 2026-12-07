@@ -7,6 +7,8 @@ Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
       get "health", to: "health#show"
+      post   "auth/login",  to: "sessions#create"
+      delete "auth/logout", to: "sessions#destroy"
     end
   end
   # Defines the root path route ("/")

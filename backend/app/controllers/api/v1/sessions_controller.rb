@@ -1,0 +1,32 @@
+module Api
+  module V1
+    class SessionsController < ApplicationController
+      LOGIN_LIMIT_STORE = ActiveSupport::Cache::MemoryStore.new
+
+      # PRD §7.1: login throttling — 5 attempts per minute per computer
+      rate_limit to: 5, within: 1.minute, only: :create, store: LOGIN_LIMIT_STORE,
+                 with: -> { render json: { error: "Too many login attempts. Try again in a minute." }, status: :too_many_requests }
+
+      before_action :authenticate_user!, only: :destroy
+
+      # POST /api/v1/auth/login
+      def create
+        user = User.authenticate_by(email: params[:email].to_s, password: params[:password].to_s)
+
+        if user&.active?
+          render json: { token: AuthToken.issue(user), user: user.as_api_json }, status: :created
+        else
+          # Same answer for unknown email, wrong password and disabled account,
+          # so an attacker cannot learn which emails exist
+          render json: { error: "Invalid email or password" }, status: :unauthorized
+        end
+      end
+
+      # DELETE /api/v1/auth/logout
+      def destroy
+        current_user.increment!(:session_version) # every existing token stops working
+        head :no_content
+      end
+    end
+  end
+end
