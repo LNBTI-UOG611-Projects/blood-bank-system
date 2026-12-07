@@ -82,95 +82,85 @@ Eight roles, each with least-privilege access enforced by the Rails API (PRD §2
 | Layer | Technology |
 |---|---|
 | Frontend | React 19, Vite, Material UI, React Router, axios |
-| Backend | Ruby 3.3, Ruby on Rails 8.1 (API-only) |
+| Backend | Ruby 4.0, Ruby on Rails 8.1 (API-only) |
 | Database | PostgreSQL hosted on Supabase (used as a plain managed PostgreSQL server) |
-| Auth | `has_secure_password` (bcrypt) + signed JWT session tokens, Rack::Attack login throttling |
-| Tests | Minitest (Rails), ESLint (React) |
-| IDE | JetBrains RubyMine — see [docs/RUBYMINE.md](docs/RUBYMINE.md) |
-| Version control / CI | Git, GitHub, GitHub Actions |
+| Auth (planned) | `has_secure_password` (bcrypt) + signed JWT session tokens |
+| Tests (planned) | Minitest (Rails), ESLint (React) |
+| Dev environment | Native Windows: RubyInstaller (Ruby+Devkit), Command Prompt, JetBrains RubyMine — see [docs/RUBYMINE.md](docs/RUBYMINE.md) |
+| Version control | Git, GitHub |
 
 ## Getting Started
 
 ### Prerequisites
 
-- Ruby 3.3.6 and Bundler
-- Node.js 20+ (22 recommended)
-- A Supabase project — setup: [docs/SUPABASE.md](docs/SUPABASE.md)
-- PostgreSQL client tools (`psql`, `pg_dump`) matching the Supabase server version
-- JetBrains RubyMine (recommended) — setup guide: [docs/RUBYMINE.md](docs/RUBYMINE.md)
+- RubyInstaller **Ruby+Devkit 4.0.x (x64)**, with `ridk install` completed
+- Rails 8.1 (`gem install rails`)
+- Node.js 20.19+ or 22.12+
+- Git for Windows
+- Access to the team Supabase project (ask the project leader for the connection string)
+- JetBrains RubyMine (free for non-commercial use)
 
-### Installation
+Full step-by-step setup and common Windows errors: [docs/RUBYMINE.md](docs/RUBYMINE.md).
 
-```bash
-# 1. Clone the repository
+### Installation (Command Prompt)
+
+```cmd
+:: 1. Clone (run this from the folder that should CONTAIN the project, e.g. D:\RubyProjects)
 git clone https://github.com/LNBTI-UOG611-Projects/blood-bank-system.git
 cd blood-bank-system
 
-# 2. Backend: configure Supabase, install gems, create tables, load synthetic data
+:: 2. Backend
 cd backend
-cp .env.example .env          # then set SUPABASE_DATABASE_URL (see docs/SUPABASE.md)
+copy .env.example .env
+:: open backend\.env and paste the Supabase Session pooler string (see docs/SUPABASE.md)
 bundle install
-bin/rails db:migrate db:seed
+rails server
 
-# 3. Start the API on http://localhost:3000
-bin/rails server -p 3000
-
-# 4. In a second terminal: frontend on http://localhost:5173
+:: 3. Frontend (second terminal)
 cd frontend
-cp .env.example .env
+copy .env.example .env
 npm install
 npm run dev
 ```
 
-In RubyMine, the shared **Full stack (Rails + React)** run configuration starts both servers.
+Open http://localhost:5173. The **System check** page should show *API: ok* and *Database: connected*.
 
-Sign in with any seeded account, for example `tech1.a@bbms.test` / `Synthetic#2026`.
-The full list of demo accounts is in [docs/RUBYMINE.md](docs/RUBYMINE.md#5-sign-in).
+> On Windows, write `rails ...` instead of the `bin/rails ...` used in Rails guides: Command Prompt cannot run `bin/rails` directly.
 
-### Tests
+### Never commit
 
-Tests never touch Supabase: they need a disposable PostgreSQL test database (they also run automatically in GitHub Actions). See [docs/SUPABASE.md](docs/SUPABASE.md#4-tests-use-a-different-database).
-
-```bash
-cd backend && bin/rails test          # authorization, state rules, concurrency, audit
-cd frontend && npm run lint && npm run build
-```
+`backend/.env`, `frontend/.env` and `backend/config/master.key` are git-ignored. Share secrets privately, never in Git or group chats.
 
 ## Project Structure
 
 ```text
 blood-bank-system/
-├── .github/                 CI workflow, PR template, BMAD agent definitions
-├── .idea/runConfigurations/ Shared RubyMine run configurations
 ├── _bmad/                   BMAD method installation
-├── _bmad-output/            BMAD artifacts
+├── _bmad-output/            BMAD artifacts (the source of truth)
 │   ├── specs/                 SPEC.md (controlling specification)
 │   └── planning-artifacts/    PRD, UX design (DESIGN.md, EXPERIENCE.md), architecture
-├── backend/                 Ruby on Rails API
-│   ├── app/
-│   │   ├── controllers/api/v1/  JSON endpoints (admin/ namespace for Admin)
-│   │   ├── models/              Validations and state machines
-│   │   ├── serializers/         Role-appropriate JSON views
-│   │   └── services/            Audited, transactional business operations
-│   ├── config/
-│   ├── db/                      Migrations, structure.sql, synthetic seeds
-│   ├── lib/                     Errors, vocabularies, rake tasks
-│   ├── script/                  Backup / restore
-│   └── test/                    Minitest suite
+├── backend/                 Ruby on Rails 8.1 API
+│   ├── app/controllers/api/v1/  JSON endpoints (health so far)
+│   ├── app/models/
+│   ├── config/                  routes, database (Supabase via .env), CORS
+│   ├── db/                      migrations and schema.rb
+│   └── test/
 ├── frontend/                React + Vite
 │   └── src/
-│       ├── components/          Shared UI (tables, dialogs, status chips)
-│       ├── context/             Auth provider
-│       ├── controllers/         Hooks (useAuth, useApi)
-│       ├── layouts/             App shell, role sidebar
-│       ├── routes/              Role areas and route guard
-│       ├── services/            API client
-│       ├── theme/               Design tokens from DESIGN.md
-│       ├── utils/
-│       └── views/               One folder per role
+│       ├── services/            axios client + one file per API area
+│       ├── controllers/         hooks (useAuth, useApi)
+│       ├── context/             auth provider
+│       ├── routes/              role areas and route guard
+│       ├── layouts/             app shell, sidebar, navbar
+│       ├── components/          shared UI
+│       ├── views/               one folder per role
+│       ├── theme/               MUI theme from DESIGN.md
+│       └── utils/
 ├── docs/                    BMAD.md, RUBYMINE.md, SUPABASE.md
 └── README.md
 ```
+
+The target structure for each feature is in the [architecture document](_bmad-output/planning-artifacts/architecture/architecture-blood-bank-management-system-2026-12-06/ARCHITECTURE.md) §2.
 
 ## Documentation
 
@@ -180,9 +170,9 @@ blood-bank-system/
 | [Specification](_bmad-output/specs/spec-blood-bank-management-system/SPEC.md) | Controlling capabilities, constraints and non-goals |
 | [PRD](_bmad-output/planning-artifacts/prds/prd-blood-bank-management-system-2026-11-18/prd.md) | Functional requirements (FR-xx) and acceptance criteria (AC-xx) |
 | [UX: Experience](_bmad-output/planning-artifacts/ux-designs/ux-Blood-Bank-Management-System-2026-11-27/EXPERIENCE.md) / [Design](_bmad-output/planning-artifacts/ux-designs/ux-Blood-Bank-Management-System-2026-11-27/DESIGN.md) | Behaviour and visual design |
-| [Architecture](_bmad-output/planning-artifacts/architecture/architecture-blood-bank-management-system-2026-12-06/ARCHITECTURE.md) | Stack decisions, structure, where each safety rule is enforced |
-| [RubyMine setup](docs/RUBYMINE.md) | IDE setup, run configurations, demo accounts |
-| [Supabase database](docs/SUPABASE.md) | Connecting Rails to Supabase, row level security, tests, backups |
+| [Architecture](_bmad-output/planning-artifacts/architecture/architecture-blood-bank-management-system-2026-12-06/ARCHITECTURE.md) | Stack decisions, structure, where each safety rule will be enforced |
+| [Development setup](docs/RUBYMINE.md) | Windows + RubyMine setup, running both apps, common errors |
+| [Supabase database](docs/SUPABASE.md) | Connecting Rails to Supabase, team database rules |
 
 ## Development Approach
  
@@ -191,20 +181,17 @@ We use the **BMAD Method** (Breakthrough Method for Agile AI-Driven Development)
 See [docs/BMAD.md](docs/BMAD.md) for details.
  
 ## Project Status
- 
 
- 
-**Status:** In development
- 
-- [x] Requirements
-- [x] Design
+**Status:** Foundation in place, features in development
+
+- [x] Requirements (SPEC, PRD)
+- [x] Design (UX, wireframes)
 - [x] Architecture
-- [ ] Implementation (core Must-have flows in place; see the architecture doc for deferred Should items)
+- [x] Project foundation: Rails API + React app, Supabase connection, end-to-end health check
+- [ ] Feature implementation (per PRD, member by member)
 - [ ] Testing
 - [ ] Final presentation
 
-
- 
 **Institute:** Lanka Nippon Biztech Institute (LNBTI)
 
  

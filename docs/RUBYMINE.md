@@ -1,91 +1,111 @@
-# Working on BBMS in JetBrains RubyMine
+# Development setup: Windows + RubyMine
 
-RubyMine is the team IDE for both halves of the project: it supports Ruby on Rails
-natively and includes the JavaScript/React tooling from WebStorm, so one window
-covers `backend/` (Rails API) and `frontend/` (React + Vite).
+Every team member develops on **native Windows** with RubyInstaller, Command Prompt (CMD) and JetBrains RubyMine. There is no WSL or Docker. Follow the steps in order and run each check before moving on. The whole setup takes about 45–60 minutes, most of it downloads.
 
-## 1. Install the prerequisites
+> Everyone must use the **same Ruby and Rails versions**: Ruby 4.0.x (see `backend/.ruby-version`) and Rails 8.1.x. Different versions cause "works on my machine" bugs.
 
-| Tool | Version | Notes |
-|---|---|---|
-| Ruby | 3.3.6 (see `backend/.ruby-version`) | Use rbenv, asdf, or RubyInstaller (Windows, with the MSYS2 devkit) |
-| Bundler | 2.5+ | `gem install bundler` |
-| Node.js | 20+ (22 recommended) | For the React frontend |
-| Supabase project | — | Hosted PostgreSQL for development — see [SUPABASE.md](SUPABASE.md) |
-| PostgreSQL client (`psql`, `pg_dump`) | Same major version as Supabase | Needed for `db/structure.sql` and backups; a local server is only needed to run tests locally |
-| RubyMine | 2025.x or newer | JetBrains Student licence is free with a university email |
+## 1. Install Ruby + DevKit
 
-## 2. Open the project
+1. Download the newest **Ruby+Devkit 4.0.x (x64)** from [rubyinstaller.org/downloads](https://rubyinstaller.org/downloads/). Pick a version with **Devkit** in its name: it contains the compiler some gems need.
+2. Choose **Install for me only**. Keep the location `C:\Ruby40-x64`. If the path shown contains a **space**, change it: paths with spaces break some build tools.
+3. Tick **Add Ruby executables to your PATH** and keep **MSYS2 development toolchain** ticked.
+4. On the last screen keep **Run 'ridk install'** ticked. In the black window, press **Enter** to accept `[1,3]`, wait, then press **Enter** on the empty line to close it.
 
-1. **File › Open…** and select the repository root (`blood-bank-system/`).
-2. **Settings › Languages & Frameworks › Ruby Interpreters** (called *Ruby SDK and Gems* in older versions): choose Ruby 3.3.6.
-   RubyMine offers to run `bundle install`; accept it.
-3. If Rails navigation (models ↔ controllers ↔ tests, generators) is not active,
-   use **File › Open…**, select the `backend/` folder and choose **Attach** so it is
-   added as a Rails module next to the root project.
-4. **Settings › Languages & Frameworks › Node.js**: pick your Node 20+ interpreter.
-   RubyMine detects `frontend/package.json`; accept its offer to run `npm install`.
-5. **Settings › Languages & Frameworks › JavaScript › Code Quality Tools › ESLint**:
-   choose *Automatic ESLint configuration* so `frontend/eslint.config.js` is used.
+Check in a **new** CMD window:
 
-The repository shares `.idea/runConfigurations/` and `.idea/codeStyles/` (2-space indent,
-no semicolons, single quotes in JS). Everything else in `.idea/` stays personal and is git-ignored.
-
-## 3. Configure the database
-
-```bash
-cp backend/.env.example backend/.env
+```cmd
+ruby -v
+ridk exec gcc --version
 ```
 
-Set `SUPABASE_DATABASE_URL` in `backend/.env` to your project's **Session pooler**
-connection string. The full walkthrough is in [SUPABASE.md](SUPABASE.md).
+Expected: `ruby 4.0.x ... [x64-mingw-ucrt]`, then a `gcc` version line.
 
-Optional: browse the tables from RubyMine. Open the **Database** tool window › **+** ›
-**Data Source › PostgreSQL**, paste the connection string into the **URL** field
-(change the `postgresql://` prefix to `jdbc:postgresql://`, or fill in host, port,
-user and password separately), and on the **SSH/SSL** tab tick **Use SSL**.
-Treat it as the shared team database: avoid editing rows by hand.
+## 2. Install Rails, Git and Node.js
 
-## 4. Shared run configurations
+```cmd
+gem install rails
+rails -v
+git --version
+node -v
+```
 
-Pick these from the run/debug selector in the toolbar:
-
-| Configuration | What it does |
+| Check | Expected |
 |---|---|
-| **Backend: Migrate and seed (Supabase)** | `bin/rails db:migrate db:seed` — run once, and after pulling new migrations |
-| **Backend: Rails server** | API on http://localhost:3000 |
-| **Frontend: Vite dev server** | React app on http://localhost:5173 (proxies `/api` to Rails) |
-| **Full stack (Rails + React)** | Starts both of the above together |
-| **Backend: Rails tests** | Full Minitest suite (needs a disposable local test database — never Supabase; see SUPABASE.md §4) |
-| **Frontend: Lint** | ESLint over `frontend/` |
-| **Backend: Expiry sweep** | Marks expired units and lapsed 30-minute reservations |
+| `rails -v` | `Rails 8.1.x` |
+| `git --version` | Any recent version. If missing, install Git for Windows. |
+| `node -v` | `v20.19+` or `v22.12+`. If older, install the LTS from nodejs.org. |
 
-The shell-based configurations need RubyMine's bundled *Shell Script* plugin (enabled by default).
-On Windows, set the interpreter path in each configuration to Git Bash or WSL if RubyMine asks.
+"A new release of RubyGems is available" is only a notice. Ignore it.
 
-You can also run a single test from the gutter: open any file under `backend/test/`
-and click the green arrow next to a `test "…" do` block. RubyMine creates a Minitest
-configuration for it automatically, and the debugger works the same way.
+## 3. Set up RubyMine
 
-## 5. Sign in
+1. Install RubyMine. Choose **Non-commercial use** in the licence dialog (learning counts as non-commercial).
+2. **File › Open** the repository root (`blood-bank-system`).
+3. **Settings › Languages & Frameworks › Ruby Interpreters**: select `C:\Ruby40-x64\bin\ruby.exe`.
+4. **Settings › Tools › Terminal › Shell path**: `cmd.exe`. All project commands are written for CMD.
+5. **Settings › Languages & Frameworks › Node.js**: select your Node interpreter.
 
-Open http://localhost:5173 and sign in with any seeded account (password `Synthetic#2026`):
+The repository shares only `.idea/codeStyles/`. Everything else in `.idea/` is personal and git-ignored.
 
-| Role | Email |
+## 4. Clone and run the project
+
+Clone from the folder that should **contain** the project (cloning from inside another `blood-bank-system` folder creates a nested copy):
+
+```cmd
+cd D:\RubyProjects
+git clone https://github.com/LNBTI-UOG611-Projects/blood-bank-system.git
+cd blood-bank-system
+```
+
+**Backend** (terminal 1):
+
+```cmd
+cd backend
+copy .env.example .env
+bundle install
+rails server
+```
+
+Before `rails server`, paste the Supabase **Session pooler** string into `backend\.env` (see [SUPABASE.md](SUPABASE.md)). Check http://localhost:3000/api/v1/health: it must show `"database":"connected"`.
+
+**Frontend** (terminal 2, the **+** button in RubyMine's terminal panel):
+
+```cmd
+cd frontend
+copy .env.example .env
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. The **System check** page must show *API: ok* and *Database: connected*.
+
+## 5. Everyday Windows notes
+
+| Situation | What to do |
 |---|---|
-| Admin | `admin@bbms.test` |
-| Blood bank technician (Bank A) | `tech1.a@bbms.test`, `tech2.a@bbms.test` (two are needed to confirm an issue) |
-| Blood bank manager (Bank A) | `manager.a@bbms.test` |
-| Medical Officer In-Charge (Bank A) | `mo.a@bbms.test` |
-| Camp manager (Bank A) | `camp.a@bbms.test` |
-| Hospital requester (Hospital 1) | `requester.h1@bbms.test` |
-| Donor | `donor1@bbms.test` … `donor10@bbms.test` |
-| Sponsor | `sponsor@bbms.test` |
+| Rails guides say `bin/rails server` | Write `rails server`. CMD cannot run `bin/rails` directly. |
+| You changed the `Gemfile`, `.env` or anything in `config/` except `routes.rb` | Restart `rails server`. Controllers and views reload by themselves. |
+| You changed `frontend\.env` | Restart `npm run dev`. Vite reads `.env` only at startup. |
+| `rails console` is open and you edited code | Type `reload!` |
+| A CMD window seems frozen | Clicking inside CMD starts text selection and **pauses** the program. Press **Esc**. |
 
-Bank B / Hospital 2 accounts (`*.b@bbms.test`, `requester.h2@bbms.test`) exist to demonstrate institution isolation.
+## 6. Common errors
 
-## 6. Useful RubyMine shortcuts for this codebase
+| Error | Fix |
+|---|---|
+| `'ruby'` / `'rails' is not recognized` | Open a **new** CMD window. If it persists, rerun the Ruby installer with the PATH option ticked. |
+| `Failed to build gem native extension` | The DevKit is missing: run `ridk install` and press Enter. |
+| `rails console`: `cannot load such file -- fiddle/import` | Already fixed in our `Gemfile` (`gem "fiddle"`). Run `bundle install`. |
+| `bundle install`: `Could not reach host index.rubygems.org`, then `Could not find gem ...` | A network problem, not a missing gem. Try a mobile hotspot, turn off VPN, run `ipconfig /flushdns`. |
+| `could not translate host name "db.<ref>.supabase.co"` | You used the **Direct** connection (IPv6 only). Use the **Session pooler** string. |
+| `bad URI (is not URI?)` | `[YOUR-PASSWORD]` is still in `backend\.env`. Replace it, brackets included. |
+| `password authentication failed` | Wrong password, or it contains `@ : / # ?`. Reset it to letters and numbers, or encode them (`@` = `%40`). |
+| React page: `Request failed with status code 404`, request goes to `localhost:5173/health` | `frontend\.env` is missing, misnamed, or Vite wasn't restarted. |
+| React page: `blocked by CORS policy` (browser console) | Restart `rails server` after any change to `config/initializers/cors.rb` or the `Gemfile`. |
+| `fatal: You are on a branch yet to be born` / `your current branch appears to be broken` | The folder isn't a proper clone. Delete it and clone again from `D:\RubyProjects`. |
 
-- **Navigate › Rails › Related Symbol** (`Ctrl+Alt+Home` / `⌃⌘↑`): jump between a model, its controller and its test.
-- **Find in Files** for a requirement ID such as `FR-32` shows every place that implements or tests it.
-- **Tools › Run Rails Generator** for new migrations — keep `db/structure.sql` committed afterwards.
+## 7. Git rules for this repository
+
+- Work on your own branch, never directly on `main`. Merge through pull requests.
+- **Never commit** `backend/.env`, `frontend/.env` or `backend/config/master.key`. Check with `git check-ignore -v <file>`: it must print a rule.
+- Commit `Gemfile.lock`, `package-lock.json` and `db/schema.rb`; never commit `node_modules`, `backend/tmp` or `backend/log`.
