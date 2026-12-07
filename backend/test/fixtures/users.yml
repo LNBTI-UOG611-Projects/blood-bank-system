@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  email: MyString
+  password_digest: MyString
+  full_name: MyString
+  role: MyString
+  active: false
+  institution: one
+  session_version: 1
+  disabled_at: 2026-12-07 17:48:14
+
+two:
+  email: MyString
+  password_digest: MyString
+  full_name: MyString
+  role: MyString
+  active: false
+  institution: two
+  session_version: 1
+  disabled_at: 2026-12-07 17:48:14
