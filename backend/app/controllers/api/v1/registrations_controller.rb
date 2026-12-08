@@ -19,7 +19,12 @@ module Api
 
         user = User.new(attrs) # institution, active, session_version never come from the request
 
-        if user.save
+        saved = User.transaction do
+          user.save && Audit.record!(actor: user, action: "user.registered", entity: user, ip: request.remote_ip,
+                                     details: { role: user.role })
+        end
+
+        if saved
           render json: { token: AuthToken.issue(user), user: user.as_api_json }, status: :created
         else
           render json: { errors: user.errors.to_hash(true) }, status: :unprocessable_content

@@ -50,6 +50,12 @@ class User < ApplicationRecord
       institution: institution && { id: institution.id, name: institution.name, kind: institution.kind }
     }
   end
+
+  # The Admin's view of an account (FR-02) — still never the password or session_version
+  def as_admin_json
+    as_api_json.merge(active: active?, disabled_at: disabled_at, created_at: created_at)
+  end
+
   private
 
   def institution_matches_role

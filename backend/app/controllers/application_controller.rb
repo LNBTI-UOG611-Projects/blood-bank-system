@@ -2,6 +2,19 @@ class ApplicationController < ActionController::API
   # FR-03: every endpoint requires a logged-in user unless it explicitly opts out
   before_action :authenticate_user!
 
+  # Turn common errors into clear JSON answers instead of a crash page
+  rescue_from ActiveRecord::RecordNotFound do
+    render json: { error: "Not found" }, status: :not_found
+  end
+
+  rescue_from ActiveRecord::RecordInvalid do |e|
+    render json: { errors: e.record.errors.to_hash(true) }, status: :unprocessable_content
+  end
+
+  rescue_from ServiceError do |e|
+    render json: { error: e.message, errors: { e.field => [e.message] } }, status: :unprocessable_content
+  end
+
   private
 
   def current_user
@@ -18,6 +31,9 @@ class ApplicationController < ActionController::API
   def require_role!(*roles)
     return if roles.map(&:to_s).include?(current_user&.role)
 
+    # FR-42: a blocked attempt is a security event, so it is recorded
+    Audit.record!(actor: current_user, action: "access.denied", outcome: "denied", ip: request.remote_ip,
+                  details: { method: request.method, path: request.path })
     render json: { error: "Not allowed for your role" }, status: :forbidden
   end
 

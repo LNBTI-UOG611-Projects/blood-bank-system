@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_121813) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_100000) do
   create_schema "extensions"
 
   # These are extensions that must be enabled in order to support this database
@@ -19,6 +19,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_121813) do
   enable_extension "extensions.uuid-ossp"
   enable_extension "pg_catalog.plpgsql"
   enable_extension "vault.supabase_vault"
+
+  create_table "public.audit_events", force: :cascade do |t|
+    t.bigint "actor_id"
+    t.string "actor_email"
+    t.string "actor_role"
+    t.bigint "actor_institution_id"
+    t.string "action", null: false
+    t.string "entity_type"
+    t.bigint "entity_id"
+    t.string "outcome", default: "success", null: false
+    t.text "reason"
+    t.jsonb "details", default: {}, null: false
+    t.string "ip_address"
+    t.datetime "created_at", null: false
+    t.index ["action"], name: "index_audit_events_on_action"
+    t.index ["actor_id"], name: "index_audit_events_on_actor_id"
+    t.index ["actor_institution_id"], name: "index_audit_events_on_actor_institution_id"
+    t.index ["created_at"], name: "index_audit_events_on_created_at"
+    t.index ["entity_type", "entity_id"], name: "index_audit_events_on_entity_type_and_entity_id"
+    t.check_constraint "outcome::text = ANY (ARRAY['success'::character varying, 'failure'::character varying, 'denied'::character varying]::text[])", name: "audit_events_outcome_valid"
+  end
 
   create_table "public.institutions", force: :cascade do |t|
     t.string "name", null: false
@@ -45,6 +66,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_121813) do
     t.check_constraint "role::text = ANY (ARRAY['donor'::character varying, 'sponsor'::character varying, 'hospital_requester'::character varying, 'medical_officer'::character varying, 'technician'::character varying, 'camp_manager'::character varying, 'bank_manager'::character varying, 'admin'::character varying]::text[])", name: "users_role_valid"
   end
 
+  add_foreign_key "public.audit_events", "public.users", column: "actor_id"
   add_foreign_key "public.users", "public.institutions"
 
 end

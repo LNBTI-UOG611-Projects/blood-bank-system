@@ -13,17 +13,23 @@ module Api
         user = User.authenticate_by(email: params[:email].to_s, password: params[:password].to_s)
 
         if user&.active?
+          Audit.record!(actor: user, action: "auth.login", entity: user, ip: request.remote_ip)
           render json: { token: AuthToken.issue(user), user: user.as_api_json }, status: :created
         else
           # Same answer for unknown email, wrong password and disabled account,
           # so an attacker cannot learn which emails exist
+          Audit.record!(actor: nil, action: "auth.login_failed", outcome: "failure", ip: request.remote_ip,
+                        details: { email: params[:email].to_s.strip.downcase.first(254) })
           render json: { error: "Invalid email or password" }, status: :unauthorized
         end
       end
 
       # DELETE /api/v1/auth/logout
       def destroy
-        current_user.increment!(:session_version) # every existing token stops working
+        User.transaction do
+          current_user.increment!(:session_version) # every existing token stops working
+          Audit.record!(actor: current_user, action: "auth.logout", entity: current_user, ip: request.remote_ip)
+        end
         head :no_content
       end
 
