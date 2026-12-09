@@ -7,6 +7,24 @@ Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
       get "health", to: "health#show"
+      post   "auth/login",  to: "sessions#create"
+      delete "auth/logout", to: "sessions#destroy"
+      get    "auth/me",       to: "sessions#show"
+      post   "auth/register", to: "registrations#create"
+
+      namespace :admin do
+        # FR-02: account management
+        resources :users, only: %i[index show create update] do
+          member do
+            post :disable
+            post :enable
+            post :reset_password
+          end
+        end
+
+        # FR-43: audit log, read-only
+        resources :audit_events, only: :index
+      end
     end
   end
   # Defines the root path route ("/")

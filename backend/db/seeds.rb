@@ -1,9 +1,49 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Synthetic demo data (PRD FR-06). Safe to run many times: rails db:seed
+# Every person and institution here is fictional.
+
+abort "Seeds are for development only." if Rails.env.production?
+
+SEED_PASSWORD = ENV.fetch("SEED_PASSWORD", "Synthetic#2026")
+
+# ---------- Institutions (2 banks + 2 hospitals, for AC-03 isolation tests) ----------
+def seed_institution(name, kind)
+  Institution.find_or_create_by!(name: name) { |inst| inst.kind = kind }
+end
+
+colombo_bank     = seed_institution("Colombo Blood Bank (synthetic)",     "blood_bank")
+kandy_bank       = seed_institution("Kandy Blood Bank (synthetic)",       "blood_bank")
+colombo_hospital = seed_institution("Colombo General Hospital (synthetic)", "hospital")
+kandy_hospital   = seed_institution("Kandy Teaching Hospital (synthetic)",  "hospital")
+
+# ---------- Users: one per role, plus extras for later tests ----------
+def seed_user(email, role, full_name, institution = nil)
+  user = User.find_or_initialize_by(email: email)
+  user.assign_attributes(full_name: full_name, role: role, institution: institution, active: true)
+  user.password = SEED_PASSWORD if user.new_record?   # never reset an existing password
+  user.save!
+  user
+end
+
+seed_user("admin@bbms.test",       "admin",              "Synthetic Admin")
+seed_user("donor@bbms.test",       "donor",              "Synthetic Donor")
+seed_user("sponsor@bbms.test",     "sponsor",            "Synthetic Sponsor")
+seed_user("requester@bbms.test",   "hospital_requester", "Synthetic Hospital Requester", colombo_hospital)
+seed_user("officer@bbms.test",     "medical_officer",    "Synthetic Medical Officer",    colombo_bank)
+seed_user("technician@bbms.test",  "technician",         "Synthetic Technician",         colombo_bank)
+seed_user("campmanager@bbms.test", "camp_manager",       "Synthetic Camp Manager",       colombo_bank)
+seed_user("bankmanager@bbms.test", "bank_manager",       "Synthetic Bank Manager",       colombo_bank)
+
+# Extras: second technician (two-person issue rule) and second scopes (AC-03)
+seed_user("technician2@bbms.test",       "technician",         "Synthetic Technician 2",       colombo_bank)
+seed_user("kandy.technician@bbms.test",  "technician",         "Synthetic Kandy Technician",   kandy_bank)
+seed_user("kandy.requester@bbms.test",   "hospital_requester", "Synthetic Kandy Requester",    kandy_hospital)
+
+# A disabled account, to prove disabled users cannot log in (FR-01, AC-01)
+disabled = seed_user("disabled@bbms.test", "donor", "Synthetic Disabled Donor")
+disabled.disable! if disabled.active?
+
+puts "Seeded #{Institution.count} institutions and #{User.count} users."
+User.order(:role, :email).each do |u|
+  status = u.active? ? "active" : "DISABLED"
+  puts format("  %-20s %-28s %-9s %s", u.role, u.email, status, u.institution&.name)
+end

@@ -1,34 +1,17 @@
-import { useEffect, useState } from "react";
-import { getHealth } from "./services/health.service";
+import { BrowserRouter } from "react-router-dom";
+import ToastProvider from "./context/ToastProvider";
+import AuthProvider from "./context/AuthProvider";
+import AppRoutes from "./routes/AppRoutes";
 
-function App() {
-  const [health, setHealth] = useState(null);
-  const [error, setError] = useState(null);
-
-  // Runs once when the page loads: ask the API if everything is up
-  useEffect(() => {
-    getHealth()
-      .then(setHealth)
-      .catch((err) => setError(err.message));
-  }, []);
-
+export default function App() {
   return (
-    <main style={{ fontFamily: "sans-serif", padding: 24 }}>
-      <h1>Blood Bank Management System</h1>
-      <h2>System check</h2>
-
-      {error && <p style={{ color: "#b00020" }}>API error: {error}</p>}
-      {!health && !error && <p>Checking the API…</p>}
-
-      {health && (
-        <ul>
-          <li>API: {health.status}</li>
-          <li>Database: {health.database}</li>
-          <li>Rails {health.rails} · Ruby {health.ruby}</li>
-        </ul>
-      )}
-    </main>
+    <BrowserRouter>
+      {/* Toasts outside Auth, so login/logout/session messages can use them */}
+      <ToastProvider>
+        <AuthProvider>
+          <AppRoutes />
+        </AuthProvider>
+      </ToastProvider>
+    </BrowserRouter>
   );
 }
-
-export default App;
