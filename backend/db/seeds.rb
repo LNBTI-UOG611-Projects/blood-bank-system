@@ -6,14 +6,27 @@ abort "Seeds are for development only." if Rails.env.production?
 SEED_PASSWORD = ENV.fetch("SEED_PASSWORD", "Synthetic#2026")
 
 # ---------- Institutions (2 banks + 2 hospitals, for AC-03 isolation tests) ----------
-def seed_institution(name, kind)
-  Institution.find_or_create_by!(name: name) { |inst| inst.kind = kind }
+def seed_institution(name, kind, district:, phone:, bank_type: nil)
+  inst = Institution.find_or_initialize_by(name: name)
+  inst.kind = kind if inst.new_record?
+  inst.assign_attributes(district: district, phone: phone, bank_type: bank_type, active: true)
+  inst.save!
+  inst
 end
 
-colombo_bank     = seed_institution("Colombo Blood Bank (synthetic)",     "blood_bank")
-kandy_bank       = seed_institution("Kandy Blood Bank (synthetic)",       "blood_bank")
-colombo_hospital = seed_institution("Colombo General Hospital (synthetic)", "hospital")
-kandy_hospital   = seed_institution("Kandy Teaching Hospital (synthetic)",  "hospital")
+colombo_bank     = seed_institution("Colombo Blood Bank (synthetic)",       "blood_bank",
+                                    district: "Colombo", phone: "0110000001", bank_type: "national_centre")
+kandy_bank       = seed_institution("Kandy Blood Bank (synthetic)",         "blood_bank",
+                                    district: "Kandy",   phone: "0810000001", bank_type: "cluster_centre")
+colombo_hospital = seed_institution("Colombo General Hospital (synthetic)", "hospital",
+                                    district: "Colombo", phone: "0110000002")
+kandy_hospital   = seed_institution("Kandy Teaching Hospital (synthetic)",  "hospital",
+                                    district: "Kandy",   phone: "0810000002")
+
+# ---------- Which bank each hospital may request from (FR-25) ----------
+[[colombo_hospital, colombo_bank], [kandy_hospital, kandy_bank]].each do |hospital, bank|
+  HospitalBankLink.find_or_create_by!(hospital: hospital, blood_bank: bank) { |link| link.active = true }
+end
 
 # ---------- Users: one per role, plus extras for later tests ----------
 def seed_user(email, role, full_name, institution = nil)
@@ -42,7 +55,7 @@ seed_user("kandy.requester@bbms.test",   "hospital_requester", "Synthetic Kandy 
 disabled = seed_user("disabled@bbms.test", "donor", "Synthetic Disabled Donor")
 disabled.disable! if disabled.active?
 
-puts "Seeded #{Institution.count} institutions and #{User.count} users."
+puts "Seeded #{Institution.count} institutions, #{HospitalBankLink.count} hospital-bank links and #{User.count} users."
 User.order(:role, :email).each do |u|
   status = u.active? ? "active" : "DISABLED"
   puts format("  %-20s %-28s %-9s %s", u.role, u.email, status, u.institution&.name)

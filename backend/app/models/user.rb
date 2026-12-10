@@ -61,6 +61,11 @@ class User < ApplicationRecord
   def institution_matches_role
     expected_kind = INSTITUTION_KIND_FOR_ROLE[role]
 
+    # Nobody can be newly placed in a switched-off institution
+    if institution && !institution.active? && (new_record? || institution_id_changed?)
+      errors.add(:institution, "is inactive")
+    end
+
     if expected_kind.nil? && institution.present?
       errors.add(:institution, "must be empty for #{role}")
     elsif expected_kind && institution&.kind != expected_kind

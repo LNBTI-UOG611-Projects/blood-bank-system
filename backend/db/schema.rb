@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_100100) do
   create_schema "extensions"
 
   # These are extensions that must be enabled in order to support this database
@@ -41,12 +41,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_100000) do
     t.check_constraint "outcome::text = ANY (ARRAY['success'::character varying, 'failure'::character varying, 'denied'::character varying]::text[])", name: "audit_events_outcome_valid"
   end
 
+  create_table "public.hospital_bank_links", force: :cascade do |t|
+    t.bigint "hospital_id", null: false
+    t.bigint "blood_bank_id", null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["blood_bank_id"], name: "index_hospital_bank_links_on_blood_bank_id"
+    t.index ["hospital_id", "blood_bank_id"], name: "index_hospital_bank_links_on_hospital_id_and_blood_bank_id", unique: true
+    t.index ["hospital_id"], name: "index_hospital_bank_links_on_hospital_id"
+    t.check_constraint "hospital_id <> blood_bank_id", name: "hospital_bank_links_not_self"
+  end
+
   create_table "public.institutions", force: :cascade do |t|
     t.string "name", null: false
     t.string "kind", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "district"
+    t.string "phone"
+    t.string "bank_type"
+    t.boolean "active", default: true, null: false
     t.index ["name"], name: "index_institutions_on_name", unique: true
+    t.check_constraint "bank_type IS NULL OR kind::text = 'blood_bank'::text AND (bank_type::text = ANY (ARRAY['national_centre'::character varying, 'cluster_centre'::character varying, 'hospital_bank'::character varying]::text[]))", name: "institutions_bank_type_valid"
     t.check_constraint "kind::text = ANY (ARRAY['blood_bank'::character varying, 'hospital'::character varying]::text[])", name: "institutions_kind_valid"
   end
 
@@ -67,6 +84,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_100000) do
   end
 
   add_foreign_key "public.audit_events", "public.users", column: "actor_id"
+  add_foreign_key "public.hospital_bank_links", "public.institutions", column: "blood_bank_id"
+  add_foreign_key "public.hospital_bank_links", "public.institutions", column: "hospital_id"
   add_foreign_key "public.users", "public.institutions"
 
 end

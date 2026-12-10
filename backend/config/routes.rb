@@ -22,6 +22,18 @@ Rails.application.routes.draw do
           end
         end
 
+        # FR-02: blood banks, hospitals and which bank each hospital may use
+        resources :institutions, only: %i[index show create update] do
+          member do
+            post :deactivate
+            post :activate
+          end
+        end
+
+        resources :hospital_bank_links, only: %i[index create] do
+          member { post :deactivate }
+        end
+
         # FR-43: audit log, read-only
         resources :audit_events, only: :index
       end

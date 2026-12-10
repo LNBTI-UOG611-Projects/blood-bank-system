@@ -1,0 +1,175 @@
+### ===== Step 9.3: Institutions (blood banks, hospitals) + hospital-bank links =====
+### Run IN ORDER. Run "rails db:migrate" and "rails db:seed" first.
+
+### 48. Login as admin
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "admin@bbms.test", "password": "Synthetic#2026" }
+
+> {% client.global.set("adminToken", response.body.token); %}
+
+### 49. List all (expect 4 synthetic institutions with district, phone, bank_type, active, active_staff)
+GET http://localhost:3000/api/v1/admin/institutions
+Authorization: Bearer {{adminToken}}
+
+### 50. Only hospitals (expect 2)
+GET http://localhost:3000/api/v1/admin/institutions?kind=hospital
+Authorization: Bearer {{adminToken}}
+
+### 51. Search by district (expect the 2 Kandy ones)
+GET http://localhost:3000/api/v1/admin/institutions?q=kandy
+Authorization: Bearer {{adminToken}}
+
+### 52. Add a blood bank (expect 201)
+POST http://localhost:3000/api/v1/admin/institutions
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "institution": { "name": "Galle Blood Bank {{$timestamp}} (synthetic)", "kind": "blood_bank",
+  "district": "Galle", "phone": "0910000001", "bank_type": "cluster_centre" } }
+
+> {% client.global.set("bankId", response.body.institution.id); %}
+
+### 53. Add a hospital (expect 201)
+POST http://localhost:3000/api/v1/admin/institutions
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "institution": { "name": "Galle Hospital {{$timestamp}} (synthetic)", "kind": "hospital",
+  "district": "Galle", "phone": "0910000002" } }
+
+> {% client.global.set("hospId", response.body.institution.id); %}
+
+### 54. Hospital WITH a bank_type (expect 422 — "Bank type is only for blood banks")
+POST http://localhost:3000/api/v1/admin/institutions
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "institution": { "name": "Wrong {{$timestamp}}", "kind": "hospital", "bank_type": "cluster_centre" } }
+
+### 55. Same name again (expect 422 — name taken)
+POST http://localhost:3000/api/v1/admin/institutions
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "institution": { "name": "Colombo Blood Bank (synthetic)", "kind": "blood_bank" } }
+
+### 56. Edit the bank's phone (expect 200, new phone)
+PATCH http://localhost:3000/api/v1/admin/institutions/{{bankId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "institution": { "phone": "0910000099" } }
+
+### 57. Try to change kind (expect 200 but kind is UNCHANGED — kind is not accepted on edit)
+PATCH http://localhost:3000/api/v1/admin/institutions/{{bankId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "institution": { "kind": "hospital", "district": "Galle" } }
+
+### 58. Link the new hospital to the new bank (expect 201)
+POST http://localhost:3000/api/v1/admin/hospital_bank_links
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "hospital_id": {{hospId}}, "blood_bank_id": {{bankId}} }
+
+> {% client.global.set("linkId", response.body.link.id); %}
+
+### 59. Same link again (expect 422 — "These two are already linked")
+POST http://localhost:3000/api/v1/admin/hospital_bank_links
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "hospital_id": {{hospId}}, "blood_bank_id": {{bankId}} }
+
+### 60. Wrong way round: bank as hospital (expect 422 — "must be a hospital")
+POST http://localhost:3000/api/v1/admin/hospital_bank_links
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "hospital_id": {{bankId}}, "blood_bank_id": {{hospId}} }
+
+### 61. The hospital's details show the linked bank (expect "linked": [ Galle Blood Bank ])
+GET http://localhost:3000/api/v1/admin/institutions/{{hospId}}
+Authorization: Bearer {{adminToken}}
+
+### 62. All links (expect the 2 seeded + the new one)
+GET http://localhost:3000/api/v1/admin/hospital_bank_links?status=active
+Authorization: Bearer {{adminToken}}
+
+### 63. Remove the link without a reason (expect 422)
+POST http://localhost:3000/api/v1/admin/hospital_bank_links/{{linkId}}/deactivate
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "reason": "" }
+
+### 64. Remove the link with a reason (expect 200, "active": false)
+POST http://localhost:3000/api/v1/admin/hospital_bank_links/{{linkId}}/deactivate
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "reason": "Synthetic test: service agreement ended" }
+
+### 65. Link again — switches the same link back on (expect 201, "active": true)
+POST http://localhost:3000/api/v1/admin/hospital_bank_links
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "hospital_id": {{hospId}}, "blood_bank_id": {{bankId}} }
+
+### 66. Find the Colombo bank id (it has active staff)
+GET http://localhost:3000/api/v1/admin/institutions?kind=blood_bank&q=colombo
+Authorization: Bearer {{adminToken}}
+
+> {% client.global.set("colomboBankId", response.body.institutions[0].id); %}
+
+### 67. Deactivate Colombo bank (expect 422 — "… active staff account(s) still belong here")
+POST http://localhost:3000/api/v1/admin/institutions/{{colomboBankId}}/deactivate
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "reason": "test" }
+
+### 68. Deactivate the NEW Galle bank (no staff) (expect 200, "active": false)
+POST http://localhost:3000/api/v1/admin/institutions/{{bankId}}/deactivate
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "reason": "Synthetic test: closed" }
+
+### 69. Create a technician in the INACTIVE bank (expect 422 — "Institution is inactive")
+POST http://localhost:3000/api/v1/admin/users
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "user": { "email": "galle.tech{{$timestamp}}@bbms.test", "full_name": "Synthetic Galle Tech",
+  "role": "technician", "institution_id": {{bankId}} } }
+
+### 70. Activate it again (expect 200, "active": true)
+POST http://localhost:3000/api/v1/admin/institutions/{{bankId}}/activate
+Authorization: Bearer {{adminToken}}
+
+### 71. Login as technician and try the institutions list (expect 403)
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "technician@bbms.test", "password": "Synthetic#2026" }
+
+> {% client.global.set("techToken", response.body.token); %}
+
+### 72. Technician → institutions (expect 403)
+GET http://localhost:3000/api/v1/admin/institutions
+Authorization: Bearer {{techToken}}
+
+### 73. Audit log: institution and link events (expect institution.created ×2, institution.updated,
+###     link.created, link.removed (with reason), institution.deactivated, institution.activated)
+GET http://localhost:3000/api/v1/admin/audit_events?entity_type=Institution
+Authorization: Bearer {{adminToken}}
+
+### 74. Link events
+GET http://localhost:3000/api/v1/admin/audit_events?action_prefix=link.
+Authorization: Bearer {{adminToken}}
