@@ -98,7 +98,12 @@ export const ROLES = {
       { label: "Blood banks", value: "5", note: "1 central, 4 regional", tone: "red" },
       { label: "Hospitals", value: "18", note: "Linked to the system", tone: "teal" },
     ],
-    actions: ["Add a user", "Edit rule settings", "View the audit log"],
+    // { label, to } = a real link to a page of this dashboard
+    actions: [
+      { label: "Add a user", to: "users?new=1" },
+      { label: "Manage banks & hospitals", to: "banks-and-hospitals" },
+      { label: "View the audit log", to: "audit-log" },
+    ],
   },
 };
 
@@ -121,3 +126,20 @@ export function toSlug(text) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 }
+
+/** Which kind of institution a staff role must belong to (same rule as the API, User model). */
+export const INSTITUTION_KIND_FOR_ROLE = {
+  hospital_requester: "hospital",
+  medical_officer: "blood_bank",
+  technician: "blood_bank",
+  camp_manager: "blood_bank",
+  bank_manager: "blood_bank",
+};
+
+export const INSTITUTION_KIND_LABELS = { blood_bank: "Blood bank", hospital: "Hospital" };
+
+export const BANK_TYPE_LABELS = {
+  national_centre: "National centre",
+  cluster_centre: "Cluster centre",
+  hospital_bank: "Hospital blood bank",
+};

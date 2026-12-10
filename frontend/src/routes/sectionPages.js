@@ -1,0 +1,23 @@
+// Real pages for the dashboard menus: /dashboard/<role slug>/<menu item slug>.
+// A menu item without a page here shows "Coming soon".
+//
+// Teammates: add YOUR role and pages here (one line each). Example:
+//   technician: { donations: DonationsPage, "blood-units": BloodUnitsPage },
+// The slug is the menu text from utils/roles.js in lower case with dashes ("Blood units" → "blood-units").
+import UsersPage from "../views/admin/UsersPage";
+import InstitutionsPage from "../views/admin/InstitutionsPage";
+import AuditLogPage from "../views/admin/AuditLogPage";
+import AdminStats from "../views/admin/AdminStats";
+
+export const SECTION_PAGES = {
+  admin: {
+    users: UsersPage,
+    "banks-and-hospitals": InstitutionsPage,
+    "audit-log": AuditLogPage,
+  },
+};
+
+// Optional: live numbers on a role's dashboard home (instead of the sample figures in roles.js)
+export const HOME_STATS = {
+  admin: AdminStats,
+};

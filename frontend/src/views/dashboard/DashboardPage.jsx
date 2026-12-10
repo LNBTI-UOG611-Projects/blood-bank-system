@@ -1,7 +1,8 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import DashboardLayout from "../../layouts/DashboardLayout";
 import useAuth from "../../controllers/useAuth";
 import { ROLES, toSlug } from "../../utils/roles";
+import { HOME_STATS, SECTION_PAGES } from "../../routes/sectionPages";
 import "./DashboardPage.css";
 
 /**
@@ -17,6 +18,14 @@ export default function DashboardPage() {
   // A menu item other than "Dashboard" was clicked
   if (section) {
     const title = role.menu.find((item) => toSlug(item) === section) || "Page";
+    const Page = SECTION_PAGES[user.role]?.[section];
+    if (Page) {
+      return (
+        <DashboardLayout title={title} subtitle={user.institution?.name || role.label}>
+          <Page />
+        </DashboardLayout>
+      );
+    }
     return (
       <DashboardLayout title={title} subtitle={role.label}>
         <section className="dash-card dash-empty">
@@ -32,6 +41,7 @@ export default function DashboardPage() {
   const plainName = user.fullName.replace(/^(Dr\.|Mr\.|Ms\.|Mrs\.)\s*/i, "");
   const firstWord = plainName.split(" ")[0];
   const greetingName = firstWord.length <= 2 ? user.fullName : firstWord;
+  const LiveStats = HOME_STATS[user.role];
 
   return (
     <DashboardLayout title={`${role.label} dashboard`} subtitle={user.institution?.name || role.label}>
@@ -40,6 +50,9 @@ export default function DashboardPage() {
         <p>{role.welcome}</p>
       </section>
 
+      {LiveStats ? (
+        <LiveStats />
+      ) : (
       <ul className="dash-stats">
         {role.stats.map((stat) => (
           <li key={stat.label} className={`dash-card dash-stat dash-stat--${stat.tone}`}>
@@ -49,19 +62,29 @@ export default function DashboardPage() {
           </li>
         ))}
       </ul>
+      )}
 
       <div className="dash-grid">
         <section className="dash-card">
           <h2 className="dash-card__title">Quick actions</h2>
           <ul className="dash-actions">
-            {role.actions.map((action) => (
-              <li key={action}>
-                <button type="button" className="btn btn--ghost btn--block dash-actions__btn">
-                  {action}
-                  <span aria-hidden="true">→</span>
-                </button>
-              </li>
-            ))}
+            {role.actions.map((action) =>
+              typeof action === "object" ? (
+                <li key={action.label}>
+                  <Link to={`/dashboard/${role.slug}/${action.to}`} className="btn btn--ghost btn--block dash-actions__btn">
+                    {action.label}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ) : (
+                <li key={action}>
+                  <button type="button" className="btn btn--ghost btn--block dash-actions__btn">
+                    {action}
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </li>
+              )
+            )}
           </ul>
         </section>
 
@@ -76,9 +99,11 @@ export default function DashboardPage() {
         </section>
       </div>
 
+      {!LiveStats && (
       <p className="dash-note">
         Sample figures: each number is replaced by real data when that role's features are built. Your name, email, role and institution above come from the API.
       </p>
+      )}
     </DashboardLayout>
   );
 }

@@ -1,0 +1,134 @@
+/* Admin pages: Users, Banks & hospitals, Audit log */
+.admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.admin-head h2 {
+  font-size: 1.25rem;
+  font-weight: var(--fw-bold);
+}
+
+.admin-head p {
+  margin-top: var(--space-1);
+  max-width: 62ch;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.toolbar__button {
+  align-self: flex-end;
+}
+
+/* Temporary password box */
+.temp-password {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.temp-password__label {
+  font-size: 0.8125rem;
+  font-weight: var(--fw-medium);
+}
+
+.temp-password__box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+}
+
+.temp-password__box code {
+  font-size: 1.25rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.04em;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+/* Links pop-up: list of linked banks/hospitals */
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.link-list form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.link-list form .field {
+  flex: 1 1 220px;
+}
+
+.link-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.link-add .field {
+  flex: 1 1 240px;
+}
+
+/* Audit log */
+.audit-details {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-3);
+  max-width: 520px;
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  font-size: var(--fs-xs);
+  white-space: pre-wrap;
+}
+
+.audit-action code {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.text-button:hover {
+  text-decoration: underline;
+}
