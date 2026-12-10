@@ -63,6 +63,12 @@ const PATHS = {
   ),
   droplet: <path d="M12 2.5s-6.5 7.2-6.5 12a6.5 6.5 0 0 0 13 0c0-4.8-6.5-12-6.5-12Z" />,
   "chevron-down": <path d="m6 9 6 6 6-6" />,
+  "log-out": (
+    <>
+      <path d="M10 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4" />
+      <path d="M15 16l4-4-4-4M19 12H9" />
+    </>
+  ),
   search: (
     <>
       <circle cx="11" cy="11" r="6.5" />

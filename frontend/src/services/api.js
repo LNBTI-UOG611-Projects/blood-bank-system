@@ -36,7 +36,7 @@ export const tokenStore = {
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "/api/v1",
   headers: { Accept: "application/json" },
-  timeout: 10000, // give up after 10 seconds instead of waiting forever
+  timeout: 20000, // give up after 20 seconds instead of waiting forever
 });
 
 // Send the token with every request: "Authorization: Bearer <token>"
@@ -53,9 +53,21 @@ export function setUnauthorizedHandler(handler) {
   onUnauthorized = handler;
 }
 
+// Safe to send twice: reading data (GET) and logging in.
+// Never repeat a create/update, because the first one may have worked slowly.
+function canRetry(config) {
+  return config && !config._retried && (config.method === "get" || config.url?.startsWith("/auth/login"));
+}
+
 api.interceptors.response.use(
   (response) => response,
   (error) => {
+    // No answer at all (slow first connection, Wi-Fi blip): try once more after 1 second
+    if (!error.response && canRetry(error.config)) {
+      error.config._retried = true;
+      return new Promise((resolve) => setTimeout(resolve, 1000)).then(() => api(error.config));
+    }
+
     // Login and logout handle their own 401s
     const url = error.config?.url || "";
     const isAuthRequest = url.startsWith("/auth/login") || url.startsWith("/auth/logout");

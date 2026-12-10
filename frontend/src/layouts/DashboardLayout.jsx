@@ -1,21 +1,12 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import Logo from "../components/Logo";
+import ProfileMenu from "./ProfileMenu";
 import useAuth from "../controllers/useAuth";
 import useToast from "../controllers/useToast";
 import { ROLES, toSlug } from "../utils/roles";
 import "./DashboardLayout.css";
 
-function initials(name) {
-  return name
-    .replace(/^(Dr\.|Mr\.|Ms\.|Mrs\.)\s*/i, "")
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0].toUpperCase())
-    .join("");
-}
-
-/** Sidebar + top bar shared by every role's dashboard. */
+/** Sidebar (menu + profile) and top bar shared by every role's dashboard. */
 export default function DashboardLayout({ title, subtitle, children }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -49,13 +40,8 @@ export default function DashboardLayout({ title, subtitle, children }) {
             ))}
           </ul>
         </nav>
-        <div className="dash__user">
-          <span className="dash__avatar" aria-hidden="true">{initials(user.fullName)}</span>
-          <span className="dash__user-text">
-            <strong>{user.fullName}</strong>
-            <span>{user.institution?.name || role.label}</span>
-          </span>
-        </div>
+        {/* Profile + Log out, close to the menu so the mouse does not travel far */}
+        <ProfileMenu user={user} roleLabel={role.label} onLogout={handleLogout} />
       </aside>
 
       <div className="dash__main">
@@ -64,9 +50,6 @@ export default function DashboardLayout({ title, subtitle, children }) {
             <h1 className="dash__title">{title}</h1>
             {subtitle && <p className="dash__subtitle">{subtitle}</p>}
           </div>
-          <button type="button" className="btn btn--ghost" onClick={handleLogout}>
-            Log out
-          </button>
         </header>
         <main className="dash__content">{children}</main>
       </div>
