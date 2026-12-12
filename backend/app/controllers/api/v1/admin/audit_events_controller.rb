@@ -21,13 +21,14 @@ module Api
 
           page  = [params[:page].to_i, 1].max
           total = events.count
+          rows  = events.offset((page - 1) * PER_PAGE).limit(PER_PAGE).to_a # read BEFORE recording this view
 
           # FR-43: reading the audit log is itself recorded
           Audit.record!(actor: current_user, action: "audit.viewed", ip: request.remote_ip,
                         details: request.query_parameters.slice(*FILTERS))
 
           render json: {
-            audit_events: events.offset((page - 1) * PER_PAGE).limit(PER_PAGE).map(&:as_api_json),
+            audit_events: rows.map(&:as_api_json),
             meta: { page: page, per_page: PER_PAGE, total: total, pages: (total / PER_PAGE.to_f).ceil }
           }
         rescue Date::Error

@@ -1,21 +1,50 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# Synthetic test accounts (FR-06). Every password is Synthetic#2026.
+<% digest = BCrypt::Password.create("Synthetic#2026", cost: BCrypt::Engine::MIN_COST) %>
+admin:
+  email: admin@bbms.test
+  password_digest: <%= digest %>
+  full_name: Test Admin
+  role: admin
 
-one:
-  email: MyString
-  password_digest: MyString
-  full_name: MyString
-  role: MyString
-  active: false
-  institution: one
-  session_version: 1
-  disabled_at: 2026-12-07 17:48:14
+donor:
+  email: donor@bbms.test
+  password_digest: <%= digest %>
+  full_name: Test Donor
+  role: donor
 
-two:
-  email: MyString
-  password_digest: MyString
-  full_name: MyString
-  role: MyString
+technician:
+  email: technician@bbms.test
+  password_digest: <%= digest %>
+  full_name: Test Technician
+  role: technician
+  institution: colombo_bank
+
+kandy_technician:
+  email: kandy.technician@bbms.test
+  password_digest: <%= digest %>
+  full_name: Test Kandy Technician
+  role: technician
+  institution: kandy_bank
+
+requester:
+  email: requester@bbms.test
+  password_digest: <%= digest %>
+  full_name: Test Hospital Requester
+  role: hospital_requester
+  institution: colombo_hospital
+
+bank_manager:
+  email: bankmanager@bbms.test
+  password_digest: <%= digest %>
+  full_name: Test Bank Manager
+  role: bank_manager
+  institution: colombo_bank
+
+disabled:
+  email: disabled@bbms.test
+  password_digest: <%= digest %>
+  full_name: Test Disabled Donor
+  role: donor
   active: false
-  institution: two
+  disabled_at: 2026-12-01 10:00:00
   session_version: 1
-  disabled_at: 2026-12-07 17:48:14

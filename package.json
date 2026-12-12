@@ -5,7 +5,8 @@
     "dev": "concurrently -k -n api,web -c red,blue \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "cd backend && rails server -p 3000",
     "dev:web": "wait-on tcp:127.0.0.1:3000 && npm --prefix frontend run dev",
-    "setup": "cd backend && bundle install && cd ../frontend && npm install"
+    "setup": "cd backend && bundle install && cd ../frontend && npm install",
+    "test:api": "cd backend && rails db:create RAILS_ENV=test && rails db:migrate RAILS_ENV=test SCHEMA=tmp/no_schema_use_migrations.rb && rails test"
   },
   "devDependencies": {
     "concurrently": "^10.1.0",
