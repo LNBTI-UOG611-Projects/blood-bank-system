@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_160000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_000000) do
   create_schema "extensions"
 
   # These are extensions that must be enabled in order to support this database
@@ -71,6 +71,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_160000) do
     t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'pending_approval'::character varying, 'published'::character varying, 'completed'::character varying, 'cancelled'::character varying]::text[])", name: "blood_camps_status_valid"
   end
 
+  create_table "public.donors", force: :cascade do |t|
+    t.bigint "user_id"
+    t.string "full_name", null: false
+    t.date "date_of_birth", null: false
+    t.string "sex", null: false
+    t.string "blood_group"
+    t.string "phone", null: false
+    t.string "district", null: false
+    t.boolean "sms_consent", default: false, null: false
+    t.string "consent_source"
+    t.datetime "consent_at"
+    t.boolean "do_not_contact", default: false, null: false
+    t.datetime "opted_out_at"
+    t.boolean "callup_suppressed", default: false, null: false
+    t.string "status", default: "active", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["phone"], name: "index_donors_on_phone", unique: true
+    t.index ["user_id"], name: "index_donors_on_user_id", unique: true
+    t.check_constraint "blood_group IS NULL OR (blood_group::text = ANY (ARRAY['A+'::character varying, 'A-'::character varying, 'B+'::character varying, 'B-'::character varying, 'AB+'::character varying, 'AB-'::character varying, 'O+'::character varying, 'O-'::character varying]::text[]))", name: "donors_blood_group_valid"
+    t.check_constraint "consent_source IS NULL OR (consent_source::text = ANY (ARRAY['self_registration'::character varying, 'staff_form'::character varying, 'camp_form'::character varying]::text[]))", name: "donors_consent_source_valid"
+    t.check_constraint "sex::text = ANY (ARRAY['male'::character varying, 'female'::character varying]::text[])", name: "donors_sex_valid"
+    t.check_constraint "sms_consent = false OR consent_at IS NOT NULL", name: "donors_consent_needs_time"
+    t.check_constraint "status::text = ANY (ARRAY['active'::character varying, 'inactive'::character varying]::text[])", name: "donors_status_valid"
+  end
+
   create_table "public.hospital_bank_links", force: :cascade do |t|
     t.bigint "hospital_id", null: false
     t.bigint "blood_bank_id", null: false
@@ -117,6 +143,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_160000) do
   add_foreign_key "public.blood_camps", "public.institutions", column: "blood_bank_id"
   add_foreign_key "public.blood_camps", "public.users", column: "approved_by"
   add_foreign_key "public.blood_camps", "public.users", column: "managed_by"
+  add_foreign_key "public.donors", "public.users"
   add_foreign_key "public.hospital_bank_links", "public.institutions", column: "blood_bank_id"
   add_foreign_key "public.hospital_bank_links", "public.institutions", column: "hospital_id"
   add_foreign_key "public.users", "public.institutions"
