@@ -1,0 +1,80 @@
+### ===== Donor: profile and SMS preferences (FR-05, FR-37) =====
+### Run the requests IN ORDER (each one saves values for the next).
+
+### 200. Login as donor
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "donor@bbms.test", "password": "Synthetic#2026" }
+
+> {% client.global.set("donorToken", response.body.token); %}
+
+### 201. Profile not completed yet (expect 200, "profile": null)
+GET http://localhost:3000/api/v1/donor/profile
+Authorization: Bearer {{donorToken}}
+
+### 202. Complete the donor profile (expect 201, sms_consent = true)
+POST http://localhost:3000/api/v1/donor/profile
+Authorization: Bearer {{donorToken}}
+Content-Type: application/json
+
+{ "profile": { "full_name": "Synthetic Donor", "date_of_birth": "1999-03-14", "sex": "female",
+  "blood_group": "O+", "phone": "0770000001", "district": "Colombo" }, "sms_consent": true }
+
+### 203. Complete it again (expect 422, "You already completed your donor profile")
+POST http://localhost:3000/api/v1/donor/profile
+Authorization: Bearer {{donorToken}}
+Content-Type: application/json
+
+{ "profile": { "full_name": "Synthetic Donor", "date_of_birth": "1999-03-14", "sex": "female",
+  "blood_group": "O+", "phone": "0770000001", "district": "Colombo" } }
+
+### 204. Update the profile (expect 200, district = Gampaha)
+PATCH http://localhost:3000/api/v1/donor/profile
+Authorization: Bearer {{donorToken}}
+Content-Type: application/json
+
+{ "profile": { "district": "Gampaha" } }
+
+### 205. SMS consent off (expect 200, sms_consent = false, do_not_contact = true)
+PATCH http://localhost:3000/api/v1/donor/sms_preferences
+Authorization: Bearer {{donorToken}}
+Content-Type: application/json
+
+{ "sms_consent": false }
+
+### 206. SMS consent on again (expect 200, sms_consent = true, new consent_at)
+PATCH http://localhost:3000/api/v1/donor/sms_preferences
+Authorization: Bearer {{donorToken}}
+Content-Type: application/json
+
+{ "sms_consent": true }
+
+### 207. Not true/false (expect 422)
+PATCH http://localhost:3000/api/v1/donor/sms_preferences
+Authorization: Bearer {{donorToken}}
+Content-Type: application/json
+
+{ "sms_consent": "maybe" }
+
+### 208. No token (expect 401)
+GET http://localhost:3000/api/v1/donor/profile
+
+### 209. Login as camp manager
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "campmanager@bbms.test", "password": "Synthetic#2026" }
+
+> {% client.global.set("campToken", response.body.token); %}
+
+### 210. Camp manager reads donor profile (expect 403, recorded as access.denied)
+GET http://localhost:3000/api/v1/donor/profile
+Authorization: Bearer {{campToken}}
+
+### 211. Camp manager changes SMS preferences (expect 403)
+PATCH http://localhost:3000/api/v1/donor/sms_preferences
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "sms_consent": false }
