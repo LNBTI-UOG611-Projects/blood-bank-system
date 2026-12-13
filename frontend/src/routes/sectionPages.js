@@ -8,12 +8,16 @@ import UsersPage from "../views/admin/UsersPage";
 import InstitutionsPage from "../views/admin/InstitutionsPage";
 import AuditLogPage from "../views/admin/AuditLogPage";
 import AdminStats from "../views/admin/AdminStats";
+import PlanCampPage from "../views/camp-manager/PlanCampPage";
 
 export const SECTION_PAGES = {
   admin: {
     users: UsersPage,
     "banks-and-hospitals": InstitutionsPage,
     "audit-log": AuditLogPage,
+  },
+  camp_manager: {
+    "plan-camp": PlanCampPage,
   },
 };
 
