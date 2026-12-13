@@ -44,3 +44,33 @@ export async function cancelRegistration(campId) {
   found.status = "cancelled";
   return wait({ ...found });
 }
+// ---------- Donation history (FR-13 read side) ----------
+// MOCK. Field names follow the donations table. Synthetic data only.
+const DONATION_INTERVAL_DAYS = 120; // rule_sets.settings.donation_interval_days (synthetic)
+
+const mockDonations = [
+  { id: 1, collectedAt: "2026-08-02T09:30", bloodBank: "National Blood Centre", volumeMl: 450, precheckOutcome: "passed", status: "completed" },
+  { id: 2, collectedAt: "2026-03-18T10:00", bloodBank: "Town Hall camp, Colombo 07", volumeMl: 450, precheckOutcome: "passed", status: "completed" },
+  { id: 3, collectedAt: "2025-10-10T11:00", bloodBank: "University of Colombo camp", volumeMl: null, precheckOutcome: "deferred", status: "incomplete" },
+  { id: 4, collectedAt: "2025-06-02T09:15", bloodBank: "National Blood Centre", volumeMl: 450, precheckOutcome: "passed", status: "completed" },
+];
+
+export async function getMyDonations() {
+  const completed = mockDonations.filter((d) => d.status === "completed");
+  const last = completed.length ? completed[0].collectedAt.slice(0, 10) : null;
+  let nextEligible = null;
+  if (last) {
+    const next = new Date(last);
+    next.setDate(next.getDate() + DONATION_INTERVAL_DAYS);
+    nextEligible = next.toISOString().slice(0, 10);
+  }
+  return wait({
+    donations: mockDonations.map((d) => ({ ...d })),
+    summary: {
+      total: completed.length,
+      totalVolumeMl: completed.reduce((sum, d) => sum + (d.volumeMl || 0), 0),
+      lastDonation: last,
+      nextEligible,
+    },
+  });
+}
