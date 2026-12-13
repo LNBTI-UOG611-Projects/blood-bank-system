@@ -37,6 +37,13 @@ Rails.application.routes.draw do
         # FR-43: audit log, read-only
         resources :audit_events, only: :index
       end
+      
+      namespace :camp_manager do
+        # FR-08, FR-09: plan camps, submit for approval
+        resources :camps, only: %i[index create update] do
+          member { post :submit }
+        end
+      end
     end
   end
   # Defines the root path route ("/")
