@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_100100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_160000) do
   create_schema "extensions"
 
   # These are extensions that must be enabled in order to support this database
@@ -38,7 +38,37 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_100100) do
     t.index ["actor_institution_id"], name: "index_audit_events_on_actor_institution_id"
     t.index ["created_at"], name: "index_audit_events_on_created_at"
     t.index ["entity_type", "entity_id"], name: "index_audit_events_on_entity_type_and_entity_id"
-    t.check_constraint "outcome::text = ANY (ARRAY['success'::character varying, 'failure'::character varying, 'denied'::character varying]::text[])", name: "audit_events_outcome_valid"
+    t.check_constraint "outcome::text = ANY (ARRAY['success'::character varying::text, 'failure'::character varying::text, 'denied'::character varying::text])", name: "audit_events_outcome_valid"
+  end
+
+  create_table "public.blood_camps", force: :cascade do |t|
+    t.bigint "blood_bank_id", null: false
+    t.string "name", null: false
+    t.bigint "managed_by", null: false
+    t.bigint "approved_by"
+    t.datetime "approved_at"
+    t.string "organiser_name"
+    t.string "organiser_phone"
+    t.datetime "starts_at", null: false
+    t.datetime "ends_at", null: false
+    t.string "venue", null: false
+    t.string "district", null: false
+    t.integer "expected_donors"
+    t.integer "capacity"
+    t.string "status", default: "draft", null: false
+    t.text "rejection_reason"
+    t.text "cancellation_reason"
+    t.integer "attended_count"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["blood_bank_id"], name: "index_blood_camps_on_blood_bank_id"
+    t.check_constraint "(status::text <> ALL (ARRAY['published'::character varying, 'completed'::character varying]::text[])) OR approved_by IS NOT NULL", name: "blood_camps_published_needs_approver"
+    t.check_constraint "attended_count IS NULL OR attended_count >= 0", name: "blood_camps_attended_count_valid"
+    t.check_constraint "capacity IS NULL OR capacity > 0", name: "blood_camps_capacity_valid"
+    t.check_constraint "ends_at > starts_at", name: "blood_camps_ends_after_starts"
+    t.check_constraint "expected_donors IS NULL OR expected_donors >= 0", name: "blood_camps_expected_donors_valid"
+    t.check_constraint "status::text <> 'cancelled'::text OR cancellation_reason IS NOT NULL", name: "blood_camps_cancel_needs_reason"
+    t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'pending_approval'::character varying, 'published'::character varying, 'completed'::character varying, 'cancelled'::character varying]::text[])", name: "blood_camps_status_valid"
   end
 
   create_table "public.hospital_bank_links", force: :cascade do |t|
@@ -63,8 +93,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_100100) do
     t.string "bank_type"
     t.boolean "active", default: true, null: false
     t.index ["name"], name: "index_institutions_on_name", unique: true
-    t.check_constraint "bank_type IS NULL OR kind::text = 'blood_bank'::text AND (bank_type::text = ANY (ARRAY['national_centre'::character varying, 'cluster_centre'::character varying, 'hospital_bank'::character varying]::text[]))", name: "institutions_bank_type_valid"
-    t.check_constraint "kind::text = ANY (ARRAY['blood_bank'::character varying, 'hospital'::character varying]::text[])", name: "institutions_kind_valid"
+    t.check_constraint "bank_type IS NULL OR kind::text = 'blood_bank'::text AND (bank_type::text = ANY (ARRAY['national_centre'::character varying::text, 'cluster_centre'::character varying::text, 'hospital_bank'::character varying::text]))", name: "institutions_bank_type_valid"
+    t.check_constraint "kind::text = ANY (ARRAY['blood_bank'::character varying::text, 'hospital'::character varying::text])", name: "institutions_kind_valid"
   end
 
   create_table "public.users", force: :cascade do |t|
@@ -80,10 +110,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_100100) do
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["institution_id"], name: "index_users_on_institution_id"
-    t.check_constraint "role::text = ANY (ARRAY['donor'::character varying, 'sponsor'::character varying, 'hospital_requester'::character varying, 'medical_officer'::character varying, 'technician'::character varying, 'camp_manager'::character varying, 'bank_manager'::character varying, 'admin'::character varying]::text[])", name: "users_role_valid"
+    t.check_constraint "role::text = ANY (ARRAY['donor'::character varying::text, 'sponsor'::character varying::text, 'hospital_requester'::character varying::text, 'medical_officer'::character varying::text, 'technician'::character varying::text, 'camp_manager'::character varying::text, 'bank_manager'::character varying::text, 'admin'::character varying::text])", name: "users_role_valid"
   end
 
   add_foreign_key "public.audit_events", "public.users", column: "actor_id"
+  add_foreign_key "public.blood_camps", "public.institutions", column: "blood_bank_id"
+  add_foreign_key "public.blood_camps", "public.users", column: "approved_by"
+  add_foreign_key "public.blood_camps", "public.users", column: "managed_by"
   add_foreign_key "public.hospital_bank_links", "public.institutions", column: "blood_bank_id"
   add_foreign_key "public.hospital_bank_links", "public.institutions", column: "hospital_id"
   add_foreign_key "public.users", "public.institutions"
