@@ -74,3 +74,34 @@ export async function getMyDonations() {
     },
   });
 }
+// ---------- SMS preferences (FR-05, FR-37) ----------
+// MOCK. Field names follow the donors table. Synthetic data only.
+const mockPreferences = {
+  phone: "077 ••• 4567",
+  smsConsent: true,
+  consentSource: "self_registration",
+  consentAt: "2022-01-12T10:00",
+  doNotContact: false,
+  optedOutAt: null,
+};
+
+export async function getSmsPreferences() {
+  return wait({ ...mockPreferences });
+}
+
+/** Turn SMS consent on or off. Keeps the schema rule: consent on => consent_at is set. */
+export async function saveSmsPreferences(smsConsent) {
+  const now = new Date().toISOString().slice(0, 16);
+  if (smsConsent) {
+    mockPreferences.smsConsent = true;
+    mockPreferences.consentSource = "self_registration";
+    mockPreferences.consentAt = now;
+    mockPreferences.doNotContact = false;
+    mockPreferences.optedOutAt = null;
+  } else {
+    mockPreferences.smsConsent = false;
+    mockPreferences.doNotContact = true;
+    mockPreferences.optedOutAt = now;
+  }
+  return wait({ ...mockPreferences });
+}
