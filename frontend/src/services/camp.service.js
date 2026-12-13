@@ -114,3 +114,27 @@ export async function decideSponsorship(id, decision) {
   offer.decidedAt = new Date().toISOString().slice(0, 16);
   return wait({ ...offer });
 }
+// ---------- Camp outcomes (FR-09 outcome) ----------
+// MOCK. blood_camps.attended_count + status 'completed'. Collected/deferred would come from donations.
+const mockOutcomeCamps = [
+  { id: 201, name: "Gampaha Sports Complex camp", startsAt: "2026-10-18T08:00", status: "published",
+    attendedCount: null, collected: 190, deferred: 24 },
+  { id: 202, name: "Moratuwa Town Hall camp", startsAt: "2026-09-20T08:30", status: "completed",
+    attendedCount: 160, collected: 142, deferred: 18 },
+];
+
+export async function listOutcomeCamps() {
+  return wait(mockOutcomeCamps.map((c) => ({ ...c })));
+}
+
+/** Save attended_count and complete a published camp. */
+export async function saveOutcome(campId, attendedCount) {
+  const camp = mockOutcomeCamps.find((c) => c.id === Number(campId));
+  if (!camp) throw new Error("Camp not found.");
+  if (camp.status !== "published") throw new Error("Only an approved (published) camp can be completed.");
+  const n = Number(attendedCount);
+  if (attendedCount === "" || !Number.isInteger(n) || n < 0) throw new Error("Attended count must be 0 or more.");
+  camp.attendedCount = n;
+  camp.status = "completed";
+  return wait({ ...camp });
+}
