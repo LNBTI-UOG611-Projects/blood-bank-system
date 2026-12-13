@@ -10,6 +10,7 @@ import AuditLogPage from "../views/admin/AuditLogPage";
 import AdminStats from "../views/admin/AdminStats";
 import PlanCampPage from "../views/camp-manager/PlanCampPage";
 import UpcomingCampsPage from "../views/donor/UpcomingCampsPage";
+import RegistrationsPage from "../views/camp-manager/RegistrationsPage";
 
 export const SECTION_PAGES = {
   admin: {
@@ -19,6 +20,7 @@ export const SECTION_PAGES = {
   },
   camp_manager: {
     "plan-camp": PlanCampPage,
+    registrations: RegistrationsPage,
   },
   donor: {
     "upcoming-camps": UpcomingCampsPage,
