@@ -9,9 +9,7 @@ import { validateLogin } from "../../utils/validators";
 import useAuth from "../../controllers/useAuth";
 import useToast from "../../controllers/useToast";
 import { errorMessage } from "../../services/auth.service";
-import { ROLES, dashboardPath } from "../../utils/roles";
-import { DEMO_ACCOUNTS, DEMO_PASSWORD } from "../../utils/demoAccounts";
-import "./LoginPage.css";
+import { dashboardPath } from "../../utils/roles";
 
 export default function LoginPage() {
   const { user, login } = useAuth();
@@ -31,11 +29,6 @@ export default function LoginPage() {
     const { name, value, type, checked } = e.target;
     setForm((f) => ({ ...f, [name]: type === "checkbox" ? checked : value }));
     if (errors[name]) setErrors((err) => ({ ...err, [name]: undefined }));
-  };
-
-  const fillDemo = (email) => {
-    setForm((f) => ({ ...f, email, password: DEMO_PASSWORD }));
-    setErrors({});
   };
 
   const handleSubmit = async (e) => {
@@ -120,31 +113,6 @@ export default function LoginPage() {
         </Link>
       </p>
 
-      {/* Development only: Vite removes this block from production builds */}
-      {import.meta.env.DEV && (
-        <details className="demo-accounts">
-          <summary>
-            <span>
-              <strong>Try a demo account</strong>
-              <small>Synthetic users for testing · development only</small>
-            </span>
-            <Icon name="chevron-down" className="demo-accounts__chevron" />
-          </summary>
-          <p>
-            Password for all: <code>{DEMO_PASSWORD}</code>. Choose a role, then press <strong>Log in</strong>.
-          </p>
-          <ul>
-            {DEMO_ACCOUNTS.map((demo) => (
-              <li key={demo.email}>
-                <button type="button" onClick={() => fillDemo(demo.email)}>
-                  <span>{ROLES[demo.role].label}</span>
-                  <code>{demo.email}</code>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
     </AuthLayout>
   );
 }
