@@ -1,0 +1,108 @@
+### ===== Camp manager: plan camps (FR-08, FR-09) =====
+### Run the requests IN ORDER (each one saves values for the next).
+
+### 100. Login as camp manager
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "campmanager@bbms.test", "password": "Synthetic#2026" }
+
+> {% client.global.set("campToken", response.body.token); %}
+
+### 101. Create a draft camp (expect 201, status = draft)
+POST http://localhost:3000/api/v1/camp_manager/camps
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "camp": { "name": "Synthetic Town Hall camp", "venue": "Town Hall, Colombo 07", "district": "Colombo",
+  "starts_at": "2027-01-22T08:30:00+05:30", "ends_at": "2027-01-22T15:00:00+05:30",
+  "expected_donors": 150, "organiser_name": "Synthetic Organiser", "organiser_phone": "0770000000" } }
+
+> {% client.global.set("campId", response.body.camp.id); %}
+
+### 102. List my blood bank's camps (expect 200, the new camp first)
+GET http://localhost:3000/api/v1/camp_manager/camps
+Authorization: Bearer {{campToken}}
+
+### 103. End time before start time (expect 422, "must be after the start time")
+POST http://localhost:3000/api/v1/camp_manager/camps
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "camp": { "name": "Bad dates", "venue": "Nowhere", "district": "Colombo",
+  "starts_at": "2027-01-22T15:00:00+05:30", "ends_at": "2027-01-22T08:30:00+05:30" } }
+
+### 104. Missing required fields (expect 422)
+POST http://localhost:3000/api/v1/camp_manager/camps
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "camp": { "name": "" , "venue": "", "district": "" } }
+
+### 105. Edit the draft (expect 200, expected_donors = 200)
+PATCH http://localhost:3000/api/v1/camp_manager/camps/{{campId}}
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "camp": { "expected_donors": 200 } }
+
+### 106. Submit for approval (expect 200, status = pending_approval)
+POST http://localhost:3000/api/v1/camp_manager/camps/{{campId}}/submit
+Authorization: Bearer {{campToken}}
+
+### 107. Submit again (expect 422, "Only a draft camp can be submitted for approval")
+POST http://localhost:3000/api/v1/camp_manager/camps/{{campId}}/submit
+Authorization: Bearer {{campToken}}
+
+### 108. Edit after submitting (expect 422, "Only a draft camp can be edited")
+PATCH http://localhost:3000/api/v1/camp_manager/camps/{{campId}}
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "camp": { "expected_donors": 300 } }
+
+### 109. Camp that does not exist (expect 404)
+PATCH http://localhost:3000/api/v1/camp_manager/camps/999999
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "camp": { "expected_donors": 1 } }
+
+### 110. No token (expect 401)
+GET http://localhost:3000/api/v1/camp_manager/camps
+
+### 111. Login as donor
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "donor@bbms.test", "password": "Synthetic#2026" }
+
+> {% client.global.set("donorToken", response.body.token); %}
+
+### 112. Donor lists camps (expect 403, and it is recorded as access.denied)
+GET http://localhost:3000/api/v1/camp_manager/camps
+Authorization: Bearer {{donorToken}}
+
+### 113. Donor creates a camp (expect 403)
+POST http://localhost:3000/api/v1/camp_manager/camps
+Authorization: Bearer {{donorToken}}
+Content-Type: application/json
+
+{ "camp": { "name": "Hack", "venue": "X", "district": "Colombo",
+  "starts_at": "2027-01-22T08:30:00+05:30", "ends_at": "2027-01-22T15:00:00+05:30" } }
+
+### 114. Donor submits a camp (expect 403)
+POST http://localhost:3000/api/v1/camp_manager/camps/{{campId}}/submit
+Authorization: Bearer {{donorToken}}
+
+### 115. AUDIT: login as admin, then look for camp.created, camp.updated, camp.submitted, access.denied
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "admin@bbms.test", "password": "Synthetic#2026" }
+
+> {% client.global.set("adminToken", response.body.token); %}
+
+### 116. Camp events (expect camp.created, camp.updated, camp.submitted)
+GET http://localhost:3000/api/v1/admin/audit_events?action_prefix=camp.
+Authorization: Bearer {{adminToken}}
