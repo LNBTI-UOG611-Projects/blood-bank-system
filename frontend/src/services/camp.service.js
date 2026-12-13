@@ -63,3 +63,26 @@ export async function submitForApproval(id) {
   camp.status = "pending_approval";
   return wait(toCamp(camp));
 }
+// ---------- Registrations (FR-10) ----------
+// MOCK: donors who pre-registered for a camp. Appointment status values follow the schema.
+const mockRegistrations = [
+  { id: 1, campId: 101, donorName: "Kasuni Silva", bloodGroup: "O+", phone: "077 ••• 4567", scheduledAt: "2026-12-22T09:00", status: "booked" },
+  { id: 2, campId: 101, donorName: "Nimal Perera", bloodGroup: "A+", phone: "077 ••• 4521", scheduledAt: "2026-12-22T09:00", status: "booked" },
+  { id: 3, campId: 101, donorName: "Ishara Bandara", bloodGroup: "B+", phone: "070 ••• 6604", scheduledAt: "2026-12-22T10:30", status: "booked" },
+  { id: 4, campId: 101, donorName: "Chamara Wijesinghe", bloodGroup: "O-", phone: "071 ••• 3310", scheduledAt: "2026-12-22T12:00", status: "cancelled" },
+  { id: 5, campId: 102, donorName: "Dilini Jayasinghe", bloodGroup: "AB+", phone: "076 ••• 1192", scheduledAt: "2026-12-29T09:00", status: "booked" },
+];
+
+export const REGISTRATION_CAMPS = [
+  { id: 101, name: "Town Hall camp", startsAt: "2026-12-22T08:30", capacity: 42 },
+  { id: 102, name: "University camp", startsAt: "2026-12-29T09:00", capacity: 12 },
+];
+
+/** Registered donors of one camp (read-only list). */
+export async function listRegistrations(campId, q = "") {
+  const needle = q.trim().toLowerCase();
+  const rows = mockRegistrations
+    .filter((r) => r.campId === Number(campId))
+    .filter((r) => !needle || r.donorName.toLowerCase().includes(needle) || r.phone.includes(needle));
+  return wait(rows.map((r) => ({ ...r })));
+}
