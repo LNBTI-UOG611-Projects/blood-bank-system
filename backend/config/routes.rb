@@ -44,6 +44,12 @@ Rails.application.routes.draw do
           member { post :submit }
         end
       end
+
+      namespace :donor do
+        # FR-05, FR-37: donor profile and SMS preferences
+        resource :profile, only: %i[show create update], controller: "profile"
+        resource :sms_preferences, only: %i[show update], controller: "sms_preferences"
+      end
     end
   end
   # Defines the root path route ("/")
