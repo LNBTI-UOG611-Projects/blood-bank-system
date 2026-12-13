@@ -13,6 +13,7 @@ import UpcomingCampsPage from "../views/donor/UpcomingCampsPage";
 import RegistrationsPage from "../views/camp-manager/RegistrationsPage";
 import MyDonationsPage from "../views/donor/MyDonationsPage";
 import SmsPreferencesPage from "../views/donor/SmsPreferencesPage";
+import SponsorsPage from "../views/camp-manager/SponsorsPage";
 
 export const SECTION_PAGES = {
   admin: {
@@ -23,6 +24,7 @@ export const SECTION_PAGES = {
   camp_manager: {
     "plan-camp": PlanCampPage,
     registrations: RegistrationsPage,
+    sponsors: SponsorsPage,
   },
   donor: {
     "upcoming-camps": UpcomingCampsPage,
