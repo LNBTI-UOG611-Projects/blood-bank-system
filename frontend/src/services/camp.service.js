@@ -86,3 +86,31 @@ export async function listRegistrations(campId, q = "") {
     .filter((r) => !needle || r.donorName.toLowerCase().includes(needle) || r.phone.includes(needle));
   return wait(rows.map((r) => ({ ...r })));
 }
+// ---------- Camp sponsorships (FR-11, FR-12) ----------
+// MOCK. Field names follow camp_sponsorships. NO money fields (AC-07). Synthetic data only.
+const mockSponsorships = [
+  { id: 1, campName: "Town Hall camp", sponsorName: "Lanka Foods (Pvt) Ltd", supportType: "refreshments",
+    description: "Free breakfast and drinks for donors and volunteers.", quantityDetail: "200 food packs",
+    deliveryDate: "2026-12-22", status: "proposed", decidedAt: null },
+  { id: 2, campName: "Town Hall camp", sponsorName: "City Print House", supportType: "publicity",
+    description: "Posters and banners for the camp.", quantityDetail: "50 posters, 4 banners",
+    deliveryDate: "2026-12-18", status: "proposed", decidedAt: null },
+  { id: 3, campName: "University camp", sponsorName: "Gampaha Traders", supportType: "refreshments",
+    description: "Drinks for donors.", quantityDetail: "150 bottles",
+    deliveryDate: "2026-12-29", status: "accepted", decidedAt: "2026-12-10T09:00" },
+];
+
+export async function listSponsorships() {
+  return wait(mockSponsorships.map((s) => ({ ...s })));
+}
+
+/** Accept or decline an offer (FR-12). Only a 'proposed' offer can be decided. */
+export async function decideSponsorship(id, decision) {
+  if (!["accepted", "declined"].includes(decision)) throw new Error("Invalid decision.");
+  const offer = mockSponsorships.find((s) => s.id === id);
+  if (!offer) throw new Error("Offer not found.");
+  if (offer.status !== "proposed") throw new Error("This offer was already decided.");
+  offer.status = decision;
+  offer.decidedAt = new Date().toISOString().slice(0, 16);
+  return wait({ ...offer });
+}
