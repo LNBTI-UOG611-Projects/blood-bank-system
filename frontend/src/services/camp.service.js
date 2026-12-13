@@ -1,14 +1,15 @@
 // Camp manager API calls (FR-08, FR-09).
-// MOCK VERSION: data is kept in memory until Amanda's shared migration (blood_camps) is ready.
-// When the real API exists, only this file changes (use api.js like admin.service.js).
+// Plan camp uses the REAL API. Registrations, Sponsors and Outcomes below are still MOCK.
 // Synthetic data only. No money fields (AC-07).
+import api from "./api";
+import { apiError } from "./admin.service";
 
-let nextId = 1;
-const camps = [];
+export { apiError };
 
+// Used by the mock sections below
 const wait = (value) => new Promise((resolve) => setTimeout(() => resolve(value), 150));
 
-/** Checks the same rules as the schema. Returns { field: "message" } (empty = OK). */
+/** Quick checks before calling the server (the server checks again). { field: "message" } */
 export function validateCamp(c) {
   const errors = {};
   if (!c.name?.trim()) errors.name = "Enter a camp name.";
@@ -25,44 +26,56 @@ export function validateCamp(c) {
   return errors;
 }
 
+// The API uses snake_case; the React app uses camelCase.
 function toCamp(c) {
-  return { ...c };
-}
-
-/** GET camps managed by me (newest first). */
-export async function listMyCamps() {
-  return wait([...camps].reverse().map(toCamp));
-}
-
-/** Create a camp as 'draft'. */
-export async function createDraft(values, bloodBank) {
-  const camp = {
-    id: nextId++,
-    bloodBankId: bloodBank?.id ?? null,
-    bloodBankName: bloodBank?.name ?? "",
-    name: values.name.trim(),
-    venue: values.venue.trim(),
-    district: values.district,
-    startsAt: values.startsAt,
-    endsAt: values.endsAt,
-    expectedDonors: values.expectedDonors === "" ? null : Number(values.expectedDonors),
-    organiserName: values.organiserName?.trim() || null,
-    organiserPhone: values.organiserPhone?.trim() || null,
-    status: "draft",
-    rejectionReason: null,
+  return {
+    id: c.id,
+    bloodBankId: c.blood_bank_id,
+    bloodBankName: c.blood_bank_name,
+    name: c.name,
+    venue: c.venue,
+    district: c.district,
+    startsAt: c.starts_at,
+    endsAt: c.ends_at,
+    expectedDonors: c.expected_donors,
+    capacity: c.capacity,
+    organiserName: c.organiser_name,
+    organiserPhone: c.organiser_phone,
+    status: c.status,
+    rejectionReason: c.rejection_reason,
+    attendedCount: c.attended_count,
   };
-  camps.push(camp);
-  return wait(toCamp(camp));
 }
 
-/** Move a draft to 'pending_approval' (FR-09). */
-export async function submitForApproval(id) {
-  const camp = camps.find((c) => c.id === id);
-  if (!camp) throw new Error("Camp not found.");
-  if (camp.status !== "draft") throw new Error("Only a draft camp can be submitted.");
-  camp.status = "pending_approval";
-  return wait(toCamp(camp));
+/** GET /camp_manager/camps: this blood bank's camps, newest first. */
+export async function listMyCamps() {
+  const { data } = await api.get("/camp_manager/camps");
+  return data.camps.map(toCamp);
 }
+
+/** POST /camp_manager/camps: always created as a draft. */
+export async function createDraft(values) {
+  const { data } = await api.post("/camp_manager/camps", {
+    camp: {
+      name: values.name.trim(),
+      venue: values.venue.trim(),
+      district: values.district,
+      starts_at: values.startsAt,
+      ends_at: values.endsAt,
+      expected_donors: values.expectedDonors === "" ? null : Number(values.expectedDonors),
+      organiser_name: values.organiserName?.trim() || null,
+      organiser_phone: values.organiserPhone?.trim() || null,
+    },
+  });
+  return toCamp(data.camp);
+}
+
+/** POST /camp_manager/camps/:id/submit: draft -> pending_approval (FR-09). */
+export async function submitForApproval(id) {
+  const { data } = await api.post(`/camp_manager/camps/${id}/submit`);
+  return toCamp(data.camp);
+}
+
 // ---------- Registrations (FR-10) ----------
 // MOCK: donors who pre-registered for a camp. Appointment status values follow the schema.
 const mockRegistrations = [

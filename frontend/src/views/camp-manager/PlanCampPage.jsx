@@ -3,7 +3,7 @@ import FormField from "../../components/FormField";
 import useAuth from "../../controllers/useAuth";
 import useLoader from "../../controllers/useLoader";
 import useToast from "../../controllers/useToast";
-import { createDraft, listMyCamps, submitForApproval, validateCamp } from "../../services/camp.service";
+import { apiError, createDraft, listMyCamps, submitForApproval, validateCamp } from "../../services/camp.service";
 import "./camp-manager.css";
 
 const DISTRICTS = ["Colombo", "Gampaha", "Kalutara", "Kandy", "Galle", "Kurunegala"];
@@ -21,7 +21,7 @@ const EMPTY = {
   expectedDonors: "", organiserName: "", organiserPhone: "",
 };
 
-const showTime = (value) => (value ? value.replace("T", " ") : "");
+const showTime = (value) => (value ? value.replace("T", " ").slice(0, 16) : "");
 
 /** FR-08, FR-09: Camp manager > Plan camp (draft, then submit for approval). */
 export default function PlanCampPage() {
@@ -42,7 +42,7 @@ export default function PlanCampPage() {
     const found = validateCamp(values);
     setErrors(found);
     if (Object.keys(found).length) return null;
-    return createDraft(values, user.institution);
+    return createDraft(values);
   };
 
   const handleSaveDraft = async (e) => {
@@ -56,7 +56,7 @@ export default function PlanCampPage() {
         setReload((n) => n + 1);
       }
     } catch (err) {
-      toast.error("Could not save", err.message);
+     toast.error("Could not save", apiError(err).message);
     } finally {
       setBusy(false);
     }
@@ -73,7 +73,7 @@ export default function PlanCampPage() {
         setReload((n) => n + 1);
       }
     } catch (err) {
-      toast.error("Could not submit", err.message);
+      toast.error("Could not submit", apiError(err).message);
     } finally {
       setBusy(false);
     }
@@ -85,7 +85,7 @@ export default function PlanCampPage() {
       toast.success("Sent for approval", `${camp.name} was sent to the Medical Officer.`);
       setReload((n) => n + 1);
     } catch (err) {
-      toast.error("Could not submit", err.message);
+      toast.error("Could not submit", apiError(err).message);
     }
   };
 
