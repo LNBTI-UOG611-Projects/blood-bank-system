@@ -1,8 +1,73 @@
-// Donor API calls (FR-10). MOCK VERSION until Amanda's shared migration is ready.
-// When the real API exists, only this file changes. Synthetic data only.
+// Donor API calls. Profile and SMS preferences use the REAL API.
+// Camps (pre-register) and donation history below are still MOCK. Synthetic data only.
+import api from "./api";
+import { apiError } from "./admin.service";
+
+export { apiError };
 
 const wait = (value) => new Promise((resolve) => setTimeout(() => resolve(value), 150));
 
+// ---------- Donor profile (FR-05) ----------
+function toProfile(p) {
+  if (!p) return null;
+  return {
+    id: p.id, fullName: p.full_name, dateOfBirth: p.date_of_birth, sex: p.sex,
+    bloodGroup: p.blood_group, phone: p.phone, district: p.district,
+    smsConsent: p.sms_consent, consentAt: p.consent_at, status: p.status,
+  };
+}
+
+/** GET /donor/profile: null until the donor completes the profile. */
+export async function getProfile() {
+  const { data } = await api.get("/donor/profile");
+  return toProfile(data.profile);
+}
+
+/** POST /donor/profile ("Complete your donor profile") */
+export async function completeProfile(v, smsConsent) {
+  const { data } = await api.post("/donor/profile", {
+    profile: {
+      full_name: v.fullName.trim(), date_of_birth: v.dateOfBirth, sex: v.sex,
+      blood_group: v.bloodGroup || null, phone: v.phone.trim(), district: v.district,
+    },
+    sms_consent: smsConsent,
+  });
+  return toProfile(data.profile);
+}
+
+/** PATCH /donor/profile */
+export async function updateProfile(v) {
+  const { data } = await api.patch("/donor/profile", {
+    profile: {
+      full_name: v.fullName.trim(), date_of_birth: v.dateOfBirth, sex: v.sex,
+      blood_group: v.bloodGroup || null, phone: v.phone.trim(), district: v.district,
+    },
+  });
+  return toProfile(data.profile);
+}
+
+// ---------- SMS preferences (FR-05, FR-37) ----------
+function toPrefs(s) {
+  return {
+    phone: s.phone, smsConsent: s.sms_consent, consentSource: s.consent_source,
+    consentAt: s.consent_at, doNotContact: s.do_not_contact, optedOutAt: s.opted_out_at,
+  };
+}
+
+/** GET /donor/sms_preferences (422 "Complete your donor profile first" if no profile) */
+export async function getSmsPreferences() {
+  const { data } = await api.get("/donor/sms_preferences");
+  return toPrefs(data.sms_preferences);
+}
+
+/** PATCH /donor/sms_preferences */
+export async function saveSmsPreferences(smsConsent) {
+  const { data } = await api.patch("/donor/sms_preferences", { sms_consent: smsConsent });
+  return toPrefs(data.sms_preferences);
+}
+
+// ---------- Camps and pre-registration (FR-10) ----------
+// MOCK until the appointments table exists.
 // Only camps with status 'published' are visible to donors (schema).
 const publishedCamps = [
   { id: 101, name: "Town Hall camp", venue: "Town Hall, Colombo 07", district: "Colombo",
@@ -44,6 +109,7 @@ export async function cancelRegistration(campId) {
   found.status = "cancelled";
   return wait({ ...found });
 }
+
 // ---------- Donation history (FR-13 read side) ----------
 // MOCK. Field names follow the donations table. Synthetic data only.
 const DONATION_INTERVAL_DAYS = 120; // rule_sets.settings.donation_interval_days (synthetic)
@@ -73,35 +139,4 @@ export async function getMyDonations() {
       nextEligible,
     },
   });
-}
-// ---------- SMS preferences (FR-05, FR-37) ----------
-// MOCK. Field names follow the donors table. Synthetic data only.
-const mockPreferences = {
-  phone: "077 ••• 4567",
-  smsConsent: true,
-  consentSource: "self_registration",
-  consentAt: "2022-01-12T10:00",
-  doNotContact: false,
-  optedOutAt: null,
-};
-
-export async function getSmsPreferences() {
-  return wait({ ...mockPreferences });
-}
-
-/** Turn SMS consent on or off. Keeps the schema rule: consent on => consent_at is set. */
-export async function saveSmsPreferences(smsConsent) {
-  const now = new Date().toISOString().slice(0, 16);
-  if (smsConsent) {
-    mockPreferences.smsConsent = true;
-    mockPreferences.consentSource = "self_registration";
-    mockPreferences.consentAt = now;
-    mockPreferences.doNotContact = false;
-    mockPreferences.optedOutAt = null;
-  } else {
-    mockPreferences.smsConsent = false;
-    mockPreferences.doNotContact = true;
-    mockPreferences.optedOutAt = now;
-  }
-  return wait({ ...mockPreferences });
 }
