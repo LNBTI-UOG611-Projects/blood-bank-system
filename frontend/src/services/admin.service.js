@@ -178,3 +178,19 @@ export async function listAuditEvents({ actionPrefix, outcome, from, to, page } 
   });
   return { events: data.audit_events.map(toEvent), meta: data.meta };
 }
+
+// ---------- Admin dashboard numbers ----------
+/** GET /admin/stats → { users: { total, disabled, byRole }, institutions: {…}, audit: {…} } */
+export async function getAdminStats() {
+  const { data } = await api.get("/admin/stats");
+  return {
+    users: { total: data.users.total, active: data.users.active, disabled: data.users.disabled, byRole: data.users.by_role },
+    institutions: {
+      bloodBanks: data.institutions.blood_banks,
+      hospitals: data.institutions.hospitals,
+      inactive: data.institutions.inactive,
+      links: data.institutions.links,
+    },
+    audit: { today: data.audit.today, deniedLast7Days: data.audit.denied_last_7_days },
+  };
+}

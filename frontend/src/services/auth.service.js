@@ -8,6 +8,7 @@ function toAppUser(apiUser) {
     fullName: apiUser.full_name,
     role: apiUser.role, // "donor", "technician", ... (same strings as the database)
     institution: apiUser.institution, // null for donors, sponsors and the admin
+    avatar: apiUser.avatar || null, // small picture (data URL) or null
   };
 }
 

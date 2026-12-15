@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_100100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_100000) do
   create_schema "extensions"
 
   # These are extensions that must be enabled in order to support this database
@@ -78,8 +78,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_100100) do
     t.datetime "disabled_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "bio"
+    t.text "avatar"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["institution_id"], name: "index_users_on_institution_id"
+    t.check_constraint "avatar IS NULL OR avatar ~~ 'data:image/%'::text AND char_length(avatar) <= 200000", name: "users_avatar_valid"
+    t.check_constraint "bio IS NULL OR char_length(bio) <= 500", name: "users_bio_length"
     t.check_constraint "role::text = ANY (ARRAY['donor'::character varying, 'sponsor'::character varying, 'hospital_requester'::character varying, 'medical_officer'::character varying, 'technician'::character varying, 'camp_manager'::character varying, 'bank_manager'::character varying, 'admin'::character varying]::text[])", name: "users_role_valid"
   end
 

@@ -46,9 +46,14 @@ export default function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
+  // After "My profile" is saved: update the name / picture shown everywhere
+  const updateUser = useCallback((changes) => {
+    setUser((current) => (current ? { ...current, ...changes } : current));
+  }, []);
+
   const value = useMemo(
-    () => ({ user, ready, login, register, logout }),
-    [user, ready, login, register, logout]
+    () => ({ user, ready, login, register, logout, updateUser }),
+    [user, ready, login, register, logout, updateUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -12,6 +12,11 @@ Rails.application.routes.draw do
       get    "auth/me",       to: "sessions#show"
       post   "auth/register", to: "registrations#create"
 
+      # P3: every logged-in user's own profile and password
+      get   "profile",          to: "profiles#show"
+      patch "profile",          to: "profiles#update"
+      patch "profile/password", to: "profiles#password"
+
       namespace :admin do
         # FR-02: account management
         resources :users, only: %i[index show create update] do
@@ -33,6 +38,9 @@ Rails.application.routes.draw do
         resources :hospital_bank_links, only: %i[index create] do
           member { post :deactivate }
         end
+
+        # Admin dashboard home numbers
+        get "stats", to: "stats#show"
 
         # FR-43: audit log, read-only
         resources :audit_events, only: :index

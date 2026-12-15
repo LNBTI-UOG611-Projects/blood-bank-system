@@ -21,6 +21,16 @@ export const tokenStore = {
       // storage blocked: the user stays logged in until the page is refreshed
     }
   },
+  // New token after a password change: keep it where the old one was ("Remember me" or not)
+  replace(token) {
+    let remembered;
+    try {
+      remembered = Boolean(localStorage.getItem(TOKEN_KEY));
+    } catch {
+      remembered = false; // storage blocked
+    }
+    tokenStore.set(token, remembered);
+  },
   clear() {
     try {
       localStorage.removeItem(TOKEN_KEY);

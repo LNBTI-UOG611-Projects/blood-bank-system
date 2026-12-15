@@ -39,4 +39,20 @@ class AdminAuditEventsTest < ActionDispatch::IntegrationTest
       Rails.application.routes.recognize_path("/api/v1/admin/audit_events/1", method: :delete)
     end
   end
+
+end
+
+class AdminStatsTest < ActionDispatch::IntegrationTest
+  test "admin gets the dashboard counts; others get 403" do
+    get "/api/v1/admin/stats", headers: auth(users(:admin))
+    assert_response :success
+    assert_equal User.count, json["users"]["total"]
+    assert_equal 1, json["users"]["disabled"]
+    assert_equal 2, json["users"]["by_role"]["technician"]
+    assert_equal 2, json["institutions"]["blood_banks"] # closed_bank is inactive
+    assert_equal 1, json["institutions"]["links"]
+
+    get "/api/v1/admin/stats", headers: auth(users(:bank_manager))
+    assert_response :forbidden
+  end
 end

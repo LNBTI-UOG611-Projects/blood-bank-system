@@ -14,7 +14,7 @@ module Api
 
         if user&.active?
           Audit.record!(actor: user, action: "auth.login", entity: user, ip: request.remote_ip)
-          render json: { token: AuthToken.issue(user), user: user.as_api_json }, status: :created
+          render json: { token: AuthToken.issue(user), user: user.as_api_json(avatar: true) }, status: :created
         else
           # Same answer for unknown email, wrong password and disabled account,
           # so an attacker cannot learn which emails exist
@@ -35,7 +35,7 @@ module Api
 
       # GET /api/v1/auth/me — React calls this on page load to restore the session
       def show
-        render json: { user: current_user.as_api_json }
+        render json: { user: current_user.as_api_json(avatar: true) }
       end
     end
   end
