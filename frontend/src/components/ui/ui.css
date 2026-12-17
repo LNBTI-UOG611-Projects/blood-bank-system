@@ -361,3 +361,21 @@ a.stat-card:focus-visible {
     transition: none;
   }
 }
+
+/* ===== StatusBadge: the two tones global.css does not have ===== */
+.badge--gray { background: var(--color-bg); color: var(--color-text-muted); }
+.badge--purple { background: #f1eafd; color: #6b3fb8; }
+
+/* ===== StockTable ===== */
+.stock-table th[scope="row"] { display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+.stock-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.stock-table__cell { transition: background 0.2s; }
+.stock-table__cell--0 { color: var(--color-text-faint); }
+.stock-table__cell--1 { background: #fdf0f0; }
+.stock-table__cell--2 { background: #f9dada; }
+.stock-table__cell--3 { background: #f3bcbc; }
+.stock-table__cell--4 { background: #eb9a9a; color: #5a0d0d; font-weight: 600; }
+
+/* Warning alert (global.css has info / success / error) */
+.alert--warning { background: var(--color-warning-light); color: var(--color-text); }
+.alert--warning strong { color: var(--color-warning); }

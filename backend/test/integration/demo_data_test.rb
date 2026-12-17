@@ -1,0 +1,50 @@
+require "test_helper"
+
+# rails demo:seed / demo:clear write consistent rows into the REAL tables and remove only their own rows
+class DemoDataTest < ActiveSupport::TestCase
+  setup do
+    # The demo looks up the synthetic seed accounts by name/email (as after rails db:seed)
+    c_bank = Institution.create!(name: "Colombo Blood Bank (synthetic)", kind: "blood_bank")
+    k_bank = Institution.create!(name: "Kandy Blood Bank (synthetic)", kind: "blood_bank")
+    c_hosp = Institution.create!(name: "Colombo General Hospital (synthetic)", kind: "hospital")
+    k_hosp = Institution.create!(name: "Kandy Teaching Hospital (synthetic)", kind: "hospital")
+    HospitalBankLink.create!(hospital: c_hosp, blood_bank: c_bank)
+    HospitalBankLink.create!(hospital: k_hosp, blood_bank: k_bank)
+    users(:technician).update!(email: "technician@bbms.test", institution: c_bank)
+    users(:kandy_technician).update!(email: "kandy.technician@bbms.test", institution: k_bank)
+    users(:requester).update!(email: "requester@bbms.test", institution: c_hosp)
+    User.create!(email: "technician2@bbms.test", full_name: "Tech 2", role: "technician", institution: c_bank, password: "Synthetic#2026")
+    User.create!(email: "kandy.requester@bbms.test", full_name: "Kandy req", role: "hospital_requester", institution: k_hosp, password: "Synthetic#2026")
+    @bank = c_bank
+  end
+
+  test "seed is consistent with every shared rule, and clear removes only demo rows" do
+    real_donor = Donor.create!(full_name: "Real Test Donor", date_of_birth: "1991-02-02", sex: "female", phone: "0719999999", district: "Galle")
+
+    DemoData::BankManager.seed!(out: nil)
+    DemoData::BankManager.seed!(out: nil) # running twice gives the same amount, not double
+
+    units = BloodUnit.where("unit_code LIKE 'DEMO-%'")
+    assert_equal 83, units.count
+    assert BloodUnit.available.for_bank(@bank.id).count.positive?
+
+    BloodRequest.where("reference_code LIKE 'DEMO-%'").find_each do |r|
+      assert_equal r.reservations.active.count, r.quantity_reserved, "#{r.reference_code} reserved counter"
+      assert_equal r.blood_issues.where(status: "confirmed").count, r.quantity_issued, "#{r.reference_code} issued counter"
+    end
+    Reservation.active.includes(:blood_unit).find_each do |res|
+      assert_equal "reserved", res.blood_unit.status
+      assert res.current?, "active demo reservations are still running"
+    end
+    assert units.where(status: "issued").all? { |u| u.reservations.where(status: "issued").exists? }
+
+    low = Inventory::Stock.low_stock(@bank.id, RuleSet.current!).map { |w| w[:blood_group] }
+    assert_equal %w[AB- O-], low.sort
+
+    DemoData::BankManager.clear!(out: nil)
+    assert_equal 0, BloodUnit.where("unit_code LIKE 'DEMO-%'").count
+    assert_equal 0, BloodRequest.where("reference_code LIKE 'DEMO-%'").count
+    assert_equal 0, Donor.where("full_name LIKE 'Demo donor%'").count
+    assert Donor.exists?(real_donor.id), "real rows are never removed"
+  end
+end

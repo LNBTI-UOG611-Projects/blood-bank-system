@@ -10,3 +10,5 @@ export { default as Avatar } from "./Avatar";
 export { initials } from "./initials";
 export { default as BarChart } from "./BarChart";
 export { default as DonutChart } from "./DonutChart";
+export { default as StatusBadge } from "./StatusBadge";
+export { default as StockTable } from "./StockTable";
