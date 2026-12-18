@@ -98,12 +98,46 @@ export const SMS_STATUSES = {
   replied: { label: "Replied", tone: "green" },
 };
 
+// sms_campaigns.status (FR-37, FR-38)
+export const CAMPAIGN_STATUSES = {
+  draft: { label: "Draft", tone: "gray" },
+  approved: { label: "Approved", tone: "blue" },
+  sending: { label: "Sending (simulated)", tone: "amber" },
+  completed: { label: "Completed", tone: "green" },
+  cancelled: { label: "Cancelled", tone: "gray" },
+};
+
+// sms_campaigns.campaign_type
+export const CAMPAIGN_TYPES = {
+  call_up: "Call-up",
+  camp_notice: "Camp notice",
+};
+
+// donors.status
+export const DONOR_STATUSES = {
+  active: { label: "Active", tone: "teal" },
+  inactive: { label: "Inactive", tone: "gray" },
+};
+
+// sms_logs.response (the donor's reply)
+export const SMS_RESPONSES = {
+  accepted: { label: "Will donate", tone: "green" },
+  declined: { label: "Can't donate", tone: "gray" },
+};
+
 // rule_sets.status (FR-45)
 export const RULE_SET_STATUSES = {
   draft: { label: "Draft", tone: "amber" },
   active: { label: "Active", tone: "teal" },
   retired: { label: "Retired", tone: "gray" },
 };
+
+// Sri Lanka's 25 districts (donors.district, blood_camps.district)
+export const DISTRICTS = [
+  "Ampara", "Anuradhapura", "Badulla", "Batticaloa", "Colombo", "Galle", "Gampaha", "Hambantota", "Jaffna",
+  "Kalutara", "Kandy", "Kegalle", "Kilinochchi", "Kurunegala", "Mannar", "Matale", "Matara", "Monaragala",
+  "Mullaitivu", "Nuwara Eliya", "Polonnaruwa", "Puttalam", "Ratnapura", "Trincomalee", "Vavuniya",
+];
 
 // <StatusBadge kind="…"> looks the value up here
 export const STATUS_SETS = {
@@ -116,6 +150,9 @@ export const STATUS_SETS = {
   sponsorship: SPONSORSHIP_STATUSES,
   sms: SMS_STATUSES,
   ruleSet: RULE_SET_STATUSES,
+  campaign: CAMPAIGN_STATUSES,
+  donor: DONOR_STATUSES,
+  response: SMS_RESPONSES,
   urgency: URGENCIES,
 };
 

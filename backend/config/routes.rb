@@ -17,6 +17,16 @@ Rails.application.routes.draw do
       patch "profile",          to: "profiles#update"
       patch "profile/password", to: "profiles#password"
 
+      # Medical Officer In-Charge: own bank only (FR-07, FR-09, FR-36 – FR-39)
+      namespace :medical_officer do
+        resources :camps, only: :index do
+          member do
+            post :approve
+            post :reject
+          end
+        end
+      end
+
       # Blood Bank Manager: own bank only (FR-18, FR-28, FR-29, FR-33, FR-41)
       namespace :bank_manager do
         get "dashboard", to: "dashboard#show"
