@@ -1,0 +1,34 @@
+/* Medical Officer pages (Figma frames 11 and 27). Shared look comes from components/ui and theme/. */
+
+/* Red alert strip with a button on the right (dashboard: "O− stock is below the minimum") */
+.officer-alert {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap;
+  margin-bottom: var(--space-5, 1.25rem); padding: var(--space-4) var(--space-5, 1.25rem);
+  border-radius: 12px; background: var(--color-primary-light); border-left: 4px solid var(--color-primary);
+}
+.officer-alert__title { margin: 0 0 2px; font-size: 0.95rem; color: var(--color-primary); }
+.officer-alert__text { margin: 0; font-size: 0.9rem; }
+
+/* Two columns: main card + 360 px side card (dashboard) / 400 px review panel (approve camps) */
+.officer-row { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--space-5, 1.25rem); align-items: start; }
+.officer-row--review { grid-template-columns: minmax(0, 1fr) 400px; }
+.officer-row__button { margin-top: var(--space-4); }
+@media (max-width: 1100px) { .officer-row, .officer-row--review { grid-template-columns: 1fr; } }
+
+/* Low stock tiles */
+.stock-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.stock-tile { display: grid; gap: 6px; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: 10px; }
+.stock-tile__head { display: flex; align-items: center; justify-content: space-between; }
+.stock-tile .muted { font-size: 0.8rem; }
+.stock-tile__bar { display: block; height: 6px; border-radius: 999px; background: var(--color-bg); overflow: hidden; }
+.stock-tile__bar > span { display: block; height: 100%; min-width: 6px; border-radius: 999px; background: var(--color-primary); }
+
+/* Approve camps: selected row + review panel */
+.data-table tr.is-selected td { background: var(--color-primary-light); }
+.camp-review__name { margin: 0 0 var(--space-3); font-size: 0.95rem; }
+.camp-facts { margin: 0 0 var(--space-4); display: grid; gap: var(--space-3); }
+.camp-facts__row { display: flex; justify-content: space-between; gap: var(--space-4); font-size: 0.9rem; }
+.camp-facts__row dt { color: var(--color-text-muted); }
+.camp-facts__row dd { margin: 0; font-weight: 500; text-align: right; }
+.camp-review__form { display: grid; gap: var(--space-3); }
+.camp-review__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }

@@ -14,6 +14,7 @@ import InventoryPage from "../views/bank-manager/InventoryPage";
 import RequestsPage from "../views/bank-manager/RequestsPage";
 import ReservationsPage from "../views/bank-manager/ReservationsPage";
 import BankActivityPage from "../views/bank-manager/BankActivityPage";
+import OfficerStats from "../views/medical-officer/OfficerStats";
 
 export const SECTION_PAGES = {
   admin: {
@@ -34,4 +35,5 @@ export const SECTION_PAGES = {
 export const HOME_STATS = {
   admin: AdminStats,
   bank_manager: ManagerStats,
+  medical_officer: OfficerStats,
 };
