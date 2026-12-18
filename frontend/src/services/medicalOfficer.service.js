@@ -26,6 +26,7 @@ export function toCamp(c) {
     approvedByName: c.approved_by_name,
     approvedAt: c.approved_at,
     bloodBankName: c.blood_bank_name,
+    sponsors: c.sponsors || [], // organisation names only
   };
 }
 
@@ -49,19 +50,20 @@ export async function getOfficerDashboard() {
       contactable: data.donors.contactable,
       contactableByGroup: data.donors.contactable_by_group, // keys are database blood groups ("O-")
     },
-    lowStock: data.low_stock, // [{ blood_group, available, threshold }] or null (no active rule set)
+    lowStock: data.low_stock, // [{ blood_group, available, threshold }] worst first, or null (no active rule set)
+    callupsThisMonth: data.callups_this_month, // { campaigns, replied }
   };
 }
 
-/** GET /medical_officer/camps → { camps, meta }. view: pending (default) | published | returned | all */
+/** GET /medical_officer/camps → { camps, counts, meta }. view: pending (default) | published | returned | all */
 export async function listOfficerCamps({ view, page } = {}) {
   const { data } = await api.get("/medical_officer/camps", { params: clean({ view, page }) });
-  return { camps: data.camps.map(toCamp), meta: data.meta };
+  return { camps: data.camps.map(toCamp), counts: data.counts, meta: data.meta };
 }
 
-/** POST /medical_officer/camps/:id/approve → published (FR-09) */
-export async function approveCamp(id) {
-  const { data } = await api.post(`/medical_officer/camps/${id}/approve`);
+/** POST /medical_officer/camps/:id/approve → published (FR-09). note = optional comment to the camp manager */
+export async function approveCamp(id, note) {
+  const { data } = await api.post(`/medical_officer/camps/${id}/approve`, { note });
   return toCamp(data.camp);
 }
 

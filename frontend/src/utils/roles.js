@@ -55,8 +55,8 @@ export const ROLES = {
   medical_officer: {
     label: "Medical Officer In-charge",
     slug: "medical-officer",
-    // Order follows the work: approve camps → keep donor records right → find candidates → call them up
-    menu: ["Dashboard", "Approve camps", "Donor records", "Find eligible donors", "Call-up campaigns"],
+    // Same order as the Figma wireframes (frames 27–29, 10, 11)
+    menu: ["Dashboard", "Donor records", "Approve camps", "Call-up campaigns", "Find eligible donors"],
     welcome: "Camp approvals, donor records and SMS call-ups for your blood bank.",
     stats: [
       { label: "Camps to approve", value: "3", note: "Waiting for review", tone: "amber" },
