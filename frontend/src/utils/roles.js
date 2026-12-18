@@ -79,14 +79,19 @@ export const ROLES = {
   bank_manager: {
     label: "Blood bank manager",
     slug: "manager",
-    menu: ["Dashboard", "Inventory", "Hospital requests", "Unit transfers", "Camps", "Reports"],
-    welcome: "Stock, requests and transfers at a glance.",
+    // Unit transfers (FR-24) and Reports (FR-40) are Should features: added when built
+    menu: ["Dashboard", "Inventory", "Hospital requests", "Reservations", "Bank activity"],
+    welcome: "Stock, warnings and the request queue of your blood bank.",
     stats: [
       { label: "Total units", value: "412", note: "Across all components", tone: "red" },
       { label: "Pending requests", value: "7", note: "2 emergency", tone: "amber" },
       { label: "Expiring in 7 days", value: "9", note: "Issue these first", tone: "blue" },
     ],
-    actions: ["Approve hospital requests", "View inventory", "Generate a report"],
+    actions: [
+      { label: "Review the request queue", to: "hospital-requests" },
+      { label: "View inventory", to: "inventory" },
+      { label: "Check reservations", to: "reservations" },
+    ],
   },
   admin: {
     label: "Admin",
@@ -102,6 +107,7 @@ export const ROLES = {
     actions: [
       { label: "Add a user", to: "users?new=1" },
       { label: "Manage banks & hospitals", to: "banks-and-hospitals" },
+      { label: "Edit rule settings", to: "rule-settings" },
       { label: "View the audit log", to: "audit-log" },
     ],
   },

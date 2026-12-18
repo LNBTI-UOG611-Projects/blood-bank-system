@@ -1,0 +1,125 @@
+// Exact values from the shared database schema v1 — the SAME strings as the database CHECK constraints
+// and the backend models (backend/app/models/*.rb). Use these instead of typing a status by hand,
+// so screens, API and database can never drift apart when we join the branches.
+//
+//   import { REQUEST_STATUSES, statusLabel } from "../../utils/schema";
+//   <StatusBadge kind="request" value={request.status} />
+//
+// tone = the badge colour: red | teal | blue | amber | green | gray | purple
+
+export const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+
+export const COMPONENTS = {
+  whole_blood: "Whole blood",
+  red_cells: "Red cells",
+  plasma: "Plasma",
+  platelets: "Platelets",
+};
+export const COMPONENT_KEYS = Object.keys(COMPONENTS);
+
+export const URGENCIES = {
+  high: { label: "High", tone: "red" },
+  standard: { label: "Standard", tone: "blue" },
+};
+
+// blood_units.status (PRD §5.2)
+export const UNIT_STATUSES = {
+  pending_screening: { label: "Pending screening", tone: "amber" },
+  available: { label: "Available", tone: "teal" },
+  reserved: { label: "Reserved", tone: "blue" },
+  issued: { label: "Issued", tone: "purple" },
+  discarded: { label: "Discarded", tone: "gray" },
+  expired: { label: "Expired", tone: "gray" },
+  quarantined: { label: "Quarantined", tone: "red" },
+};
+
+// blood_units.screening_status and screening_events.status
+export const SCREENING_STATUSES = {
+  pending: { label: "Pending", tone: "amber" },
+  passed: { label: "Passed", tone: "teal" },
+  failed: { label: "Failed", tone: "red" },
+};
+
+// blood_requests.status (PRD §5.3)
+export const REQUEST_STATUSES = {
+  submitted: { label: "Submitted", tone: "blue" },
+  under_review: { label: "Under review", tone: "blue" },
+  waiting_for_stock: { label: "Waiting for stock", tone: "amber" },
+  partially_reserved: { label: "Partially reserved", tone: "amber" },
+  reserved: { label: "Reserved", tone: "teal" },
+  partially_issued: { label: "Partially issued", tone: "amber" },
+  fulfilled: { label: "Fulfilled", tone: "green" },
+  rejected: { label: "Rejected", tone: "red" },
+  cancellation_requested: { label: "Cancellation requested", tone: "purple" },
+  cancelled: { label: "Cancelled", tone: "gray" },
+  closed_partially_fulfilled: { label: "Closed – partly fulfilled", tone: "gray" },
+};
+
+// reservations.status
+export const RESERVATION_STATUSES = {
+  active: { label: "Active", tone: "blue" },
+  issued: { label: "Issued", tone: "purple" },
+  cancelled: { label: "Released", tone: "gray" },
+  expired: { label: "Expired", tone: "gray" },
+};
+
+// blood_camps.status (FR-09)
+export const CAMP_STATUSES = {
+  draft: { label: "Draft", tone: "gray" },
+  pending_approval: { label: "Waiting for approval", tone: "amber" },
+  published: { label: "Published", tone: "teal" },
+  completed: { label: "Completed", tone: "green" },
+  cancelled: { label: "Cancelled", tone: "gray" },
+};
+
+// appointments.status
+export const APPOINTMENT_STATUSES = {
+  booked: { label: "Booked", tone: "blue" },
+  attended: { label: "Attended", tone: "green" },
+  cancelled: { label: "Cancelled", tone: "gray" },
+  no_show: { label: "No-show", tone: "amber" },
+};
+
+// camp_sponsorships.status (PRD §5.4) — never any money fields (AC-07)
+export const SPONSORSHIP_STATUSES = {
+  proposed: { label: "Proposed", tone: "blue" },
+  accepted: { label: "Accepted", tone: "teal" },
+  declined: { label: "Declined", tone: "gray" },
+  withdrawn: { label: "Withdrawn", tone: "gray" },
+  fulfilled: { label: "Fulfilled", tone: "green" },
+};
+
+// sms_logs.status — "delivered" is SIMULATED only (FR-38)
+export const SMS_STATUSES = {
+  queued: { label: "Queued", tone: "blue" },
+  delivered: { label: "Delivered (simulated)", tone: "teal" },
+  failed: { label: "Failed", tone: "red" },
+  suppressed: { label: "Suppressed", tone: "gray" },
+  replied: { label: "Replied", tone: "green" },
+};
+
+// rule_sets.status (FR-45)
+export const RULE_SET_STATUSES = {
+  draft: { label: "Draft", tone: "amber" },
+  active: { label: "Active", tone: "teal" },
+  retired: { label: "Retired", tone: "gray" },
+};
+
+// <StatusBadge kind="…"> looks the value up here
+export const STATUS_SETS = {
+  unit: UNIT_STATUSES,
+  screening: SCREENING_STATUSES,
+  request: REQUEST_STATUSES,
+  reservation: RESERVATION_STATUSES,
+  camp: CAMP_STATUSES,
+  appointment: APPOINTMENT_STATUSES,
+  sponsorship: SPONSORSHIP_STATUSES,
+  sms: SMS_STATUSES,
+  ruleSet: RULE_SET_STATUSES,
+  urgency: URGENCIES,
+};
+
+/** statusLabel("request", "waiting_for_stock") → "Waiting for stock" */
+export function statusLabel(kind, value) {
+  return STATUS_SETS[kind]?.[value]?.label || value;
+}

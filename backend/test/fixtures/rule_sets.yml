@@ -1,0 +1,9 @@
+# Synthetic rules (FR-45). Version 1 is active, like after rails db:seed. Values are NOT clinical advice.
+active:
+  version: 1
+  label: Synthetic rules v1 (test)
+  status: active
+  settings: <%= RuleSet::DEFAULT_SETTINGS.to_json %>
+  created_by: <%= ActiveRecord::FixtureSet.identify(:admin) %>
+  activated_by: <%= ActiveRecord::FixtureSet.identify(:admin) %>
+  activated_at: 2026-12-01 09:00:00

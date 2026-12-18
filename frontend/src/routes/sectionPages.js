@@ -16,11 +16,18 @@ import SmsPreferencesPage from "../views/donor/SmsPreferencesPage";
 import SponsorsPage from "../views/camp-manager/SponsorsPage";
 import CampOutcomesPage from "../views/camp-manager/CampOutcomesPage";
 import ProfilePage from "../views/donor/ProfilePage";
+import RuleSettingsPage from "../views/admin/RuleSettingsPage";
+import ManagerStats from "../views/bank-manager/ManagerStats";
+import InventoryPage from "../views/bank-manager/InventoryPage";
+import RequestsPage from "../views/bank-manager/RequestsPage";
+import ReservationsPage from "../views/bank-manager/ReservationsPage";
+import BankActivityPage from "../views/bank-manager/BankActivityPage";
 
 export const SECTION_PAGES = {
   admin: {
     users: UsersPage,
     "banks-and-hospitals": InstitutionsPage,
+    "rule-settings": RuleSettingsPage,
     "audit-log": AuditLogPage,
   },
   camp_manager: {
@@ -35,9 +42,16 @@ export const SECTION_PAGES = {
     "sms-preferences": SmsPreferencesPage,
     profile: ProfilePage,
   },
+  bank_manager: {
+    inventory: InventoryPage,
+    "hospital-requests": RequestsPage,
+    reservations: ReservationsPage,
+    "bank-activity": BankActivityPage,
+  },
 };
 
 // Optional: live numbers on a role's dashboard home (instead of the sample figures in roles.js)
 export const HOME_STATS = {
   admin: AdminStats,
+  bank_manager: ManagerStats,
 };

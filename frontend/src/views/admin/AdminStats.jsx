@@ -1,40 +1,66 @@
+import { Link } from "react-router-dom";
+import { BarChart, Card, DonutChart, Skeleton, StatCard } from "../../components/ui";
 import useLoader from "../../controllers/useLoader";
-import { listInstitutions, listUsers } from "../../services/admin.service";
+import { getAdminStats } from "../../services/admin.service";
+import { ROLES } from "../../utils/roles";
 
-async function loadStats() {
-  const [all, disabled, places] = await Promise.all([
-    listUsers(),
-    listUsers({ status: "disabled" }),
-    listInstitutions({ status: "active" }),
-  ]);
-  return {
-    users: all.meta.total,
-    disabled: disabled.meta.total,
-    banks: places.filter((p) => p.kind === "blood_bank").length,
-    hospitals: places.filter((p) => p.kind === "hospital").length,
-  };
-}
+const ROLE_TONES = ["red", "teal", "blue", "amber", "green", "gray", "purple", "slate"];
 
-/** Admin home: real numbers from the API (replaces the sample figures). */
+/** Admin home: live numbers and two small charts from GET /admin/stats. */
 export default function AdminStats() {
-  const { data } = useLoader(loadStats, "admin-stats");
-  const value = (n) => (data ? n : "…");
+  const { data } = useLoader(getAdminStats, "admin-stats");
+  const base = "/dashboard/admin";
 
-  const stats = [
-    { label: "User accounts", value: value(data?.users), note: data ? `${data.disabled} disabled` : "Loading", tone: "blue" },
-    { label: "Blood banks", value: value(data?.banks), note: "Active", tone: "red" },
-    { label: "Hospitals", value: value(data?.hospitals), note: "Active", tone: "teal" },
-  ];
+  if (!data) {
+    return (
+      <ul className="dash-stats" aria-busy="true">
+        {[1, 2, 3].map((n) => (
+          <li key={n} className="card" style={{ padding: "1.5rem" }}>
+            <Skeleton width="40%" />
+            <br />
+            <Skeleton width="25%" height="1.75rem" />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  const roles = Object.keys(ROLES)
+    .map((key, i) => ({ label: ROLES[key].label, value: data.users.byRole[key] || 0, tone: ROLE_TONES[i] }))
+    .filter((r) => r.value > 0);
 
   return (
-    <ul className="dash-stats">
-      {stats.map((stat) => (
-        <li key={stat.label} className={`dash-card dash-stat dash-stat--${stat.tone}`}>
-          <span className="dash-stat__label">{stat.label}</span>
-          <strong className="dash-stat__value">{stat.value}</strong>
-          <span className="dash-stat__note">{stat.note}</span>
+    <>
+      <ul className="dash-stats">
+        <li>
+          <StatCard label="User accounts" value={data.users.total} note={`${data.users.disabled} disabled`}
+            tone="blue" icon="user" to={`${base}/users`} />
         </li>
-      ))}
-    </ul>
+        <li>
+          <StatCard label="Blood banks" value={data.institutions.bloodBanks}
+            note={`${data.institutions.links} hospital links`} tone="red" icon="droplet" to={`${base}/banks-and-hospitals`} />
+        </li>
+        <li>
+          <StatCard label="Audit events today" value={data.audit.today}
+            note={`${data.audit.deniedLast7Days} blocked attempts in 7 days`} tone="amber" icon="shield" to={`${base}/audit-log`} />
+        </li>
+      </ul>
+
+      <div className="dash-grid">
+        <Card title="Active accounts by role" icon="user" action={<Link to={`${base}/users`} className="text-link">Manage</Link>}>
+          <DonutChart data={roles} caption="accounts" />
+        </Card>
+        <Card title="Institutions" icon="building"
+          action={<Link to={`${base}/banks-and-hospitals`} className="text-link">Manage</Link>}>
+          <BarChart label="Institutions"
+            data={[
+              { label: "Blood banks", value: data.institutions.bloodBanks, tone: "red" },
+              { label: "Hospitals", value: data.institutions.hospitals, tone: "blue" },
+              { label: "Hospital links", value: data.institutions.links, tone: "teal" },
+              { label: "Switched off", value: data.institutions.inactive, tone: "gray" },
+            ]} />
+        </Card>
+      </div>
+    </>
   );
 }

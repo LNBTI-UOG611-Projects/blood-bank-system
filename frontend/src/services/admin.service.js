@@ -178,3 +178,65 @@ export async function listAuditEvents({ actionPrefix, outcome, from, to, page } 
   });
   return { events: data.audit_events.map(toEvent), meta: data.meta };
 }
+
+// ---------- Admin dashboard numbers ----------
+/** GET /admin/stats → { users: { total, disabled, byRole }, institutions: {…}, audit: {…} } */
+export async function getAdminStats() {
+  const { data } = await api.get("/admin/stats");
+  return {
+    users: { total: data.users.total, active: data.users.active, disabled: data.users.disabled, byRole: data.users.by_role },
+    institutions: {
+      bloodBanks: data.institutions.blood_banks,
+      hospitals: data.institutions.hospitals,
+      inactive: data.institutions.inactive,
+      links: data.institutions.links,
+    },
+    audit: { today: data.audit.today, deniedLast7Days: data.audit.denied_last_7_days },
+  };
+}
+
+// ---------- Rule settings (FR-45) ----------
+// settings keep the database keys and values exactly (expiry_days.red_cells, low_stock["O-"] …)
+function toRuleSet(r) {
+  return {
+    id: r.id,
+    version: r.version,
+    label: r.label,
+    status: r.status,
+    settings: r.settings,
+    createdByName: r.created_by_name,
+    activatedByName: r.activated_by_name,
+    activatedAt: r.activated_at,
+    createdAt: r.created_at,
+    updatedAt: r.updated_at,
+  };
+}
+
+/** GET /admin/rule_sets → { ruleSets, defaults, limits, usage } (usage: units per rule set id) */
+export async function listRuleSets() {
+  const { data } = await api.get("/admin/rule_sets");
+  return { ruleSets: data.rule_sets.map(toRuleSet), defaults: data.defaults, limits: data.limits, usage: data.usage };
+}
+
+/** POST /admin/rule_sets → a new DRAFT copied from fromId (default: the active version) */
+export async function createRuleSet({ label, fromId }) {
+  const { data } = await api.post("/admin/rule_sets", { rule_set: { label, from_id: fromId } });
+  return toRuleSet(data.rule_set);
+}
+
+/** PATCH /admin/rule_sets/:id (drafts only) */
+export async function updateRuleSet(id, { label, settings }) {
+  const { data } = await api.patch(`/admin/rule_sets/${id}`, { rule_set: { label, settings } });
+  return toRuleSet(data.rule_set);
+}
+
+/** POST /admin/rule_sets/:id/activate — the old active version becomes retired */
+export async function activateRuleSet(id, reason) {
+  const { data } = await api.post(`/admin/rule_sets/${id}/activate`, { reason });
+  return toRuleSet(data.rule_set);
+}
+
+/** DELETE /admin/rule_sets/:id (drafts only) */
+export async function deleteRuleSet(id) {
+  await api.delete(`/admin/rule_sets/${id}`);
+}

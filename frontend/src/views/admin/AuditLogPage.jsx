@@ -1,6 +1,7 @@
 import { Fragment, useState } from "react";
 import FormField from "../../components/FormField";
 import Pagination from "../../components/Pagination";
+import { PageHeader, SkeletonRows } from "../../components/ui";
 import useLoader from "../../controllers/useLoader";
 import { ROLES } from "../../utils/roles";
 import { formatDateTime } from "../../utils/format";
@@ -60,15 +61,8 @@ export default function AuditLogPage() {
 
   return (
     <>
-      <section className="admin-head">
-        <div>
-          <h2>Audit log</h2>
-          <p>
-            Every important action, newest first. Nobody can edit or delete these records — not even the admin.
-            Opening this page is recorded too.
-          </p>
-        </div>
-      </section>
+      <PageHeader icon="shield" title="Audit log"
+        description="Every important action, newest first. Nobody can edit or delete these records, not even the admin. Opening this page is recorded too." />
 
       <div className="toolbar">
         <FormField label="Show" name="category" as="select" options={CATEGORIES} placeholder="All events"
@@ -102,6 +96,7 @@ export default function AuditLogPage() {
             </tr>
           </thead>
           <tbody>
+            {result.loading && !result.data && <SkeletonRows rows={5} cols={6} />}
             {events.map((ev) => {
               const hasDetails = Object.keys(ev.details).length > 0 || ev.ipAddress;
               return (
@@ -148,7 +143,7 @@ export default function AuditLogPage() {
           </tbody>
         </table>
         {!result.loading && !events.length && !result.error && <p className="table-message">No events for these filters.</p>}
-        {result.loading && !result.data && <p className="table-message">Loading the audit log…</p>}
+        
       </div>
 
       {meta && (

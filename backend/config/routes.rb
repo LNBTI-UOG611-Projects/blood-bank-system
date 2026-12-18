@@ -12,6 +12,24 @@ Rails.application.routes.draw do
       get    "auth/me",       to: "sessions#show"
       post   "auth/register", to: "registrations#create"
 
+      # P3: every logged-in user's own profile and password
+      get   "profile",          to: "profiles#show"
+      patch "profile",          to: "profiles#update"
+      patch "profile/password", to: "profiles#password"
+
+      # Blood Bank Manager: own bank only (FR-18, FR-28, FR-29, FR-33, FR-41)
+      namespace :bank_manager do
+        get "dashboard", to: "dashboard#show"
+        resources :blood_units, only: :index
+        resources :blood_requests, only: :index do
+          member { post :change_priority }
+        end
+        resources :reservations, only: :index do
+          member { post :release }
+        end
+        resources :audit_events, only: :index
+      end
+
       namespace :admin do
         # FR-02: account management
         resources :users, only: %i[index show create update] do
@@ -30,9 +48,17 @@ Rails.application.routes.draw do
           end
         end
 
+        # FR-45: versions of the synthetic rules (drafts can be edited, one version is active)
+        resources :rule_sets, only: %i[index show create update destroy] do
+          member { post :activate }
+        end
+
         resources :hospital_bank_links, only: %i[index create] do
           member { post :deactivate }
         end
+
+        # Admin dashboard home numbers
+        get "stats", to: "stats#show"
 
         # FR-43: audit log, read-only
         resources :audit_events, only: :index

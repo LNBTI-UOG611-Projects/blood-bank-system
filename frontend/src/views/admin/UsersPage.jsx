@@ -5,6 +5,7 @@ import Pagination from "../../components/Pagination";
 import ReasonModal from "../../components/ReasonModal";
 import Modal from "../../components/Modal";
 import Icon from "../../components/Icon";
+import { PageHeader, SkeletonRows } from "../../components/ui";
 import useAuth from "../../controllers/useAuth";
 import useLoader from "../../controllers/useLoader";
 import useToast from "../../controllers/useToast";
@@ -95,15 +96,13 @@ export default function UsersPage() {
 
   return (
     <>
-      <section className="admin-head">
-        <div>
-          <h2>User accounts</h2>
-          <p>Create staff accounts, change roles, and switch accounts off. Every change is recorded in the audit log.</p>
-        </div>
-        <button type="button" className="btn btn--primary" onClick={() => setModal({ type: "form" })}>
-          <Icon name="user" /> Add a user
-        </button>
-      </section>
+      <PageHeader icon="user" title="User accounts"
+        description="Create staff accounts, change roles, and switch accounts off. Every change is recorded in the audit log."
+        actions={
+          <button type="button" className="btn btn--primary" onClick={() => setModal({ type: "form" })}>
+            <Icon name="user" /> Add a user
+          </button>
+        } />
 
       <div className="toolbar">
         <form
@@ -142,6 +141,7 @@ export default function UsersPage() {
             </tr>
           </thead>
           <tbody>
+            {users.loading && !users.data && <SkeletonRows rows={5} cols={5} />}
             {list.map((u) => {
               const isSelf = u.id === me.id;
               return (
@@ -195,7 +195,7 @@ export default function UsersPage() {
         {!users.loading && !list.length && !users.error && (
           <p className="table-message">No accounts match these filters.</p>
         )}
-        {users.loading && !users.data && <p className="table-message">Loading accounts…</p>}
+        
       </div>
 
       {meta && (

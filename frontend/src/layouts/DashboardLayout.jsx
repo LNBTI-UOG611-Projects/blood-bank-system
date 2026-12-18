@@ -1,12 +1,14 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import Logo from "../components/Logo";
-import ProfileMenu from "./ProfileMenu";
+import Icon from "../components/Icon";
+import { Avatar } from "../components/ui";
 import useAuth from "../controllers/useAuth";
 import useToast from "../controllers/useToast";
 import { ROLES, toSlug } from "../utils/roles";
+import { formatDate } from "../utils/format";
 import "./DashboardLayout.css";
 
-/** Sidebar (menu + profile) and top bar shared by every role's dashboard. */
+/** Sidebar (menu, Log out, profile) and top bar shared by every role's dashboard. */
 export default function DashboardLayout({ title, subtitle, children }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -40,8 +42,25 @@ export default function DashboardLayout({ title, subtitle, children }) {
             ))}
           </ul>
         </nav>
-        {/* Profile + Log out, close to the menu so the mouse does not travel far */}
-        <ProfileMenu user={user} roleLabel={role.label} onLogout={handleLogout} />
+
+        {/* Bottom of the sidebar: Log out in ONE click, and the profile card opens "My profile" */}
+        <div className="dash__footer">
+          <button type="button" className="dash__logout" onClick={handleLogout} aria-label="Log out">
+            <Icon name="log-out" /> <span>Log out</span>
+          </button>
+          <NavLink
+            to={`${base}/account`}
+            className={({ isActive }) => `dash__profile${isActive ? " is-active" : ""}`}
+            aria-label={`My profile: ${user.fullName}`}
+          >
+            <Avatar name={user.fullName} src={user.avatar} size="md" />
+            <span className="dash__user-text">
+              <strong>{user.fullName}</strong>
+              <span>{user.institution?.name || role.label}</span>
+            </span>
+            <Icon name="arrow-right" className="dash__profile-arrow" />
+          </NavLink>
+        </div>
       </aside>
 
       <div className="dash__main">
@@ -50,6 +69,9 @@ export default function DashboardLayout({ title, subtitle, children }) {
             <h1 className="dash__title">{title}</h1>
             {subtitle && <p className="dash__subtitle">{subtitle}</p>}
           </div>
+          <span className="dash__date">
+            <Icon name="calendar" /> {formatDate(new Date().toISOString())}
+          </span>
         </header>
         <main className="dash__content">{children}</main>
       </div>

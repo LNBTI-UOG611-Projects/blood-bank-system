@@ -132,3 +132,37 @@
 .text-button:hover {
   text-decoration: underline;
 }
+
+/* ===== Rule settings (FR-45) ===== */
+.rule-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.rule-versions { display: grid; gap: var(--space-2); }
+.rule-version {
+  display: grid; gap: 2px; text-align: left; padding: var(--space-3); border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--color-border); background: var(--color-surface); font: inherit; color: inherit;
+}
+.rule-version:hover { border-color: var(--color-border-strong); }
+.rule-version.is-selected { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
+.rule-version:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.rule-version__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.rule-version__label { font-size: 0.85rem; }
+.rule-editor { display: grid; gap: var(--space-4); }
+.rule-editor__head { display: flex; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.rule-editor__head h3 { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 4px; }
+.rule-editor__head p { margin: 0; }
+.rule-group { border: 1px solid var(--color-border); border-radius: 12px; padding: var(--space-3) var(--space-4) var(--space-2); margin: 0; }
+.rule-group legend { font-weight: 600; padding: 0 var(--space-2); }
+.rule-grid { display: grid; gap: var(--space-3); }
+.rule-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rule-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rule-grid--8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.rule-hint { margin: -0.5rem 0 0; font-size: 0.8rem; color: var(--color-text-muted); }
+.rule-editor__actions { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
+.rule-editor__spacer { flex: 1; }
+.btn--danger-text { color: var(--color-primary); }
+@media (max-width: 1100px) { .rule-grid--8 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .rule-layout { grid-template-columns: 1fr; }
+  .rule-versions { grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); overflow-x: auto; padding-bottom: 4px; }
+  .rule-grid--3, .rule-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) { .rule-grid--8 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

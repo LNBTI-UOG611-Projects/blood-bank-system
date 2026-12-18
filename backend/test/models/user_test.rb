@@ -69,4 +69,16 @@ class UserTest < ActiveSupport::TestCase
     assert_not data.key?(:session_version)
     assert_equal "Colombo Blood Bank (test)", data[:institution][:name]
   end
+
+  test "bio is limited to 500 characters" do
+    assert_not new_user(bio: "x" * 501).valid?
+    assert new_user(bio: "x" * 500).valid?
+  end
+
+  test "the picture must be a small JPEG, PNG or WebP image" do
+    assert new_user(avatar: "data:image/jpeg;base64,/9j/4AAQSkZJRg==").valid?
+    assert_not new_user(avatar: "https://example.com/me.png").valid?
+    assert_not new_user(avatar: "data:image/svg+xml;base64,PHN2Zz4=").valid?
+    assert_not new_user(avatar: "data:image/png;base64," + "A" * 200_000).valid?
+  end
 end

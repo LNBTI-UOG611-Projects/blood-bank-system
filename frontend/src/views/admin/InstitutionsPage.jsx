@@ -2,6 +2,7 @@ import { useState } from "react";
 import FormField from "../../components/FormField";
 import ReasonModal from "../../components/ReasonModal";
 import Icon from "../../components/Icon";
+import { PageHeader, SkeletonRows } from "../../components/ui";
 import useLoader from "../../controllers/useLoader";
 import useToast from "../../controllers/useToast";
 import { BANK_TYPE_LABELS, INSTITUTION_KIND_LABELS } from "../../utils/roles";
@@ -67,16 +68,14 @@ export default function InstitutionsPage() {
 
   return (
     <>
-      <section className="admin-head">
-        <div>
-          <h2>Blood banks &amp; hospitals</h2>
-          <p>Add and edit places, decide which blood banks each hospital may request from, and switch places off.</p>
-        </div>
-        <button type="button" className="btn btn--primary"
-          onClick={() => setModal({ type: "form", defaultKind: filters.kind })}>
-          <Icon name="building" /> Add {filters.kind === "hospital" ? "a hospital" : filters.kind === "blood_bank" ? "a blood bank" : "a place"}
-        </button>
-      </section>
+      <PageHeader icon="building" title="Blood banks & hospitals"
+        description="Add and edit places, decide which blood banks each hospital may request from, and switch places off."
+        actions={
+          <button type="button" className="btn btn--primary"
+            onClick={() => setModal({ type: "form", defaultKind: filters.kind })}>
+            <Icon name="building" /> Add {filters.kind === "hospital" ? "a hospital" : filters.kind === "blood_bank" ? "a blood bank" : "a place"}
+          </button>
+        } />
 
       <div className="toolbar">
         <div className="segmented" role="group" aria-label="Show">
@@ -116,6 +115,7 @@ export default function InstitutionsPage() {
             </tr>
           </thead>
           <tbody>
+            {result.loading && !result.data && <SkeletonRows rows={5} cols={6} />}
             {list.map((inst) => (
               <tr key={inst.id}>
                 <td>
@@ -165,7 +165,7 @@ export default function InstitutionsPage() {
           </tbody>
         </table>
         {!result.loading && !list.length && !result.error && <p className="table-message">Nothing matches these filters.</p>}
-        {result.loading && !result.data && <p className="table-message">Loading…</p>}
+        
       </div>
 
       {modal?.type === "form" && (
