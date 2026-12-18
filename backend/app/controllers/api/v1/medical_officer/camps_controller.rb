@@ -22,9 +22,9 @@ module Api
           render json: { camps: rows.map { |c| camp_json(c) }, meta: meta }
         end
 
-        # POST /api/v1/medical_officer/camps/:id/approve
+        # POST /api/v1/medical_officer/camps/:id/approve  { "note": "optional comment to the camp manager" }
         def approve
-          camp = Camps::Approve.call!(actor: current_user, camp: find_camp, ip: request.remote_ip)
+          camp = Camps::Approve.call!(actor: current_user, camp: find_camp, note: params[:note], ip: request.remote_ip)
           render json: { camp: camp_json(camp) }
         end
 

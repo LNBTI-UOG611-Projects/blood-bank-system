@@ -3,11 +3,12 @@ module Camps
   #   pending_approval → published   (only camps of the officer's own blood bank)
   # Kept in its own file so it never conflicts with the Camp manager's app/services/camps.rb.
   #
-  #   Camps::Approve.call!(actor: officer, camp: camp)
+  #   Camps::Approve.call!(actor: officer, camp: camp, note: "Please share the venue map")
+  # note = optional comment to the camp manager, saved as the audit reason
   module Approve
     module_function
 
-    def call!(actor:, camp:, ip: nil)
+    def call!(actor:, camp:, note: nil, ip: nil)
       raise ServiceError.new("Only a medical officer can approve camps", field: :base) unless actor.role == "medical_officer"
 
       BloodCamp.transaction do
@@ -17,7 +18,7 @@ module Camps
         raise ServiceError.new("This camp has already started. Ask the camp manager to change the date.", field: :starts_at) if camp.starts_at <= Time.current
 
         camp.update!(status: "published", approved_by: actor.id, approved_at: Time.current, rejection_reason: nil)
-        Audit.record!(actor: actor, action: "camp.approved", entity: camp, ip: ip,
+        Audit.record!(actor: actor, action: "camp.approved", entity: camp, ip: ip, reason: note.to_s.strip.presence,
                       details: { from: "pending_approval", to: "published", name: camp.name })
       end
       camp

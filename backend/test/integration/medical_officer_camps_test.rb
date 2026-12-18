@@ -66,4 +66,11 @@ class MedicalOfficerCampsTest < ActionDispatch::IntegrationTest
     assert_response :not_found
     assert_equal "pending_approval", camp.reload.status
   end
+
+  test "approve with an optional comment: saved as the audit reason" do
+    camp = make_camp
+    post "/api/v1/medical_officer/camps/#{camp.id}/approve", headers: auth(officer), as: :json, params: { note: "Please share the venue map" }
+    assert_response :success
+    assert_equal ["camp.approved", "Please share the venue map"], [last_audit.action, last_audit.reason]
+  end
 end
