@@ -12,13 +12,32 @@ module Api
 
         private
 
-        def camp_json(camp)
+        def camp_json(camp, sponsors = {})
           camp.as_api_json.merge(
             manager_name: camp.manager&.full_name,
             approved_by_name: camp.approver&.full_name,
             approved_at: camp.approved_at,
-            updated_at: camp.updated_at
+            updated_at: camp.updated_at,
+            sponsors: sponsors[camp.id] || []
           )
+        end
+
+        # { camp_id => ["Lanka Foods (Pvt) Ltd", ...] }: sponsor offers that are still on (not declined / withdrawn).
+        # Plain SQL on purpose: the Sponsor and CampSponsorship models belong to the sponsor feature (Migara),
+        # so this file never conflicts with his. Names only, never phone numbers.
+        def camp_sponsors(camp_ids)
+          return {} if camp_ids.empty?
+
+          sql = BloodCamp.sanitize_sql_array([<<~SQL, camp_ids])
+            SELECT cs.camp_id, COALESCE(s.organisation_name, s.contact_person)
+            FROM camp_sponsorships cs JOIN sponsors s ON s.id = cs.sponsor_id
+            WHERE cs.camp_id IN (?) AND cs.status IN ('proposed', 'accepted', 'fulfilled')
+            ORDER BY cs.id
+          SQL
+          BloodCamp.connection.select_rows(sql).each_with_object({}) do |(camp_id, name), out|
+            list = (out[camp_id.to_i] ||= [])
+            list << name unless list.include?(name)
+          end
         end
       end
     end

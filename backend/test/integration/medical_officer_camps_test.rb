@@ -73,4 +73,25 @@ class MedicalOfficerCampsTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_equal ["camp.approved", "Please share the venue map"], [last_audit.action, last_audit.reason]
   end
+
+  test "tab counts and sponsor names (offers still on only)" do
+    camp = make_camp
+    make_camp(status: "published")
+    make_camp(bank: institutions(:kandy_bank))
+    sponsor_user = User.create!(email: "sponsor.test@bbms.test", full_name: "Sponsor", role: "sponsor", password: "Synthetic#2026")
+    conn = BloodCamp.connection
+    sponsor_id = conn.select_value(BloodCamp.sanitize_sql_array([<<~SQL, sponsor_user.id]))
+      INSERT INTO sponsors (user_id, sponsor_type, organisation_name, contact_person, phone, created_at, updated_at)
+      VALUES (?, 'organisation', 'Lanka Foods (Pvt) Ltd', 'Synthetic Contact', '0770000000', now(), now()) RETURNING id
+    SQL
+    conn.execute(BloodCamp.sanitize_sql_array([<<~SQL, camp.id, sponsor_id, camp.id, sponsor_id]))
+      INSERT INTO camp_sponsorships (camp_id, sponsor_id, support_type, description, status, created_at, updated_at)
+      VALUES (?, ?, 'refreshments', 'Tea', 'accepted', now(), now()), (?, ?, 'venue', 'Hall', 'declined', now(), now())
+    SQL
+
+    get "/api/v1/medical_officer/camps", headers: @headers
+    assert_response :success
+    assert_equal({ "pending" => 1, "published" => 1, "returned" => 0, "all" => 2 }, json["counts"])
+    assert_equal ["Lanka Foods (Pvt) Ltd"], json["camps"].first["sponsors"]
+  end
 end

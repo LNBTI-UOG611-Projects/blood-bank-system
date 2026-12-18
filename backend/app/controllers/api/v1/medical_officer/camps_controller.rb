@@ -19,22 +19,34 @@ module Api
           camps = view == "pending" ? camps.order(:starts_at, :id) : camps.order(starts_at: :desc, id: :desc)
 
           rows, meta = paged(camps)
-          render json: { camps: rows.map { |c| camp_json(c) }, meta: meta }
+          rows = rows.to_a
+          sponsors = camp_sponsors(rows.map(&:id))
+          render json: { camps: rows.map { |c| camp_json(c, sponsors) }, counts: tab_counts, meta: meta }
         end
 
         # POST /api/v1/medical_officer/camps/:id/approve  { "note": "optional comment to the camp manager" }
         def approve
           camp = Camps::Approve.call!(actor: current_user, camp: find_camp, note: params[:note], ip: request.remote_ip)
-          render json: { camp: camp_json(camp) }
+          render json: { camp: camp_json(camp, camp_sponsors([camp.id])), counts: tab_counts }
         end
 
         # POST /api/v1/medical_officer/camps/:id/reject  { "reason": "..." }
         def reject
           camp = Camps::Reject.call!(actor: current_user, camp: find_camp, reason: params[:reason], ip: request.remote_ip)
-          render json: { camp: camp_json(camp) }
+          render json: { camp: camp_json(camp, camp_sponsors([camp.id])), counts: tab_counts }
         end
 
         private
+
+        # Numbers on the tabs: { "pending" => 3, "published" => 12, "returned" => 1, "all" => 18 }
+        def tab_counts
+          camps = BloodCamp.for_bank(bank.id)
+          VIEWS.to_h do |view, where|
+            scope = camps.where(where)
+            scope = scope.where.not(rejection_reason: nil) if view == "returned"
+            [view, scope.count]
+          end
+        end
 
         # Another bank's camp is "not found" (404), so ids of other banks are not revealed
         def find_camp
