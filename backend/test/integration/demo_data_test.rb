@@ -47,4 +47,18 @@ class DemoDataTest < ActiveSupport::TestCase
     assert_equal 0, Donor.where("full_name LIKE 'Demo donor%'").count
     assert Donor.exists?(real_donor.id), "real rows are never removed"
   end
+
+  test "demo camps: 3 waiting for approval, published ones have an approver, clear removes only demo camps" do
+    User.create!(email: "campmanager@bbms.test", full_name: "CM", role: "camp_manager", institution: @bank, password: "Synthetic#2026")
+    User.create!(email: "officer@bbms.test", full_name: "MO", role: "medical_officer", institution: @bank, password: "Synthetic#2026")
+
+    DemoData::MedicalOfficer.seed!(out: nil)
+    demo = BloodCamp.where("name LIKE 'Demo camp%'")
+    assert_equal 3, demo.where(status: "pending_approval").count
+    assert demo.where(status: "published").all? { |c| c.approved_by.present? }
+    assert_equal 1, demo.where(status: "draft").where.not(rejection_reason: nil).count
+
+    DemoData::MedicalOfficer.clear!(out: nil)
+    assert_equal 0, BloodCamp.where("name LIKE 'Demo camp%'").count
+  end
 end

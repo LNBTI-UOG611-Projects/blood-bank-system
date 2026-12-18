@@ -2,11 +2,12 @@
 #   rails demo:seed    — fresh demo rows (old demo rows are removed first)
 #   rails demo:clear   — remove ONLY the demo rows
 namespace :demo do
-  desc "Add synthetic demo data (blood units, requests, reservations) for the Blood Bank Manager screens"
+  desc "Add synthetic demo data (units, requests, reservations, camps) for the manager and medical officer screens"
   task seed: :environment do
     abort "Demo data is for development only." if Rails.env.production?
 
     DemoData::BankManager.seed!
+    DemoData::MedicalOfficer.seed!
   end
 
   desc "Remove the synthetic demo data (rows starting with DEMO- / 'Demo donor'); real data is kept"
@@ -14,5 +15,6 @@ namespace :demo do
     abort "Demo data is for development only." if Rails.env.production?
 
     DemoData::BankManager.clear!
+    DemoData::MedicalOfficer.clear!
   end
 end

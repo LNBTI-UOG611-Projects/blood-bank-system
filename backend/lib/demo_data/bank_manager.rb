@@ -162,8 +162,14 @@ module DemoData
       ActiveRecord::Base.transaction do
         clear!(out: nil)
 
+        # Most demo donors agreed to SMS; a few opted out or are suppressed, so call-up filters have something to skip
         donors = p[:donors].to_h do |d|
-          [d[:key], Donor.create!(d.except(:key).merge(sms_consent: false, status: "active"))]
+          consent = d[:key] % 6 != 5
+          [d[:key], Donor.create!(d.except(:key).merge(
+            status: "active", sms_consent: consent, consent_source: consent ? "staff_form" : nil,
+            consent_at: consent ? now - 30.days : nil, do_not_contact: d[:key] == 7,
+            opted_out_at: d[:key] == 7 ? now - 3.days : nil, callup_suppressed: d[:key] == 13
+          ))]
         end
 
         donations = p[:donations].to_h do |d|
