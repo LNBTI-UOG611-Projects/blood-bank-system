@@ -55,14 +55,19 @@ export const ROLES = {
   medical_officer: {
     label: "Medical Officer In-charge",
     slug: "medical-officer",
-    menu: ["Dashboard", "Donor records", "Approve camps", "Call-up campaigns", "Find eligible donors"],
-    welcome: "Camp approvals, donor records and call-ups.",
+    // Order follows the work: approve camps → keep donor records right → find candidates → call them up
+    menu: ["Dashboard", "Approve camps", "Donor records", "Find eligible donors", "Call-up campaigns"],
+    welcome: "Camp approvals, donor records and SMS call-ups for your blood bank.",
     stats: [
       { label: "Camps to approve", value: "3", note: "Waiting for review", tone: "amber" },
       { label: "Low stock groups", value: "2", note: "O- and AB-", tone: "red" },
       { label: "Active donors", value: "3,820", note: "Opted in to SMS", tone: "teal" },
     ],
-    actions: ["Approve camps", "Start an SMS call-up", "Find eligible donors"],
+    actions: [
+      { label: "Review camps waiting for approval", to: "approve-camps" },
+      { label: "Find donors to call up", to: "find-eligible-donors" },
+      { label: "Open call-up campaigns", to: "call-up-campaigns" },
+    ],
   },
   camp_manager: {
     label: "Camp manager",
