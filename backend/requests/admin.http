@@ -1,0 +1,165 @@
+### ===== Step 9.1 + 9.2: Admin user management + audit log =====
+### Run the requests IN ORDER (each one saves values for the next).
+
+### 20. Login as admin
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "admin@bbms.test", "password": "Synthetic#2026" }
+
+> {% client.global.set("adminToken", response.body.token); client.global.set("adminId", response.body.user.id); %}
+
+### 21. List users, page 1 (expect 200 + users + meta {page, total, pages})
+GET http://localhost:3000/api/v1/admin/users
+Authorization: Bearer {{adminToken}}
+
+### 22. Search + filter: technicians whose name/email contains "kandy" (expect 1 user)
+GET http://localhost:3000/api/v1/admin/users?q=kandy&role=technician
+Authorization: Bearer {{adminToken}}
+
+### 23. Only disabled accounts (expect disabled@bbms.test)
+GET http://localhost:3000/api/v1/admin/users?status=disabled
+Authorization: Bearer {{adminToken}}
+
+### 24. Find a blood bank id for the next request (look at "institution": {"id": ...} of technician@bbms.test)
+GET http://localhost:3000/api/v1/admin/users?q=technician@bbms.test
+Authorization: Bearer {{adminToken}}
+
+> {% client.global.set("bankId", response.body.users[0].institution.id); %}
+
+### 25. Create a staff account (expect 201 + "temporary_password" shown ONCE)
+POST http://localhost:3000/api/v1/admin/users
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "user": { "email": "newtech{{$timestamp}}@bbms.test", "full_name": "Synthetic New Technician",
+  "role": "technician", "institution_id": {{bankId}} } }
+
+> {% client.global.set("newId", response.body.user.id); client.global.set("newEmail", response.body.user.email); client.global.set("tempPw", response.body.temporary_password); %}
+
+### 26. The new person logs in with the temporary password (expect 201)
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "{{newEmail}}", "password": "{{tempPw}}" }
+
+> {% client.global.set("newToken", response.body.token); %}
+
+### 27. Staff WITHOUT an institution (expect 422 — "Institution must be a blood bank for technician")
+POST http://localhost:3000/api/v1/admin/users
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "user": { "email": "noinst{{$timestamp}}@bbms.test", "full_name": "Synthetic No Bank", "role": "technician" } }
+
+### 28. Unknown role (expect 422)
+POST http://localhost:3000/api/v1/admin/users
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "user": { "email": "bad{{$timestamp}}@bbms.test", "full_name": "Synthetic Bad Role", "role": "superuser" } }
+
+### 29. Change the new user's role to camp manager (expect 200, role = camp_manager)
+PATCH http://localhost:3000/api/v1/admin/users/{{newId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "user": { "role": "camp_manager" } }
+
+### 30. Their OLD token no longer works after the role change (expect 401)
+GET http://localhost:3000/api/v1/auth/me
+Authorization: Bearer {{newToken}}
+
+### 31. Reset their password (expect 200 + a NEW temporary_password; the old one is never shown)
+POST http://localhost:3000/api/v1/admin/users/{{newId}}/reset_password
+Authorization: Bearer {{adminToken}}
+
+> {% client.global.set("tempPw2", response.body.temporary_password); %}
+
+### 32. Old temporary password fails (expect 401)
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "{{newEmail}}", "password": "{{tempPw}}" }
+
+### 33. Disable WITHOUT a reason (expect 422 — "Please give a reason")
+POST http://localhost:3000/api/v1/admin/users/{{newId}}/disable
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "reason": "" }
+
+### 34. Disable WITH a reason (expect 200, "active": false)
+POST http://localhost:3000/api/v1/admin/users/{{newId}}/disable
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "reason": "Synthetic test: left the blood bank" }
+
+### 35. Disabled user cannot log in, even with the new password (expect 401)
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "{{newEmail}}", "password": "{{tempPw2}}" }
+
+### 36. Enable again (expect 200, "active": true)
+POST http://localhost:3000/api/v1/admin/users/{{newId}}/enable
+Authorization: Bearer {{adminToken}}
+
+### 37. Admin tries to disable THEMSELF (expect 422 — "You cannot disable your own account")
+POST http://localhost:3000/api/v1/admin/users/{{adminId}}/disable
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "reason": "test" }
+
+### 38. Admin tries to change their OWN role (expect 422)
+PATCH http://localhost:3000/api/v1/admin/users/{{adminId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "user": { "role": "donor" } }
+
+### 39. User that does not exist (expect 404)
+GET http://localhost:3000/api/v1/admin/users/999999
+Authorization: Bearer {{adminToken}}
+
+### 40. Login as donor, then try to create a user (expect 403 — and it is recorded)
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "donor@bbms.test", "password": "Synthetic#2026" }
+
+> {% client.global.set("donorToken", response.body.token); %}
+
+### 41. Donor → create user (expect 403)
+POST http://localhost:3000/api/v1/admin/users
+Authorization: Bearer {{donorToken}}
+Content-Type: application/json
+
+{ "user": { "email": "hack@bbms.test", "full_name": "Nope", "role": "admin" } }
+
+### 42. Donor → audit log (expect 403)
+GET http://localhost:3000/api/v1/admin/audit_events
+Authorization: Bearer {{donorToken}}
+
+### 43. AUDIT LOG: newest first (expect user.enabled, user.disabled with reason, user.password_reset,
+###     user.role_changed {"role":{"from":"technician","to":"camp_manager"}}, user.created, access.denied, auth.login...)
+GET http://localhost:3000/api/v1/admin/audit_events
+Authorization: Bearer {{adminToken}}
+
+### 44. Only user-account events
+GET http://localhost:3000/api/v1/admin/audit_events?action_prefix=user.
+Authorization: Bearer {{adminToken}}
+
+### 45. Only blocked attempts (expect the 2 donor attempts, outcome "denied")
+GET http://localhost:3000/api/v1/admin/audit_events?outcome=denied
+Authorization: Bearer {{adminToken}}
+
+### 46. Everything that happened to the new user
+GET http://localhost:3000/api/v1/admin/audit_events?entity_type=User&entity_id={{newId}}
+Authorization: Bearer {{adminToken}}
+
+### 47. Bad date (expect 400)
+GET http://localhost:3000/api/v1/admin/audit_events?from=yesterday
+Authorization: Bearer {{adminToken}}

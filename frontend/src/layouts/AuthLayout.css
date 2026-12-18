@@ -1,0 +1,270 @@
+/* ===== Login / Register / Forgot password: one box in the middle (P4) ===== */
+.auth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--space-10) var(--gutter);
+  /* soft tinted band on top, white below, like a desk under a card */
+  background:
+    radial-gradient(circle at 15% 20%, rgb(183 28 28 / 0.06) 0 120px, transparent 121px),
+    radial-gradient(circle at 88% 12%, rgb(0 121 107 / 0.05) 0 90px, transparent 91px),
+    linear-gradient(to bottom, #f3eeee 0 58%, var(--color-surface) 58% 100%);
+}
+
+.auth__box {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  width: 100%;
+  max-width: 980px;
+  min-height: 600px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--color-surface);
+  box-shadow: 0 24px 60px rgb(31 35 41 / 0.14), 0 2px 6px rgb(31 35 41 / 0.06);
+  animation: auth-rise 0.45s ease-out;
+}
+
+/* ---------- Left: red panel with the animation ---------- */
+.auth__visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-8);
+  overflow: hidden;
+  background: linear-gradient(165deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: #fff;
+}
+
+.auth__anim {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-2);
+}
+
+.auth__message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.auth__headline {
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem);
+  line-height: var(--lh-tight);
+}
+
+.auth__rule {
+  width: 44px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.85);
+}
+
+.auth__text {
+  max-width: 34ch;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--color-on-primary-muted);
+}
+
+.auth__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auth__facts li {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: var(--radius-pill);
+  background: rgb(0 0 0 / 0.12);
+  font-size: var(--fs-xs);
+  color: #fff;
+}
+
+/* ---------- Right: the form ---------- */
+.auth__main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-10) var(--space-10) var(--space-8);
+}
+
+.auth__close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.auth__close:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.auth__close:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.auth__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Every auth page's <form className="auth__form"> */
+.auth__form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.auth__footnote {
+  font-size: var(--fs-xs);
+  color: var(--color-text-faint);
+}
+
+@keyframes auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth__box {
+    animation: none;
+  }
+}
+
+/* Shared form pieces used by all auth pages */
+.auth-title {
+  font-size: var(--fs-title);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+}
+
+.auth-subtitle {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  margin-top: calc(var(--space-2) * -1);
+}
+
+.auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  font-size: var(--fs-sm);
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.auth-actions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* ---------- Tablet & phone: the red panel becomes a short header ---------- */
+@media (max-width: 899px) {
+  .auth {
+    justify-content: flex-start;
+    padding-block: var(--space-6);
+  }
+
+  .auth__box {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    max-width: 560px;
+  }
+
+  .auth__visual {
+    display: grid;
+    grid-template-columns: 1fr 110px;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .auth__visual .logo {
+    grid-column: 1 / -1;
+  }
+
+  .auth__anim {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 0;
+  }
+
+  .auth__message {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .auth__headline {
+    font-size: 1.4rem;
+  }
+
+  .auth__text,
+  .auth__rule,
+  .auth__facts {
+    display: none;
+  }
+
+  .auth__main {
+    padding: var(--space-8) var(--space-6);
+  }
+}
+
+@media (max-width: 479px) {
+  .auth {
+    padding: 0;
+    background: var(--color-surface);
+  }
+
+  .auth__box {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .auth__main {
+    padding: var(--space-6) var(--gutter) var(--space-8);
+  }
+
+  .auth__footnote {
+    padding-bottom: var(--space-6);
+  }
+
+  .auth-actions {
+    grid-template-columns: 1fr;
+  }
+}

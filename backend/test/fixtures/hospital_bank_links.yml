@@ -1,0 +1,5 @@
+# Colombo hospital may request from Colombo bank (Kandy hospital has no link yet)
+colombo:
+  hospital: colombo_hospital
+  blood_bank: colombo_bank
+  active: true
