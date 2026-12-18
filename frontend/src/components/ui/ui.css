@@ -379,3 +379,18 @@ a.stat-card:focus-visible {
 /* Warning alert (global.css has info / success / error) */
 .alert--warning { background: var(--color-warning-light); color: var(--color-text); }
 .alert--warning strong { color: var(--color-warning); }
+
+/* ===== Segmented tabs (switch between views of one list) =====
+   <div className="segmented" role="tablist"><button className="segmented__item is-active" role="tab" aria-selected="true">…</button></div> */
+.segmented { display: flex; width: fit-content; max-width: 100%; gap: 4px; padding: 4px; margin-bottom: var(--space-4); border-radius: 12px; background: var(--color-bg); border: 1px solid var(--color-border); flex-wrap: wrap; }
+.segmented__item { border: 0; background: transparent; padding: 0.45rem 0.9rem; border-radius: 9px; font: inherit; font-weight: 600; color: var(--color-text-muted); cursor: pointer; }
+.segmented__item:hover { color: var(--color-text); }
+.segmented__item.is-active { background: var(--color-surface); color: var(--color-primary); box-shadow: 0 1px 3px rgb(0 0 0 / 0.08); }
+.segmented__item:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* ===== Extra buttons =====
+   btn--success: a positive decision (Approve camp)   btn--outline: a red outline (Review, Reject) */
+.btn--success { background: var(--color-success); color: #fff; }
+.btn--success:hover { filter: brightness(0.92); }
+.btn--outline { background: var(--color-surface); border-color: var(--color-primary); color: var(--color-primary); }
+.btn--outline:hover { background: var(--color-primary-light); }
