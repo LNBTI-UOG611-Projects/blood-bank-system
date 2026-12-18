@@ -51,4 +51,11 @@ class MedicalOfficerDashboardTest < ActionDispatch::IntegrationTest
     get "/api/v1/medical_officer/dashboard", headers: auth(users(:technician))
     assert_response :forbidden
   end
+
+  test "call-ups this month: own bank only, replies counted, worst low-stock group first" do
+    get "/api/v1/medical_officer/dashboard", headers: auth(officer)
+    assert_equal({ "campaigns" => 0, "replied" => 0 }, json["callups_this_month"])
+    ratios = json["low_stock"].map { |w| w["available"].fdiv([w["threshold"], 1].max) }
+    assert_equal ratios.sort, ratios
+  end
 end
