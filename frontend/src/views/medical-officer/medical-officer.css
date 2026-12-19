@@ -52,3 +52,4 @@
 .donor-panel__flags { display: flex; gap: var(--space-1, 4px); flex-wrap: wrap; justify-content: flex-end; }
 .donor-panel__note { margin: 0 0 var(--space-4); font-size: 0.78rem; color: var(--color-text-muted); }
 .donor-panel__actions { display: grid; gap: var(--space-2); }
+.history-title { margin: var(--space-4) 0 var(--space-2); font-size: 0.95rem; }

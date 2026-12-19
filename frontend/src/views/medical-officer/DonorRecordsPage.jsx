@@ -7,6 +7,7 @@ import useLoader from "../../controllers/useLoader";
 import { apiError } from "../../services/admin.service";
 import { getOfficerDonor, listOfficerDonors } from "../../services/medicalOfficer.service";
 import { BLOOD_GROUPS, DONOR_STATUSES } from "../../utils/schema";
+import DonorHistoryModal from "./DonorHistoryModal";
 import { campDate } from "./format";
 import "./medical-officer.css";
 
@@ -87,6 +88,7 @@ function DonorPanel({ donorId, children }) {
 /** Medical Officer › Donor records (Figma "28 · Medical Officer · Donor records", FR-07). */
 export default function DonorRecordsPage() {
   const [params, setParams] = useSearchParams();
+  const [historyOf, setHistoryOf] = useState(null);
   const [filters, setFilters] = useState(EMPTY);
   const result = useLoader(() => listOfficerDonors(filters), JSON.stringify(filters));
   const donors = result.data?.donors || [];
@@ -168,11 +170,21 @@ export default function DonorRecordsPage() {
         </Card>
 
         <Card className="donor-panel">
-          {selectedId ? <DonorPanel key={selectedId} donorId={selectedId} /> : (
+          {selectedId ? (
+            <DonorPanel key={selectedId} donorId={selectedId}>
+              {(donor) => (
+                <div className="donor-panel__actions">
+                  <button type="button" className="btn btn--ghost btn--block" onClick={() => setHistoryOf(donor)}>View full history</button>
+                </div>
+              )}
+            </DonorPanel>
+          ) : (
             <EmptyState icon="user" title="Pick a donor" text="Choose a donor to see their record." />
           )}
         </Card>
       </div>
+
+      {historyOf && <DonorHistoryModal donor={historyOf} onClose={() => setHistoryOf(null)} />}
     </>
   );
 }
