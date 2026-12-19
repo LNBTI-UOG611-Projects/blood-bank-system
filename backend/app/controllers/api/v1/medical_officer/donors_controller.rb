@@ -39,8 +39,9 @@ module Api
 
         private
 
+        # Unknown keys (sms_consent, blood_group …) are dropped; an empty change gives "Nothing changed" (422)
         def update_params
-          params.expect(donor: Donors::UpdateRecord::FIELDS)
+          params.fetch(:donor, {}).permit(*Donors::UpdateRecord::FIELDS)
         end
 
         def today = Date.current
