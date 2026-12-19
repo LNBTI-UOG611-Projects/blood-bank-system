@@ -6,7 +6,7 @@ import { campDate } from "./format";
 /** "View full history" (Figma frame 28): every donation, and the deferrals technicians recorded (read-only, FR-23). */
 export default function DonorHistoryModal({ donor, onClose }) {
   return (
-    <Modal title={`Donation history – ${donor.fullName}`} onClose={onClose}
+    <Modal title={`Donation history – ${donor.fullName}`} size="lg" onClose={onClose}
       description={`${donor.donorCode} · ${donor.donationsCount} completed donation(s). Read-only: technicians record donations and deferrals.`}>
       <h3 className="history-title">Donations</h3>
       {donor.history.length ? (
@@ -25,7 +25,7 @@ export default function DonorHistoryModal({ donor, onClose }) {
               {donor.history.map((h) => (
                 <tr key={h.id}>
                   <td style={{ whiteSpace: "nowrap" }}>{campDate(h.collectedAt, true)}</td>
-                  <td>{h.bloodBankName}{h.campName && <span className="muted">{h.campName}</span>}</td>
+                  <td>{h.bloodBankName?.replace(" (synthetic)", "")}{h.campName && <span className="muted">{h.campName}</span>}</td>
                   <td className="num">{h.volumeMl ? `${h.volumeMl} ml` : "—"}</td>
                   <td>{h.precheckOutcome === "passed" ? "Passed" : "Deferred"}</td>
                   <td><span className={`badge badge--${h.status === "completed" ? "green" : "gray"}`}>{h.status === "completed" ? "Completed" : "Incomplete"}</span></td>
