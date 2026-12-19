@@ -114,9 +114,20 @@ export const CAMPAIGN_TYPES = {
 };
 
 // donors.status
+// donors.status (active | inactive) + "deferred", which the API derives from a deferral active today (FR-23)
 export const DONOR_STATUSES = {
-  active: { label: "Active", tone: "teal" },
+  active: { label: "Active", tone: "green" },
+  deferred: { label: "Deferred", tone: "amber" },
   inactive: { label: "Inactive", tone: "gray" },
+};
+
+// donor_deferrals.category_code: synthetic codes, never a medical narrative (backend DonorDeferral::CATEGORY_CODES)
+export const DEFERRAL_CATEGORIES = {
+  temporary: "Temporary",
+  short_interval: "Short interval",
+  travel: "Travel",
+  review: "Needs review",
+  other: "Other",
 };
 
 // sms_logs.response (the donor's reply)

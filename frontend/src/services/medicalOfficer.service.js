@@ -72,3 +72,69 @@ export async function rejectCamp(id, reason) {
   const { data } = await api.post(`/medical_officer/camps/${id}/reject`, { reason });
   return toCamp(data.camp);
 }
+
+// ---------- Donor records (FR-07 officer part, FR-23 read-only deferrals, FR-37 contact flags) ----------
+function toDonorRow(d) {
+  return {
+    id: d.id,
+    donorCode: d.donor_code, // "DN-00218"
+    fullName: d.full_name,
+    bloodGroup: d.blood_group,
+    district: d.district,
+    lastDonationAt: d.last_donation_at,
+    status: d.status, // active | deferred | inactive (utils/schema.js DONOR_STATUSES)
+    smsConsent: d.sms_consent,
+    doNotContact: d.do_not_contact,
+    callupSuppressed: d.callup_suppressed,
+  };
+}
+
+function toDonor(d) {
+  return {
+    ...toDonorRow(d),
+    dateOfBirth: d.date_of_birth,
+    sex: d.sex,
+    phone: d.phone,
+    consentSource: d.consent_source,
+    consentAt: d.consent_at,
+    optedOutAt: d.opted_out_at,
+    accountLinked: Boolean(d.user_id),
+    donationsCount: d.donations_count,
+    nextEligibleOn: d.next_eligible_on, // planning date from the synthetic rule set, null without one
+    donationIntervalDays: d.donation_interval_days,
+    deferrals: d.deferrals.map((f) => ({
+      id: f.id, categoryCode: f.category_code, startDate: f.start_date, endDate: f.end_date,
+      active: f.active, recordedByName: f.recorded_by_name,
+    })),
+    history: d.history.map((h) => ({
+      id: h.id, collectedAt: h.collected_at, bloodBankName: h.blood_bank_name, campName: h.camp_name,
+      volumeMl: h.volume_ml, status: h.status, precheckOutcome: h.precheck_outcome,
+    })),
+  };
+}
+
+/** GET /medical_officer/donors → { donors, meta (incl. registered), districts } */
+export async function listOfficerDonors({ q, bloodGroup, district, status, page } = {}) {
+  const { data } = await api.get("/medical_officer/donors", {
+    params: clean({ q, blood_group: bloodGroup, district, status, page }),
+  });
+  return { donors: data.donors.map(toDonorRow), meta: data.meta, districts: data.districts };
+}
+
+/** GET /medical_officer/donors/:id → full record with deferrals and donation history */
+export async function getOfficerDonor(id) {
+  const { data } = await api.get(`/medical_officer/donors/${id}`);
+  return toDonor(data.donor);
+}
+
+/**
+ * PATCH /medical_officer/donors/:id. Editable: fullName, phone, district, status, doNotContact, callupSuppressed.
+ * reason is needed when status or a contact flag changes (it goes to the audit log).
+ */
+export async function updateOfficerDonor(id, changes, reason) {
+  const map = { fullName: "full_name", phone: "phone", district: "district", status: "status",
+                doNotContact: "do_not_contact", callupSuppressed: "callup_suppressed" };
+  const donor = Object.fromEntries(Object.entries(changes).filter(([k]) => map[k]).map(([k, v]) => [map[k], v]));
+  const { data } = await api.patch(`/medical_officer/donors/${id}`, { donor, reason });
+  return toDonor(data.donor);
+}
