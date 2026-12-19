@@ -41,7 +41,10 @@ class DemoDataTest < ActiveSupport::TestCase
     low = Inventory::Stock.low_stock(@bank.id, RuleSet.current!).map { |w| w[:blood_group] }
     assert_equal %w[AB- O-], low.sort
 
+    assert_equal 1, DonorDeferral.active_on.joins(:donor).where("donors.full_name LIKE 'Demo donor%'").count
+
     DemoData::BankManager.clear!(out: nil)
+    assert_equal 0, DonorDeferral.joins(:donor).where("donors.full_name LIKE 'Demo donor%'").count
     assert_equal 0, BloodUnit.where("unit_code LIKE 'DEMO-%'").count
     assert_equal 0, BloodRequest.where("reference_code LIKE 'DEMO-%'").count
     assert_equal 0, Donor.where("full_name LIKE 'Demo donor%'").count

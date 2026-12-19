@@ -10,7 +10,7 @@
 # Every demo row can be recognised:
 #   blood_units.unit_code       starts with "DEMO-"
 #   blood_requests.reference_code starts with "DEMO-"
-#   donors.full_name            starts with "Demo donor" (phone 0700000xxx, synthetic)
+#   donors.full_name            starts with "Demo donor" (phone 0700000xxx, synthetic); their donor_deferrals too
 #   screening_events.source_reference starts with "DEMO-"
 # All values are synthetic and are NOT clinical advice (PRD A-5, FR-06).
 module DemoData
@@ -172,6 +172,14 @@ module DemoData
           ))]
         end
 
+        # Two demo deferrals (FR-23): Demo donor 03 is deferred now, Demo donor 05 had one that ended.
+        # Synthetic codes only. Real deferrals are recorded by technicians.
+        recorder = people[:colombo][:technician].id
+        DonorDeferral.create!(donor: donors[2], recorded_by: recorder, category_code: "temporary",
+                              start_date: Date.current - 5, end_date: Date.current + 25)
+        DonorDeferral.create!(donor: donors[4], recorded_by: recorder, category_code: "travel",
+                              start_date: Date.current - 120, end_date: Date.current - 60)
+
         donations = p[:donations].to_h do |d|
           bank = people[d[:bank]]
           [d[:key], Donation.create!(donor: donors[d[:donor]], blood_bank: bank[:bank], collected_by: bank[:technician].id,
@@ -242,6 +250,7 @@ module DemoData
         counts[:screening_events] = ScreeningEvent.where(blood_unit_id: units.select(:id)).delete_all
         counts[:units] = units.delete_all
         counts[:requests] = requests.delete_all
+        counts[:deferrals] = DonorDeferral.where(donor_id: donors.select(:id)).delete_all
         counts[:donations] = Donation.where(donor_id: donors.select(:id)).delete_all
         counts[:donors] = donors.delete_all
       end
