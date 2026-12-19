@@ -20,6 +20,7 @@ Rails.application.routes.draw do
       # Medical Officer In-Charge: own bank only (FR-07, FR-09, FR-36 – FR-39)
       namespace :medical_officer do
         get "dashboard", to: "dashboard#show"
+        resources :donors, only: %i[index show]
         resources :camps, only: :index do
           member do
             post :approve
