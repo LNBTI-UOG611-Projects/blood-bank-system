@@ -37,11 +37,18 @@ class MedicalOfficerDonorsTest < ActionDispatch::IntegrationTest
     assert_equal [@kasuni.id], json["donors"].map { |d| d["id"] }
     assert_equal format("DN-%05d", @kasuni.id), json["donors"].first["donor_code"]
 
+    get "/api/v1/medical_officer/donors", params: { q: "Kasuni Silva" }, headers: @headers
+    assert_equal [@kasuni.id], json["donors"].map { |d| d["id"] }
+
     get "/api/v1/medical_officer/donors", params: { q: "nimal" }, headers: @headers
     assert_equal [@nimal.id], json["donors"].map { |d| d["id"] }
 
-    get "/api/v1/medical_officer/donors", params: { q: "0711000003" }, headers: @headers
+    get "/api/v1/medical_officer/donors", params: { q: "071 100 0003" }, headers: @headers
     assert_equal [@old.id], json["donors"].map { |d| d["id"] }
+
+    # a donor ID never matches phone numbers that happen to contain the same digits
+    get "/api/v1/medical_officer/donors", params: { q: @nimal.id.to_s }, headers: @headers
+    assert_equal [@nimal.id], json["donors"].map { |d| d["id"] }
   end
 
   test "filters: group, district and status (deferred = deferral active today)" do

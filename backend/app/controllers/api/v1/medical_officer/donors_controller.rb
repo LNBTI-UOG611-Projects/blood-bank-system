@@ -12,7 +12,7 @@ module Api
                           "AND f.start_date <= :today AND (f.end_date IS NULL OR f.end_date >= :today))".freeze
 
         # GET /api/v1/medical_officer/donors?q=DN-00218&blood_group=O-&district=Colombo&status=deferred&page=1
-        #   q: name, phone, or donor ID ("DN-00218" or "218")
+        #   q: name, phone (6+ digits), or donor ID ("DN-00218" or "218")
         #   status: active (and not deferred) | deferred (deferral active today) | inactive
         def index
           donors = filtered(Donor.all)
@@ -50,8 +50,13 @@ module Api
 
         def filtered(donors)
           q = params[:q].to_s.strip
-          if (id = q[/\A(?:DN-?)?0*(\d{1,9})\z/i, 1])
-            donors = donors.where("donors.id = :id OR donors.phone LIKE :phone", id: id.to_i, phone: "%#{id}%")
+          compact = q.delete(" ") # "077 456 1290" → "0774561290" (names keep their spaces)
+          if (id = compact[/\ADN-?0*(\d{1,9})\z/i, 1])            # "DN-00218" → that donor only
+            donors = donors.where(id: id.to_i)
+          elsif compact.match?(/\A\d{6,}\z/)                         # 6+ digits → part of a phone number
+            donors = donors.where("donors.phone LIKE ?", "%#{compact}%")
+          elsif compact.match?(/\A\d{1,5}\z/)                        # a short number → donor ID
+            donors = donors.where(id: compact.to_i)
           elsif q.present?
             like = "%#{Donor.sanitize_sql_like(q)}%"
             donors = donors.where("donors.full_name ILIKE :like OR donors.phone LIKE :like", like: like)
