@@ -7,6 +7,7 @@ import useLoader from "../../controllers/useLoader";
 import { apiError } from "../../services/admin.service";
 import { getOfficerDonor, listOfficerDonors } from "../../services/medicalOfficer.service";
 import { BLOOD_GROUPS, DONOR_STATUSES } from "../../utils/schema";
+import DonorEditModal from "./DonorEditModal";
 import DonorHistoryModal from "./DonorHistoryModal";
 import { campDate } from "./format";
 import "./medical-officer.css";
@@ -89,8 +90,10 @@ function DonorPanel({ donorId, children }) {
 export default function DonorRecordsPage() {
   const [params, setParams] = useSearchParams();
   const [historyOf, setHistoryOf] = useState(null);
+  const [editing, setEditing] = useState(null);
+  const [version, setVersion] = useState(0); // bumped after a save: reloads the list and the panel
   const [filters, setFilters] = useState(EMPTY);
-  const result = useLoader(() => listOfficerDonors(filters), JSON.stringify(filters));
+  const result = useLoader(() => listOfficerDonors(filters), JSON.stringify({ ...filters, version }));
   const donors = result.data?.donors || [];
   const pickedId = Number(params.get("donor"));
   const selectedId = donors.some((d) => d.id === pickedId) ? pickedId : donors[0]?.id;
@@ -171,10 +174,11 @@ export default function DonorRecordsPage() {
 
         <Card className="donor-panel">
           {selectedId ? (
-            <DonorPanel key={selectedId} donorId={selectedId}>
+            <DonorPanel key={`${selectedId}-${version}`} donorId={selectedId}>
               {(donor) => (
                 <div className="donor-panel__actions">
                   <button type="button" className="btn btn--ghost btn--block" onClick={() => setHistoryOf(donor)}>View full history</button>
+                  <button type="button" className="btn btn--outline btn--block" onClick={() => setEditing(donor)}>Edit record</button>
                 </div>
               )}
             </DonorPanel>
@@ -185,6 +189,10 @@ export default function DonorRecordsPage() {
       </div>
 
       {historyOf && <DonorHistoryModal donor={historyOf} onClose={() => setHistoryOf(null)} />}
+      {editing && (
+        <DonorEditModal donor={editing} districts={result.data?.districts || []} onClose={() => setEditing(null)}
+          onSaved={() => { setEditing(null); setVersion((n) => n + 1); }} />
+      )}
     </>
   );
 }
