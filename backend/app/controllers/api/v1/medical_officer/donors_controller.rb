@@ -29,7 +29,19 @@ module Api
           render json: { donor: detail_json(Donor.find(params[:id])) }
         end
 
+        # PATCH /api/v1/medical_officer/donors/:id
+        #   { "donor": { "phone": "0771234567", "do_not_contact": true }, "reason": "Donor phoned to opt out" }
+        def update
+          donor = Donors::UpdateRecord.call!(actor: current_user, donor: Donor.find(params[:id]), attrs: update_params,
+                                             reason: params[:reason], ip: request.remote_ip)
+          render json: { donor: detail_json(donor) }
+        end
+
         private
+
+        def update_params
+          params.expect(donor: Donors::UpdateRecord::FIELDS)
+        end
 
         def today = Date.current
 
