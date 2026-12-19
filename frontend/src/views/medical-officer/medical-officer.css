@@ -32,3 +32,23 @@
 .camp-facts__row dd { margin: 0; font-weight: 500; text-align: right; }
 .camp-review__form { display: grid; gap: var(--space-3); }
 .camp-review__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+
+/* Donor records (Figma frame 28): 4 equal filters, table + 320 px panel */
+.donor-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+@media (max-width: 860px) { .donor-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .donor-filters { grid-template-columns: 1fr; } }
+.officer-row--donors { grid-template-columns: minmax(0, 1fr) 320px; }
+@media (max-width: 1100px) { .officer-row--donors { grid-template-columns: 1fr; } }
+.donor-count { margin: -0.5rem 0 var(--space-3); font-size: 0.85rem; }
+.row-pick { cursor: pointer; }
+.row-pick:hover td { background: var(--color-bg); }
+.row-pick.is-selected td { background: var(--color-primary-light); }
+.link-button { border: 0; background: none; padding: 0; font: inherit; color: var(--color-text); text-align: left; cursor: pointer; }
+.link-button:hover { color: var(--color-primary); text-decoration: underline; }
+.link-button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 4px; }
+.donor-panel__head { display: grid; gap: 2px; justify-items: start; margin-bottom: var(--space-4); }
+.donor-panel__head h3 { margin: 0; font-size: 1.05rem; }
+.donor-panel__head p { margin: 0 0 var(--space-1, 4px); font-size: 0.85rem; }
+.donor-panel__flags { display: flex; gap: var(--space-1, 4px); flex-wrap: wrap; justify-content: flex-end; }
+.donor-panel__note { margin: 0 0 var(--space-4); font-size: 0.78rem; color: var(--color-text-muted); }
+.donor-panel__actions { display: grid; gap: var(--space-2); }

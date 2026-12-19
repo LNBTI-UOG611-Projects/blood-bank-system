@@ -15,6 +15,7 @@ import RequestsPage from "../views/bank-manager/RequestsPage";
 import ReservationsPage from "../views/bank-manager/ReservationsPage";
 import BankActivityPage from "../views/bank-manager/BankActivityPage";
 import CampApprovalsPage from "../views/medical-officer/CampApprovalsPage";
+import DonorRecordsPage from "../views/medical-officer/DonorRecordsPage";
 import OfficerStats from "../views/medical-officer/OfficerStats";
 
 export const SECTION_PAGES = {
@@ -25,6 +26,7 @@ export const SECTION_PAGES = {
     "audit-log": AuditLogPage,
   },
   medical_officer: {
+    "donor-records": DonorRecordsPage,
     "approve-camps": CampApprovalsPage,
   },
   bank_manager: {
