@@ -15,8 +15,10 @@ module Api
         #   q: name, phone (6+ digits), or donor ID ("DN-00218" or "218")
         #   status: active (and not deferred) | deferred (deferral active today) | inactive
         def index
-          donors = filtered(Donor.all)
-          rows, meta = paged(donors.select("donors.*", "#{LAST_DONATION} AS last_donation_at", "#{deferral_sql} AS deferred_now").order(id: :desc))
+          # Count first, THEN add the two extra columns to this page's rows only:
+          # COUNT(...) cannot include "AS" columns (PG::SyntaxError)
+          rows, meta = paged(filtered(Donor.all).order(id: :desc))
+          rows = rows.select("donors.*", "#{LAST_DONATION} AS last_donation_at", "#{deferral_sql} AS deferred_now")
           render json: {
             donors: rows.map { |d| row_json(d) },
             meta: meta.merge(registered: Donor.count),
