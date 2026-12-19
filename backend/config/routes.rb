@@ -69,13 +69,24 @@ Rails.application.routes.draw do
         resources :camps, only: %i[index create update] do
           member { post :submit }
         end
+
+        # FR-10: who pre-registered for my blood bank's camps
+        resources :registrations, only: :index
       end
 
       namespace :donor do
         # FR-05, FR-37: donor profile and SMS preferences
         resource :profile, only: %i[show create update], controller: "profile"
         resource :sms_preferences, only: %i[show update], controller: "sms_preferences"
+
+        # FR-10: pre-register for a published camp, cancel my booking
+        resources :appointments, only: %i[index create] do
+          member { post :cancel }
+        end
       end
+
+      # Public list of published camps (no login, no personal data)
+      get "camps/published", to: "camps#published"
     end
   end
   # Defines the root path route ("/")
