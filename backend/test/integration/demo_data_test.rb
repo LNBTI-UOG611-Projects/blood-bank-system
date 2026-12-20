@@ -43,6 +43,10 @@ class DemoDataTest < ActiveSupport::TestCase
 
     assert_equal 1, DonorDeferral.active_on.joins(:donor).where("donors.full_name LIKE 'Demo donor%'").count
 
+    # "Find eligible donors" has candidates in the demo: 3 O- at Colombo (two past donors + a first-timer)
+    candidates = Campaigns::Candidates.call(blood_group: "O-", district: "Colombo")
+    assert_equal 3, candidates.donors.where("donors.full_name LIKE 'Demo donor%'").count
+
     DemoData::BankManager.clear!(out: nil)
     assert_equal 0, DonorDeferral.joins(:donor).where("donors.full_name LIKE 'Demo donor%'").count
     assert_equal 0, BloodUnit.where("unit_code LIKE 'DEMO-%'").count

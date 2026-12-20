@@ -31,6 +31,21 @@ module DemoData
     ].freeze
     KANDY_EVERY = 7 # every 7th donation is at the Kandy bank
 
+    # Past donors for "Find eligible donors" (FR-36): their last donation was long ago, so they can be
+    # call-up candidates. A few are left out on purpose, so the excluded counts have something to show.
+    #   [blood group, district, [days ago of each completed donation], extra donor fields]
+    PAST_DONORS = [
+      ["O-", "Colombo", [160, 420], {}],
+      ["O-", "Colombo", [210], {}],
+      ["O-", "Gampaha", [135, 300, 520], {}],
+      ["O-", "Colombo", [], {}],                              # never donated: a first-time candidate
+      ["AB-", "Colombo", [190], {}],
+      ["AB-", "Kandy", [260], {}],
+      ["O-", "Colombo", [60], {}],                            # left out: donated too recently
+      ["O-", "Colombo", [300], { sms_consent: false }],       # left out: no SMS consent
+      ["AB-", "Colombo", [240], { callup_suppressed: true }]  # left out: call-ups paused
+    ].freeze
+
     LOCATIONS = { "whole_blood" => "Fridge 2, shelf A", "red_cells" => "Fridge 1, shelf B",
                   "plasma" => "Freezer 1, rack 3", "platelets" => "Platelet agitator 1" }.freeze
     VOLUMES = { "whole_blood" => 450, "red_cells" => 280, "plasma" => 250, "platelets" => 60 }.freeze
@@ -170,6 +185,22 @@ module DemoData
             consent_at: consent ? now - 30.days : nil, do_not_contact: d[:key] == 7,
             opted_out_at: d[:key] == 7 ? now - 3.days : nil, callup_suppressed: d[:key] == 13
           ))]
+        end
+
+        # Past donors (Demo donor 21, 22 …) with old donations at the Colombo bank
+        colombo_bank = people[:colombo]
+        PAST_DONORS.each_with_index do |(group, district, days, extra), i|
+          n = DONOR_GROUPS.size + i + 1
+          consent = extra.fetch(:sms_consent, true)
+          donor = Donor.create!(full_name: format("%s %02d", DONOR_PREFIX, n), blood_group: group, district: district,
+                                date_of_birth: "#{1970 + (n * 3 % 30)}-0#{(n % 9) + 1}-10", sex: n.even? ? "male" : "female",
+                                phone: format("0700000%03d", n), status: "active",
+                                sms_consent: consent, consent_source: consent ? "staff_form" : nil, consent_at: consent ? now - 400.days : nil,
+                                callup_suppressed: extra.fetch(:callup_suppressed, false))
+          days.each do |d|
+            Donation.create!(donor: donor, blood_bank: colombo_bank[:bank], collected_by: colombo_bank[:technician].id,
+                             collected_at: now - d.days, precheck_outcome: "passed", volume_ml: 450, status: "completed")
+          end
         end
 
         # Two demo deferrals (FR-23): Demo donor 03 is deferred now, Demo donor 05 had one that ended.
