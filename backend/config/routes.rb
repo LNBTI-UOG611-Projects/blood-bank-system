@@ -72,6 +72,9 @@ Rails.application.routes.draw do
 
         # FR-10: who pre-registered for my blood bank's camps
         resources :registrations, only: :index
+        
+        # FR-09: record the outcome of a published camp
+        resources :outcomes, only: %i[index update]
       end
 
       namespace :donor do
