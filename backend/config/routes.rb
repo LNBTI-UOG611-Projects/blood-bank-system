@@ -21,6 +21,7 @@ Rails.application.routes.draw do
       namespace :medical_officer do
         get "dashboard", to: "dashboard#show"
         resources :donors, only: %i[index show update]
+        resources :candidates, only: :index
         resources :camps, only: :index do
           member do
             post :approve
