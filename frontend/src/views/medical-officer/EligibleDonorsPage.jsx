@@ -1,0 +1,103 @@
+import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import FormField from "../../components/FormField";
+import Pagination from "../../components/Pagination";
+import { BloodGroupChip, Card, EmptyState, PageHeader, SkeletonRows } from "../../components/ui";
+import useLoader from "../../controllers/useLoader";
+import { apiError } from "../../services/admin.service";
+import { listCandidates } from "../../services/medicalOfficer.service";
+import { BLOOD_GROUPS } from "../../utils/schema";
+import { campDate } from "./format";
+import "./medical-officer.css";
+
+/**
+ * Medical Officer › Find eligible donors (Figma "29 · Medical Officer · Find eligible donors", FR-36, AC-18).
+ * The list shows CANDIDATES to review for a call-up. It is a filter, not an eligibility decision.
+ * Opened from the dashboard's "Start call-up" with ?group=O-
+ */
+export default function EligibleDonorsPage() {
+  const [params] = useSearchParams();
+  const startGroup = BLOOD_GROUPS.includes(params.get("group")) ? params.get("group") : "";
+  const [filters, setFilters] = useState({ bloodGroup: startGroup, district: "", lastBefore: "", page: 1 });
+  const result = useLoader(() => listCandidates(filters), JSON.stringify(filters));
+  const data = result.data;
+  const rows = data?.candidates || [];
+  const set = (field) => (e) => setFilters((f) => ({ ...f, [field]: e.target.value, page: 1 }));
+  const noRuleSet = result.error?.response?.status === 422 && /rule set/i.test(apiError(result.error).message);
+
+  return (
+    <>
+      <PageHeader icon="search" title="Find eligible donors"
+        description="Candidates to review for an SMS call-up. The list is a filter; you confirm every recipient." />
+
+      <Card title="Filters" className="candidate-filters-card">
+        <div className="candidate-filters">
+          <FormField label="Blood group" name="bloodGroup" as="select" placeholder="All groups"
+            options={BLOOD_GROUPS.map((g) => ({ value: g, label: g }))} value={filters.bloodGroup} onChange={set("bloodGroup")} />
+          <FormField label="District" name="district" as="select" placeholder="All districts"
+            options={(data?.districts || []).map((d) => ({ value: d, label: d }))} value={filters.district} onChange={set("district")} />
+          <FormField label="Last donation before" name="lastBefore" type="date" value={filters.lastBefore || data?.cutoff || ""}
+            max={data?.cutoff} onChange={set("lastBefore")}
+            hint={data ? `Rule: before ${campDate(data.cutoff, true)} (${data.ruleSet.donationIntervalDays}-day interval). You can only choose earlier.` : undefined} />
+          <FormField label="SMS opt-in" name="smsOptIn" as="select" value="yes" disabled
+            options={[{ value: "yes", label: "Yes (required)" }]} hint="Only donors who agreed to SMS can be called up." />
+        </div>
+      </Card>
+
+      {noRuleSet ? (
+        <p className="alert alert--warning" role="alert">
+          <strong>No active rule set.</strong> Candidates are not listed until the Admin activates one (fail closed).
+        </p>
+      ) : result.error ? (
+        <p className="alert alert--error" role="alert"><strong>Could not load candidates.</strong> {apiError(result.error).message}</p>
+      ) : null}
+
+      {!noRuleSet && (
+        <Card title="Results" action={
+          <button type="button" className="btn btn--primary btn--sm" disabled
+            title="Call-up campaigns come in the next step (Part D)">
+            Start SMS call-up
+          </button>
+        }>
+          <p className="muted candidate-count">
+            {data ? `${data.meta.total} ${data.meta.total === 1 ? "candidate" : "candidates"} to review` : "Loading…"}
+            {data && ` · rule set v${data.ruleSet.version} · not an eligibility decision`}
+          </p>
+          <div className={`table-wrap${result.loading ? " is-loading" : ""}`} aria-busy={result.loading}>
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Donor</th>
+                  <th scope="col">Group</th>
+                  <th scope="col">District</th>
+                  <th scope="col">Last donation</th>
+                  <th scope="col" className="num">Donations</th>
+                </tr>
+              </thead>
+              <tbody>
+                {result.loading && !data && <SkeletonRows rows={4} cols={5} />}
+                {rows.map((c) => (
+                  <tr key={c.id}>
+                    <td>{c.fullName}<span className="muted">{c.donorCode}</span></td>
+                    <td>{c.bloodGroup ? <BloodGroupChip group={c.bloodGroup} /> : "—"}</td>
+                    <td>{c.district}</td>
+                    <td style={{ whiteSpace: "nowrap" }}>{c.lastDonationAt ? campDate(c.lastDonationAt, true) : "Never (first time)"}</td>
+                    <td className="num">{c.donationsCount}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {data && !rows.length && (
+              <EmptyState icon="search" title="No candidates for these filters"
+                text="Try another district, or check the reasons below." />
+            )}
+          </div>
+          {data?.meta && data.meta.pages > 1 && (
+            <Pagination page={data.meta.page} pages={data.meta.pages} total={data.meta.total} noun="candidates"
+              onChange={(page) => setFilters((f) => ({ ...f, page }))} />
+          )}
+        </Card>
+      )}
+    </>
+  );
+}
