@@ -121,6 +121,16 @@ export const DONOR_STATUSES = {
   inactive: { label: "Inactive", tone: "gray" },
 };
 
+// Why a donor is not a call-up candidate (backend Campaigns::Candidates, FR-37). A donor can have several.
+export const CANDIDATE_EXCLUSIONS = {
+  donated_recently: "Donated too recently",
+  no_consent: "No SMS consent",
+  do_not_contact: "Asked not to be contacted",
+  paused: "Call-ups paused",
+  deferred: "Deferred today",
+  inactive: "Record closed",
+};
+
 // donor_deferrals.category_code: synthetic codes, never a medical narrative (backend DonorDeferral::CATEGORY_CODES)
 export const DEFERRAL_CATEGORIES = {
   temporary: "Temporary",

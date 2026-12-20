@@ -138,3 +138,25 @@ export async function updateOfficerDonor(id, changes, reason) {
   const { data } = await api.patch(`/medical_officer/donors/${id}`, { donor, reason });
   return toDonor(data.donor);
 }
+
+// ---------- Find eligible donors = call-up candidates to REVIEW (FR-36, FR-37, AC-18) ----------
+/**
+ * GET /medical_officer/candidates → { candidates, meta, cutoff, ruleSet, excluded, districts }
+ * lastBefore (YYYY-MM-DD) can only make the rule stricter. No active rule set → 422 (fail closed).
+ */
+export async function listCandidates({ bloodGroup, district, lastBefore, page } = {}) {
+  const { data } = await api.get("/medical_officer/candidates", {
+    params: clean({ blood_group: bloodGroup, district, last_before: lastBefore, page }),
+  });
+  return {
+    candidates: data.candidates.map((c) => ({
+      id: c.id, donorCode: c.donor_code, fullName: c.full_name, bloodGroup: c.blood_group, district: c.district,
+      lastDonationAt: c.last_donation_at, donationsCount: c.donations_count,
+    })),
+    meta: data.meta,
+    cutoff: data.cutoff, // last donation must be before this date
+    ruleSet: { id: data.rule_set.id, version: data.rule_set.version, donationIntervalDays: data.rule_set.donation_interval_days },
+    excluded: data.excluded, // { donated_recently: 4, no_consent: 2, ... } (utils/schema.js CANDIDATE_EXCLUSIONS)
+    districts: data.districts,
+  };
+}
