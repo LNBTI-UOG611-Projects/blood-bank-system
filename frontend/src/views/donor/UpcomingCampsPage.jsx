@@ -2,11 +2,11 @@ import { useState } from "react";
 import FormField from "../../components/FormField";
 import useLoader from "../../controllers/useLoader";
 import useToast from "../../controllers/useToast";
-import { cancelRegistration, listPublishedCamps, preRegister } from "../../services/donor.service";
+import { apiError, cancelRegistration, listPublishedCamps, preRegister } from "../../services/donor.service";
 import "./donor.css";
 
 const DISTRICTS = ["Colombo", "Gampaha", "Kalutara", "Kandy", "Galle", "Kurunegala"];
-const showTime = (value) => (value ? value.replace("T", " ") : "");
+const showTime = (value) => (value ? value.replace("T", " ").slice(0, 16) : "");
 
 /** FR-10: Donor > Upcoming camps (view published camps, pre-register, cancel). */
 export default function UpcomingCampsPage() {
@@ -20,21 +20,21 @@ export default function UpcomingCampsPage() {
 
   const handleRegister = async (camp) => {
     try {
-      await preRegister(camp.id, camp.startsAt);
+      await preRegister(camp.id);
       toast.success("Registered", `You are pre-registered for ${camp.name}.`);
       setReload((n) => n + 1);
     } catch (err) {
-      toast.error("Could not register", err.message);
+      toast.error("Could not register", apiError(err).message);
     }
   };
 
   const handleCancel = async (camp) => {
     try {
-      await cancelRegistration(camp.id);
+      await cancelRegistration(camp.appointmentId);
       toast.success("Booking cancelled", `Your booking for ${camp.name} was cancelled.`);
       setReload((n) => n + 1);
     } catch (err) {
-      toast.error("Could not cancel", err.message);
+      toast.error("Could not cancel", apiError(err).message);
     }
   };
 
@@ -54,7 +54,8 @@ export default function UpcomingCampsPage() {
         </div>
 
         {camps.loading && !camps.data && <p className="donor-empty">Loading camps…</p>}
-        {!camps.loading && !list.length && <p className="donor-empty">No camps match your search.</p>}
+        {camps.error && !camps.data && <p className="donor-empty">{apiError(camps.error).message}</p>}
+        {!camps.loading && camps.data && !list.length && <p className="donor-empty">No camps match your search.</p>}
         {list.length > 0 && (
           <table className="donor-table">
             <thead>
@@ -62,7 +63,7 @@ export default function UpcomingCampsPage() {
                 <th scope="col">Camp</th>
                 <th scope="col">District</th>
                 <th scope="col">Starts</th>
-                <th scope="col">Slots</th>
+                <th scope="col">Capacity</th>
                 <th scope="col"><span className="visually-hidden">Action</span></th>
               </tr>
             </thead>
@@ -72,7 +73,7 @@ export default function UpcomingCampsPage() {
                   <td><strong>{c.name}</strong><br /><span>{c.venue}</span></td>
                   <td>{c.district}</td>
                   <td>{showTime(c.startsAt)}</td>
-                  <td>{c.capacity}</td>
+                  <td>{c.capacity ?? "—"}</td>
                   <td>
                     {c.registered ? (
                       <>

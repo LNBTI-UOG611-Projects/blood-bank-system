@@ -66,50 +66,42 @@ export async function saveSmsPreferences(smsConsent) {
   return toPrefs(data.sms_preferences);
 }
 
-// ---------- Camps and pre-registration (FR-10) ----------
-// MOCK until the appointments table exists.
-// Only camps with status 'published' are visible to donors (schema).
-const publishedCamps = [
-  { id: 101, name: "Town Hall camp", venue: "Town Hall, Colombo 07", district: "Colombo",
-    startsAt: "2026-12-22T08:30", endsAt: "2026-12-22T15:00", capacity: 42, status: "published" },
-  { id: 102, name: "University camp", venue: "University of Colombo", district: "Colombo",
-    startsAt: "2026-12-29T09:00", endsAt: "2026-12-29T14:00", capacity: 12, status: "published" },
-  { id: 103, name: "Sports Complex camp", venue: "Gampaha Sports Complex", district: "Gampaha",
-    startsAt: "2027-01-06T08:00", endsAt: "2027-01-06T13:00", capacity: 60, status: "published" },
-];
+// ---------- Camps and pre-registration (FR-10): REAL API ----------
+function toCamp(c) {
+  return {
+    id: c.id, name: c.name, venue: c.venue, district: c.district,
+    startsAt: c.starts_at, endsAt: c.ends_at, capacity: c.capacity, bloodBankName: c.blood_bank_name,
+  };
+}
 
-let nextAppointmentId = 1;
-const appointments = []; // { id, campId, scheduledAt, status: 'booked' | 'cancelled' }
-
+/** Published camps (public list) + which ones I am registered for. */
 export async function listPublishedCamps({ district = "", q = "" } = {}) {
+  const [campsRes, mineRes] = await Promise.all([
+    api.get("/camps/published"),
+    api.get("/donor/appointments"),
+  ]);
+  const booked = new Map(
+    mineRes.data.appointments.filter((a) => a.status === "booked").map((a) => [a.camp_id, a.id])
+  );
   const needle = q.trim().toLowerCase();
-  const rows = publishedCamps
+  return campsRes.data.camps
+    .map(toCamp)
     .filter((c) => !district || c.district === district)
     .filter((c) => !needle || c.venue.toLowerCase().includes(needle) || c.name.toLowerCase().includes(needle))
-    .map((c) => ({
-      ...c,
-      registered: appointments.some((a) => a.campId === c.id && a.status === "booked"),
-    }));
-  return wait(rows);
+    .map((c) => ({ ...c, registered: booked.has(c.id), appointmentId: booked.get(c.id) || null }));
 }
 
-/** Pre-register (FR-10). A donor cannot register twice for the same camp. */
-export async function preRegister(campId, scheduledAt) {
-  if (appointments.some((a) => a.campId === campId && a.status === "booked")) {
-    throw new Error("You are already registered for this camp.");
-  }
-  const appointment = { id: nextAppointmentId++, campId, scheduledAt, status: "booked" };
-  appointments.push(appointment);
-  return wait({ ...appointment });
+/** POST /donor/appointments */
+export async function preRegister(campId) {
+  const { data } = await api.post("/donor/appointments", { camp_id: campId });
+  return data.appointment;
 }
 
-export async function cancelRegistration(campId) {
-  const found = appointments.find((a) => a.campId === campId && a.status === "booked");
-  if (!found) throw new Error("No booking to cancel.");
-  found.status = "cancelled";
-  return wait({ ...found });
+/** POST /donor/appointments/:id/cancel */
+export async function cancelRegistration(appointmentId) {
+  const { data } = await api.post(`/donor/appointments/${appointmentId}/cancel`);
+  return data.appointment;
 }
-
 // ---------- Donation history (FR-13 read side) ----------
 // MOCK. Field names follow the donations table. Synthetic data only.
 const DONATION_INTERVAL_DAYS = 120; // rule_sets.settings.donation_interval_days (synthetic)
