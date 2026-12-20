@@ -6,9 +6,28 @@ import { BloodGroupChip, Card, EmptyState, PageHeader, SkeletonRows } from "../.
 import useLoader from "../../controllers/useLoader";
 import { apiError } from "../../services/admin.service";
 import { listCandidates } from "../../services/medicalOfficer.service";
-import { BLOOD_GROUPS } from "../../utils/schema";
+import { BLOOD_GROUPS, CANDIDATE_EXCLUSIONS } from "../../utils/schema";
 import { campDate } from "./format";
 import "./medical-officer.css";
+
+/** Why other donors in the same group and district are not listed (FR-37, AC-18). Reasons can overlap. */
+function ExcludedSummary({ excluded }) {
+  const reasons = Object.entries(CANDIDATE_EXCLUSIONS).filter(([key]) => excluded[key] > 0);
+  if (!reasons.length) return null;
+  return (
+    <section className="excluded" aria-labelledby="excluded-title">
+      <h3 id="excluded-title" className="excluded__title">Why others are left out</h3>
+      <ul className="excluded__list">
+        {reasons.map(([key, label]) => (
+          <li key={key} className="excluded__item">
+            <strong>{excluded[key]}</strong> {label}
+          </li>
+        ))}
+      </ul>
+      <p className="excluded__note">Same blood group and district. One donor can have more than one reason.</p>
+    </section>
+  );
+}
 
 /**
  * Medical Officer › Find eligible donors (Figma "29 · Medical Officer · Find eligible donors", FR-36, AC-18).
@@ -96,6 +115,7 @@ export default function EligibleDonorsPage() {
             <Pagination page={data.meta.page} pages={data.meta.pages} total={data.meta.total} noun="candidates"
               onChange={(page) => setFilters((f) => ({ ...f, page }))} />
           )}
+          {data && <ExcludedSummary excluded={data.excluded} />}
         </Card>
       )}
     </>
