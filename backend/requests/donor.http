@@ -78,3 +78,44 @@ Authorization: Bearer {{campToken}}
 Content-Type: application/json
 
 { "sms_consent": false }
+
+### 212. Public published camps, no login (expect 200, no personal data)
+GET http://localhost:3000/api/v1/camps/published
+
+### 213. Pre-register for a published camp (expect 201, status = booked; run 200 first)
+POST http://localhost:3000/api/v1/donor/appointments
+Authorization: Bearer {{donorToken}}
+Content-Type: application/json
+
+{ "camp_id": 1 }
+
+> {% client.global.set("appointmentId", response.body.appointment.id); %}
+
+### 214. Register again (expect 422, "You are already registered for this camp")
+POST http://localhost:3000/api/v1/donor/appointments
+Authorization: Bearer {{donorToken}}
+Content-Type: application/json
+
+{ "camp_id": 1 }
+
+### 215. Camp that is not published (expect 404)
+POST http://localhost:3000/api/v1/donor/appointments
+Authorization: Bearer {{donorToken}}
+Content-Type: application/json
+
+{ "camp_id": 2 }
+
+### 216. My bookings (expect 200)
+GET http://localhost:3000/api/v1/donor/appointments
+Authorization: Bearer {{donorToken}}
+
+### 217. Cancel my booking (expect 200, status = cancelled)
+POST http://localhost:3000/api/v1/donor/appointments/{{appointmentId}}/cancel
+Authorization: Bearer {{donorToken}}
+
+### 218. Camp manager registers as a donor (expect 403)
+POST http://localhost:3000/api/v1/donor/appointments
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "camp_id": 1 }

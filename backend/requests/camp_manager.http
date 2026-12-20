@@ -106,3 +106,11 @@ Content-Type: application/json
 ### 116. Camp events (expect camp.created, camp.updated, camp.submitted)
 GET http://localhost:3000/api/v1/admin/audit_events?action_prefix=camp.
 Authorization: Bearer {{adminToken}}
+
+### 117. Registrations of a camp of my blood bank (expect 200, phone masked)
+GET http://localhost:3000/api/v1/camp_manager/registrations?camp_id=1
+Authorization: Bearer {{campToken}}
+
+### 118. Donor reads registrations (expect 403)
+GET http://localhost:3000/api/v1/camp_manager/registrations?camp_id=1
+Authorization: Bearer {{donorToken}}
