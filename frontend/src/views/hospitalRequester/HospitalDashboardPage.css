@@ -66,6 +66,53 @@
   gap: 1rem;
 }
 
+.hospital-dashboard__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.hospital-dashboard__actions button {
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid #b61c1c;
+  border-radius: 8px;
+  color: #b61c1c;
+  background: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hospital-dashboard__actions button:first-child {
+  color: #ffffff;
+  background: #b61c1c;
+}
+
+.hospital-dashboard__actions button:focus-visible {
+  outline: 3px solid rgba(182, 28, 28, 0.25);
+  outline-offset: 2px;
+}
+
+.hospital-dashboard__state {
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.hospital-dashboard__state--error {
+  color: var(--color-danger);
+  background: var(--color-danger-light);
+}
+
+.hospital-dashboard__freshness {
+  margin: -0.5rem 0 1rem;
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
 .hospital-dashboard__section {
   margin-top: 2rem;
   padding: 1.5rem;

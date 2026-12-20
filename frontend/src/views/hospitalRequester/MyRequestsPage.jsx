@@ -1,6 +1,10 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import HospitalStatCard from "../../components/hospitalRequester/HospitalStatCard";
 import RequestStatusBadge from "../../components/hospitalRequester/RequestStatusBadge";
+import {
+  cancelRequest,
+  listRequests,
+} from "../../services/requests.service";
 import "./MyRequestsPage.css";
 
 const OPEN_STATUSES = new Set([
@@ -12,86 +16,6 @@ const OPEN_STATUSES = new Set([
   "partially_issued",
   "cancellation_requested",
 ]);
-
-const REQUESTS = [
-  {
-    id: "1046",
-    submittedAt: "2026-12-13T08:40:00+05:30",
-    neededBy: "2026-12-14T08:00:00+05:30",
-    bloodGroup: "O-",
-    componentLabel: "Red cells",
-    quantityRequested: 2,
-    quantityReserved: 0,
-    quantityIssued: 0,
-    quantityRemaining: 2,
-    urgency: "high",
-    status: "submitted",
-    ward: "Ward 12",
-    referenceCode: "WARD12-DEC",
-    history: [{ status: "submitted", at: "2026-12-13T08:40:00+05:30" }],
-  },
-  {
-    id: "1042",
-    submittedAt: "2026-12-12T13:15:00+05:30",
-    neededBy: "2026-12-13T18:00:00+05:30",
-    bloodGroup: "A+",
-    componentLabel: "Platelets",
-    quantityRequested: 4,
-    quantityReserved: 2,
-    quantityIssued: 0,
-    quantityRemaining: 2,
-    urgency: "standard",
-    status: "partially_reserved",
-    ward: "ICU",
-    referenceCode: "ICU-DEMO-8",
-    history: [
-      { status: "submitted", at: "2026-12-12T13:15:00+05:30" },
-      { status: "under_review", at: "2026-12-12T14:10:00+05:30" },
-      { status: "partially_reserved", at: "2026-12-13T09:30:00+05:30" },
-    ],
-  },
-  {
-    id: "1038",
-    submittedAt: "2026-12-11T10:05:00+05:30",
-    neededBy: "2026-12-12T12:00:00+05:30",
-    bloodGroup: "B+",
-    componentLabel: "Red cells",
-    quantityRequested: 1,
-    quantityReserved: 0,
-    quantityIssued: 1,
-    quantityRemaining: 0,
-    urgency: "standard",
-    status: "fulfilled",
-    ward: "Ward 7",
-    referenceCode: "WARD7-DEMO",
-    history: [
-      { status: "submitted", at: "2026-12-11T10:05:00+05:30" },
-      { status: "reserved", at: "2026-12-11T14:20:00+05:30" },
-      { status: "fulfilled", at: "2026-12-12T09:10:00+05:30" },
-    ],
-  },
-  {
-    id: "1031",
-    submittedAt: "2026-12-09T09:00:00+05:30",
-    neededBy: "2026-12-10T16:00:00+05:30",
-    bloodGroup: "AB-",
-    componentLabel: "Plasma",
-    quantityRequested: 2,
-    quantityReserved: 0,
-    quantityIssued: 0,
-    quantityRemaining: 2,
-    urgency: "high",
-    status: "rejected",
-    ward: "Theatre",
-    referenceCode: "THEATRE-DEMO",
-    rejectionReason: "Request could not be fulfilled by the assigned bank.",
-    history: [
-      { status: "submitted", at: "2026-12-09T09:00:00+05:30" },
-      { status: "under_review", at: "2026-12-09T10:30:00+05:30" },
-      { status: "rejected", at: "2026-12-09T12:15:00+05:30" },
-    ],
-  },
-];
 
 const FILTERS = [
   { value: "all", label: "All" },
@@ -116,12 +40,35 @@ function statusLabel(status) {
 }
 
 export default function MyRequestsPage() {
-  const [requests, setRequests] = useState(REQUESTS);
+  const [requests, setRequests] = useState([]);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
-  const [selectedId, setSelectedId] = useState(REQUESTS[0].id);
+  const [selectedId, setSelectedId] = useState(null);
   const [cancellationTarget, setCancellationTarget] = useState(null);
   const [notice, setNotice] = useState("");
+  const [state, setState] = useState("loading");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    listRequests()
+      .then((data) => {
+        if (!active) return;
+        setRequests(data);
+        setSelectedId(data[0]?.id ?? null);
+        setState("ready");
+      })
+      .catch(() => {
+        if (!active) return;
+        setError("Requests could not be loaded. Try refreshing the page.");
+        setState("error");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filteredRequests = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -130,8 +77,8 @@ export default function MyRequestsPage() {
       const matchesSearch =
         !normalizedQuery ||
         `req-${request.id}`.includes(normalizedQuery) ||
-        request.referenceCode.toLowerCase().includes(normalizedQuery) ||
-        request.ward.toLowerCase().includes(normalizedQuery);
+        (request.referenceCode ?? "").toLowerCase().includes(normalizedQuery) ||
+        (request.ward ?? "").toLowerCase().includes(normalizedQuery);
 
       const matchesFilter =
         filter === "all" ||
@@ -173,39 +120,27 @@ export default function MyRequestsPage() {
     !cannotCancelStatuses.has(selectedRequest.status) &&
     selectedRequest.quantityIssued === 0;
 
-  function handleConfirmCancellation() {
+  async function handleConfirmCancellation() {
     if (!cancellationTarget) {
       return;
     }
 
-    const immediateCancellation =
-      ["submitted", "under_review"].includes(cancellationTarget.status) &&
-      cancellationTarget.quantityReserved === 0;
-    const nextStatus = immediateCancellation
-      ? "cancelled"
-      : "cancellation_requested";
-    const eventTime = "2026-12-13T10:00:00+05:30";
-
-    setRequests((currentRequests) =>
-      currentRequests.map((request) =>
-        request.id === cancellationTarget.id
-          ? {
-              ...request,
-              status: nextStatus,
-              history: [
-                ...request.history,
-                { status: nextStatus, at: eventTime },
-              ],
-            }
-          : request,
-      ),
-    );
-    setNotice(
-      immediateCancellation
-        ? `REQ-${cancellationTarget.id} was cancelled in this synthetic preview.`
-        : `Cancellation was requested for REQ-${cancellationTarget.id}.`,
-    );
-    setCancellationTarget(null);
+    try {
+      const updated = await cancelRequest(cancellationTarget.id);
+      setRequests((currentRequests) =>
+        currentRequests.map((request) =>
+          request.id === updated.id ? updated : request,
+        ),
+      );
+      setNotice(
+        updated.status === "cancelled"
+          ? `REQ-${updated.id} was cancelled in this synthetic preview.`
+          : `Cancellation was requested for REQ-${updated.id}.`,
+      );
+      setCancellationTarget(null);
+    } catch (requestError) {
+      setNotice(requestError.message || "The request could not be cancelled.");
+    }
   }
 
   return (
@@ -221,7 +156,24 @@ export default function MyRequestsPage() {
         </p>
       )}
 
-      <section className="my-requests-page__stats" aria-label="Request summary">
+      {state === "loading" && (
+        <p className="my-requests-page__state" role="status">
+          Loading synthetic requests…
+        </p>
+      )}
+
+      {state === "error" && (
+        <p className="my-requests-page__state my-requests-page__state--error" role="alert">
+          {error}
+        </p>
+      )}
+
+      {state === "ready" && (
+        <>
+          <section
+            className="my-requests-page__stats"
+            aria-label="Request summary"
+          >
         <HospitalStatCard
           label="Open requests"
           value={openCount}
@@ -246,7 +198,7 @@ export default function MyRequestsPage() {
           description="Open a request to see its reason"
           tone="danger"
         />
-      </section>
+          </section>
 
       <section className="my-requests-panel" aria-labelledby="all-requests-title">
         <div className="my-requests-panel__toolbar">
@@ -444,7 +396,9 @@ export default function MyRequestsPage() {
         ) : (
           <p>Select a request to view its details.</p>
         )}
-      </section>
+          </section>
+        </>
+      )}
     </main>
   );
 }

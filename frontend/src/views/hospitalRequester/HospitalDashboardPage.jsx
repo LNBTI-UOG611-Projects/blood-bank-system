@@ -1,37 +1,55 @@
+import { useEffect, useState } from "react";
 import HospitalStatCard from "../../components/hospitalRequester/HospitalStatCard";
 import RecentRequestsTable from "../../components/hospitalRequester/RecentRequestsTable";
 import BloodStockCard from "../../components/hospitalRequester/BloodStockCard";
+import { listRequests } from "../../services/requests.service";
+import { getAssignedBankStock } from "../../services/stock.service";
 import "./HospitalDashboardPage.css";
 
-/*
- * Temporary synthetic data.
- * Later, Rails will return this data through an API request.
- */
-const RECENT_REQUESTS = [
-  {
-    id: 1046,
-    bloodGroup: "O-",
-    componentLabel: "Red cells",
-    quantityRequested: 2,
-    status: "submitted",
-  },
-  {
-    id: 1042,
-    bloodGroup: "A+",
-    componentLabel: "Platelets",
-    quantityRequested: 4,
-    status: "partially_reserved",
-  },
-  {
-    id: 1038,
-    bloodGroup: "B+",
-    componentLabel: "Red cells",
-    quantityRequested: 1,
-    status: "fulfilled",
-  },
-];
+const OPEN_STATUSES = new Set([
+  "submitted",
+  "under_review",
+  "waiting_for_stock",
+  "partially_reserved",
+  "reserved",
+  "partially_issued",
+  "cancellation_requested",
+]);
 
-export default function HospitalDashboardPage() {
+export default function HospitalDashboardPage({ onNavigate }) {
+  const [requests, setRequests] = useState([]);
+  const [stock, setStock] = useState(null);
+  const [state, setState] = useState("loading");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    Promise.all([listRequests(), getAssignedBankStock("red_cells")])
+      .then(([requestData, stockData]) => {
+        if (!active) return;
+        setRequests(requestData);
+        setStock(stockData);
+        setState("ready");
+      })
+      .catch(() => {
+        if (!active) return;
+        setError("Dashboard data could not be loaded. Try refreshing the page.");
+        setState("error");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const openRequests = requests.filter((request) => OPEN_STATUSES.has(request.status));
+  const fulfilled = requests.filter((request) => request.status === "fulfilled");
+  const waiting = requests.filter((request) => request.status === "waiting_for_stock");
+  const stockPreview = stock?.counts.filter(({ bloodGroup }) =>
+    ["A+", "O-"].includes(bloodGroup),
+  );
+
   return (
     <main className="hospital-dashboard">
       <header className="hospital-dashboard__header">
@@ -44,27 +62,47 @@ export default function HospitalDashboardPage() {
         </p>
       </header>
 
-      <section
+      <div className="hospital-dashboard__actions" aria-label="Quick actions">
+        <button type="button" onClick={() => onNavigate?.("newRequest")}>
+          New blood request
+        </button>
+        <button type="button" onClick={() => onNavigate?.("myRequests")}>
+          Track my requests
+        </button>
+      </div>
+
+      {state === "loading" && (
+        <p className="hospital-dashboard__state" role="status">
+          Loading synthetic request and stock data…
+        </p>
+      )}
+      {state === "error" && (
+        <p className="hospital-dashboard__state hospital-dashboard__state--error" role="alert">
+          {error}
+        </p>
+      )}
+
+      {state === "ready" && <><section
         className="hospital-dashboard__stats"
         aria-label="Request summary"
       >
         <HospitalStatCard
           label="Open requests"
-          value="3"
+          value={openRequests.length}
           description="Requests still being processed"
           tone="warning"
         />
 
         <HospitalStatCard
           label="Fulfilled this month"
-          value="14"
-          description="Units issued for hospital requests"
+          value={fulfilled.length}
+          description="Completed synthetic requests"
           tone="success"
         />
 
         <HospitalStatCard
           label="Waiting for stock"
-          value="1"
+          value={waiting.length}
           description="Request awaiting available stock"
           tone="danger"
         />
@@ -75,7 +113,10 @@ export default function HospitalDashboardPage() {
           Recent requests
         </h2>
 
-        <RecentRequestsTable requests={RECENT_REQUESTS} />
+        <RecentRequestsTable
+          requests={requests.slice(0, 3)}
+          onOpenRequest={() => onNavigate?.("myRequests")}
+        />
       </section>
 
       <section className="hospital-dashboard__section">
@@ -83,20 +124,29 @@ export default function HospitalDashboardPage() {
           Assigned-bank stock
         </h2>
 
-        <div className="hospital-dashboard__stock-grid">
-          <BloodStockCard
-            bloodGroup="A+"
-            componentLabel="Red cells"
-            availableUnits={42}
-          />
+        <p className="hospital-dashboard__freshness">
+          {stock.assignedBank.name} · aggregate red-cell counts · last updated{" "}
+          <time dateTime={stock.updatedAt}>
+            {new Intl.DateTimeFormat("en-GB", {
+              dateStyle: "medium",
+              timeStyle: "short",
+              timeZone: "Asia/Colombo",
+            }).format(new Date(stock.updatedAt))}
+          </time>
+        </p>
 
-          <BloodStockCard
-            bloodGroup="O-"
-            componentLabel="Red cells"
-            availableUnits={6}
-          />
+        <div className="hospital-dashboard__stock-grid">
+          {stockPreview.map((item) => (
+            <BloodStockCard
+              key={item.bloodGroup}
+              bloodGroup={item.bloodGroup}
+              componentLabel="Red cells"
+              availableUnits={item.availableUnits}
+            />
+          ))}
         </div>
       </section>
+      </>}
     </main>
   );
 }

@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import BloodStockCard from "../../components/hospitalRequester/BloodStockCard";
+import { getAssignedBankStock } from "../../services/stock.service";
 import "./BloodStockPage.css";
 
 const COMPONENTS = [
@@ -9,30 +10,35 @@ const COMPONENTS = [
   { value: "platelets", label: "Platelets" },
 ];
 
-const STOCK = {
-  red_cells: [42, 8, 36, 5, 14, 3, 51, 6],
-  whole_blood: [18, 4, 21, 3, 8, 2, 29, 5],
-  plasma: [24, 7, 19, 4, 12, 3, 31, 6],
-  platelets: [11, 2, 9, 1, 6, 1, 13, 2],
-};
-
-const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
-
 export default function BloodStockPage() {
   const [componentType, setComponentType] = useState("red_cells");
+  const [stock, setStock] = useState(null);
+  const [state, setState] = useState("loading");
+  const [error, setError] = useState("");
 
   const selectedComponent = COMPONENTS.find(
     (component) => component.value === componentType,
   );
 
-  const stockRows = useMemo(
-    () =>
-      BLOOD_GROUPS.map((bloodGroup, index) => ({
-        bloodGroup,
-        availableUnits: STOCK[componentType][index],
-      })),
-    [componentType],
-  );
+  useEffect(() => {
+    let active = true;
+
+    getAssignedBankStock(componentType)
+      .then((data) => {
+        if (!active) return;
+        setStock(data);
+        setState("ready");
+      })
+      .catch(() => {
+        if (!active) return;
+        setError("Assigned-bank stock could not be loaded.");
+        setState("error");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [componentType]);
 
   return (
     <main className="blood-stock-page">
@@ -47,7 +53,7 @@ export default function BloodStockPage() {
       >
         <div>
           <span>Assigned blood bank</span>
-          <strong>National Blood Centre, Narahenpita</strong>
+          <strong>{stock?.assignedBank.name ?? "Loading assigned bank…"}</strong>
         </div>
 
         <label htmlFor="stock-component">
@@ -55,7 +61,11 @@ export default function BloodStockPage() {
           <select
             id="stock-component"
             value={componentType}
-            onChange={(event) => setComponentType(event.target.value)}
+            onChange={(event) => {
+              setState("loading");
+              setError("");
+              setComponentType(event.target.value);
+            }}
           >
             {COMPONENTS.map((component) => (
               <option key={component.value} value={component.value}>
@@ -68,9 +78,15 @@ export default function BloodStockPage() {
         <div>
           <span>Last updated</span>
           <strong>
-            <time dateTime="2026-12-13T09:30:00+05:30">
-              13 Dec 2026, 09:30
-            </time>
+            {stock ? (
+              <time dateTime={stock.updatedAt}>
+                {new Intl.DateTimeFormat("en-GB", {
+                  dateStyle: "medium",
+                  timeStyle: "short",
+                  timeZone: "Asia/Colombo",
+                }).format(new Date(stock.updatedAt))}
+              </time>
+            ) : "—"}
           </strong>
         </div>
       </section>
@@ -84,16 +100,27 @@ export default function BloodStockPage() {
           <span className="blood-stock-panel__synthetic">Synthetic data</span>
         </div>
 
-        <div className="blood-stock-page__grid">
-          {stockRows.map((stock) => (
+        {state === "loading" && (
+          <p className="blood-stock-panel__state" role="status">
+            Loading aggregate stock…
+          </p>
+        )}
+        {state === "error" && (
+          <p className="blood-stock-panel__state blood-stock-panel__state--error" role="alert">
+            {error}
+          </p>
+        )}
+
+        {state === "ready" && <div className="blood-stock-page__grid">
+          {stock.counts.map((item) => (
             <BloodStockCard
-              key={stock.bloodGroup}
-              bloodGroup={stock.bloodGroup}
+              key={item.bloodGroup}
+              bloodGroup={item.bloodGroup}
               componentLabel={selectedComponent.label}
-              availableUnits={stock.availableUnits}
+              availableUnits={item.availableUnits}
             />
           ))}
-        </div>
+        </div>}
 
         <p className="blood-stock-panel__notice">
           Availability is informational. It does not reserve blood units,

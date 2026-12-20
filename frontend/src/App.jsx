@@ -1,34 +1,92 @@
-import { useEffect, useState } from "react";
-import { getHealth } from "./services/health.service";
+import { useState } from "react";
+import HospitalDashboardPage from "./views/hospitalRequester/HospitalDashboardPage";
+import NewBloodRequestPage from "./views/hospitalRequester/NewBloodRequestPage";
+import MyRequestsPage from "./views/hospitalRequester/MyRequestsPage";
+import BloodStockPage from "./views/hospitalRequester/BloodStockPage";
+import HospitalProfilePage from "./views/hospitalRequester/HospitalProfilePage";
 
-function App() {
-  const [health, setHealth] = useState(null);
-  const [error, setError] = useState(null);
+const PAGES = {
+  dashboard: {
+    label: "Dashboard",
+    component: HospitalDashboardPage,
+  },
+  newRequest: {
+    label: "New Request",
+    component: NewBloodRequestPage,
+  },
+  myRequests: {
+    label: "My Requests",
+    component: MyRequestsPage,
+  },
+  bloodStock: {
+    label: "Blood Stock",
+    component: BloodStockPage,
+  },
+  profile: {
+    label: "Profile",
+    component: HospitalProfilePage,
+  },
+};
 
-  // Runs once when the page loads: ask the API if everything is up
-  useEffect(() => {
-    getHealth()
-      .then(setHealth)
-      .catch((err) => setError(err.message));
-  }, []);
+export default function App() {
+  const [currentPage, setCurrentPage] = useState("dashboard");
+  const CurrentPage = PAGES[currentPage].component;
 
   return (
-    <main style={{ fontFamily: "sans-serif", padding: 24 }}>
-      <h1>Blood Bank Management System</h1>
-      <h2>System check</h2>
+    <>
+      <nav
+        aria-label="Development preview"
+        style={{
+          position: "sticky",
+          top: 0,
+          zIndex: 1000,
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "8px",
+          padding: "12px 16px",
+          background: "#ffffff",
+          borderBottom: "1px solid #e3e6eb",
+        }}
+      >
+        <strong
+          style={{
+            marginRight: "12px",
+            alignSelf: "center",
+            color: "#1f2329",
+          }}
+        >
+          Development preview:
+        </strong>
 
-      {error && <p style={{ color: "#b00020" }}>API error: {error}</p>}
-      {!health && !error && <p>Checking the API…</p>}
+        {Object.entries(PAGES).map(([pageId, page]) => (
+          <button
+            key={pageId}
+            type="button"
+            onClick={() => setCurrentPage(pageId)}
+            style={{
+              minHeight: "40px",
+              padding: "8px 14px",
+              borderRadius: "8px",
+              border:
+                currentPage === pageId
+                  ? "1px solid #b71c1c"
+                  : "1px solid #c5cad2",
+              color: currentPage === pageId ? "#ffffff" : "#1f2329",
+              background:
+                currentPage === pageId ? "#b71c1c" : "#ffffff",
+              fontWeight: 600,
+              cursor: "pointer",
+            }}
+          >
+            {page.label}
+          </button>
+        ))}
+      </nav>
 
-      {health && (
-        <ul>
-          <li>API: {health.status}</li>
-          <li>Database: {health.database}</li>
-          <li>Rails {health.rails} · Ruby {health.ruby}</li>
-        </ul>
-      )}
-    </main>
+      <CurrentPage
+        onNavigate={setCurrentPage}
+        onCreated={() => setCurrentPage("myRequests")}
+      />
+    </>
   );
 }
-
-export default App;

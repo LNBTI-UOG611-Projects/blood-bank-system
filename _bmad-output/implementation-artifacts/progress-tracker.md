@@ -1,6 +1,6 @@
 # Blood Bank and Donor Management System — Progress Tracker
 
-Last updated: 2026-12-13  
+Last updated: 2026-12-20
 Working branch: `dev/migara`
 
 Update this file only after work has been implemented and verified. A checked item means evidence exists in the repository; it does not mean the whole feature is complete.
@@ -15,7 +15,7 @@ Update this file only after work has been implemented and verified. A checked it
 - [x] React dependencies installed and existing Vite frontend verified locally.
 - [ ] Shared authentication, router, dashboard layout, global styles and design tokens merged into `main` and then into `dev/migara`.
 - [ ] Team leader's approved shared database migration merged into `main` and then into `dev/migara`.
-- [ ] Personal Supabase development project configured through ignored `backend/.env`.
+- [x] Personal Supabase development project configured through ignored `backend/.env`; Rails connection verified.
 - [ ] Synthetic shared seed data loaded successfully.
 
 ## Hospital Requester — Frontend
@@ -26,7 +26,7 @@ Update this file only after work has been implemented and verified. A checked it
 - [x] Request status badge covering all 11 approved lifecycle states; frontend lint passes.
 - [x] Blood-stock summary card implemented with aggregate counts only; frontend lint passes.
 - [ ] Request summary/detail component.
-- [ ] Loading, empty and error states.
+- [x] Loading, empty and error states implemented for the five requester views.
 
 ### Pages and Flows
 
@@ -44,13 +44,13 @@ Update this file only after work has been implemented and verified. A checked it
 - [x] Cancellation/cancellation-request confirmation interaction implemented for unallocated and partially reserved synthetic requests.
 - [x] Assigned-bank Blood Stock page with component filtering, aggregate counts, freshness time and desktop/mobile verification.
 - [x] Read-only Hospital Requester Profile page with no editable fields or requester mutation controls; desktop/mobile verified.
-- [ ] Hospital Requester API service modules.
+- [x] Hospital Requester request, stock and profile service modules added with centralized synthetic fixtures pending Rails integration.
 - [ ] Synthetic development fixtures replaced by Rails API responses.
 - [ ] Shared route and navigation integration.
 - [ ] Responsive desktop/tablet/mobile behaviour verified.
 - [ ] Keyboard navigation, labels, non-colour status cues and freshness times verified.
 - [x] Current Hospital Requester frontend lint and production build pass.
-- [ ] Hospital Requester frontend tests pass.
+- [x] Hospital Requester service tests pass for creation, validation/privacy, idempotency, cancellation, stock aggregation and profile context.
 
 ## Hospital Requester — Rails Backend
 

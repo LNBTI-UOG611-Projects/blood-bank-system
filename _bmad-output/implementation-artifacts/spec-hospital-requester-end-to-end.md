@@ -66,6 +66,10 @@ context:
 
 ## Implementation Notes
 
+- 2026-12-20: Added frontend request, stock, and profile service boundaries backed by centralized synthetic fixtures. All five requester views now expose loading/error/empty behavior, and the temporary preview navigation supports dashboard quick actions and redirects a successful request to My Requests.
+- 2026-12-20 verification: `npm run lint`, `npm test`, `npm run build`, and `git diff --check` pass. Four service tests cover valid creation, field/privacy validation, idempotent submission, cancellation state changes, aggregate stock privacy, and read-only profile context.
+- Backend and shared-layout integration remain blocked because the approved schema migration, authentication, router, `DashboardLayout`, and shared API client implementation exist on teammate development branches but have not been merged into `main`. Per the team contract, this branch does not copy or create those migrations.
+
 ## Spec Change Log
 
 ## Review Triage Log

@@ -75,6 +75,22 @@
   line-height: 1.5;
 }
 
+.my-requests-page__state {
+  width: 100%;
+  max-width: 1400px;
+  margin: 1rem auto 0;
+  padding: 1rem;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.my-requests-page__state--error {
+  color: var(--color-danger);
+  background: var(--color-danger-light);
+}
+
 .my-requests-page__stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

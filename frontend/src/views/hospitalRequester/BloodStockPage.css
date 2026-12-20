@@ -146,6 +146,19 @@
   line-height: 1.5;
 }
 
+.blood-stock-panel__state {
+  margin: 1rem 0 0;
+  padding: 1rem;
+  color: #626875;
+  background: #f6f6f9;
+  border-radius: 8px;
+}
+
+.blood-stock-panel__state--error {
+  color: #b61c1c;
+  background: #fdebec;
+}
+
 @media (max-width: 1000px) {
   .blood-stock-controls,
   .blood-stock-page__grid {
