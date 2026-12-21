@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { getCurrentUser, login as loginRequest, logout as logoutRequest } from "../services/auth.service.js";
 import { tokenStore } from "../services/api.js";
+import { registerSponsor as registerSponsorRequest } from "../services/sponsor.service.js";
 import { AuthContext } from "./AuthContext.js";
 
 export function AuthProvider({ children }) {
@@ -20,6 +21,11 @@ export function AuthProvider({ children }) {
       const authenticated = await loginRequest(email, password, remember);
       setUser(authenticated);
       return authenticated;
+    },
+    async registerSponsor(details, remember) {
+      const registration = await registerSponsorRequest(details, remember);
+      setUser(registration.user);
+      return registration.user;
     },
     async logout() { await logoutRequest(); setUser(null); },
   }), [user, loading]);
