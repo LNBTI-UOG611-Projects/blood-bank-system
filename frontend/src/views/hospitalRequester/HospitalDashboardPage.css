@@ -37,9 +37,7 @@
   color-scheme: light;
 
    box-sizing: border-box;
-   width: 100vw;
    max-width: none;
-   margin-left: calc(50% - 50vw);
 }
 
 .hospital-dashboard__header {

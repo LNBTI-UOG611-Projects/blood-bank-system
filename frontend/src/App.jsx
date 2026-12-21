@@ -23,12 +23,17 @@ import RoleUnavailablePage from "./views/RoleUnavailablePage.jsx";
 
 function HospitalDashboardRoute() {
   const navigate = useNavigate();
-  return <HospitalDashboardPage onNavigate={(page) => navigate(`/hospital/${page}`)} />;
+  return <HospitalDashboardPage onNavigate={(path) => navigate(path)} />;
 }
 
 function NewRequestRoute() {
   const navigate = useNavigate();
   return <NewBloodRequestPage onCreated={() => navigate("/hospital/requests")} />;
+}
+
+function BloodStockRoute() {
+  const navigate = useNavigate();
+  return <BloodStockPage onRequest={() => navigate("/hospital/newRequest")} />;
 }
 
 export default function App() {
@@ -44,7 +49,7 @@ export default function App() {
               <Route path="/hospital/dashboard" element={<HospitalDashboardRoute />} />
               <Route path="/hospital/newRequest" element={<NewRequestRoute />} />
               <Route path="/hospital/requests" element={<MyRequestsPage />} />
-              <Route path="/hospital/stock" element={<BloodStockPage />} />
+              <Route path="/hospital/stock" element={<BloodStockRoute />} />
               <Route path="/hospital/profile" element={<HospitalProfilePage />} />
             </Route>
           </Route>

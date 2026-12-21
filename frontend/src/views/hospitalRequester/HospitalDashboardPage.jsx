@@ -63,11 +63,14 @@ export default function HospitalDashboardPage({ onNavigate }) {
       </header>
 
       <div className="hospital-dashboard__actions" aria-label="Quick actions">
-        <button type="button" onClick={() => onNavigate?.("newRequest")}>
+        <button type="button" onClick={() => onNavigate?.("/hospital/newRequest")}>
           New blood request
         </button>
-        <button type="button" onClick={() => onNavigate?.("myRequests")}>
+        <button type="button" onClick={() => onNavigate?.("/hospital/requests")}>
           Track my requests
+        </button>
+        <button type="button" onClick={() => onNavigate?.("/hospital/stock")}>
+          Check blood stock
         </button>
       </div>
 
@@ -94,7 +97,7 @@ export default function HospitalDashboardPage({ onNavigate }) {
         />
 
         <HospitalStatCard
-          label="Fulfilled this month"
+          label="Fulfilled"
           value={fulfilled.length}
           description="Completed synthetic requests"
           tone="success"
@@ -115,7 +118,7 @@ export default function HospitalDashboardPage({ onNavigate }) {
 
         <RecentRequestsTable
           requests={requests.slice(0, 3)}
-          onOpenRequest={() => onNavigate?.("myRequests")}
+          onOpenRequest={(requestId) => onNavigate?.(`/hospital/requests?request=${requestId}`)}
         />
       </section>
 
