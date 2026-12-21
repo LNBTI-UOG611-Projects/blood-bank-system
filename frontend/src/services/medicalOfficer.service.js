@@ -151,7 +151,7 @@ export async function listCandidates({ bloodGroup, district, lastBefore, page } 
   return {
     candidates: data.candidates.map((c) => ({
       id: c.id, donorCode: c.donor_code, fullName: c.full_name, bloodGroup: c.blood_group, district: c.district,
-      lastDonationAt: c.last_donation_at, donationsCount: c.donations_count,
+      phoneMasked: c.phone_masked, lastDonationAt: c.last_donation_at, donationsCount: c.donations_count,
     })),
     meta: data.meta,
     cutoff: data.cutoff, // last donation must be before this date
@@ -159,4 +159,77 @@ export async function listCandidates({ bloodGroup, district, lastBefore, page } 
     excluded: data.excluded, // { donated_recently: 4, no_consent: 2, ... } (utils/schema.js CANDIDATE_EXCLUSIONS)
     districts: data.districts,
   };
+}
+
+// ---------- Call-up campaigns: SIMULATED SMS only (FR-37, FR-38, FR-39) ----------
+function toCampaign(c) {
+  return {
+    id: c.id,
+    label: c.label, // "O− call-up · Dec 2026" (made by the server; the table has no name column)
+    bloodGroup: c.blood_group,
+    district: c.district,
+    status: c.status, // utils/schema.js CAMPAIGN_STATUSES
+    message: c.message,
+    targetCount: c.target_count,
+    counts: c.counts, // { queued, delivered, failed, suppressed, replied, accepted, declined }
+    ruleSetVersion: c.rule_set_version,
+    gateway: c.gateway, // always "Simulated"
+    createdByName: c.created_by_name,
+    createdAt: c.created_at,
+    approvedByName: c.approved_by_name,
+    approvedAt: c.approved_at,
+  };
+}
+
+function toRecipient(l) {
+  return {
+    id: l.id, donorId: l.donor_id, donorCode: l.donor_code, fullName: l.full_name, phoneMasked: l.phone_masked,
+    status: l.status, attempts: l.attempts, lastAttemptAt: l.last_attempt_at, response: l.response, respondedAt: l.responded_at,
+  };
+}
+
+/** GET /medical_officer/campaigns → { campaigns, meta } newest first */
+export async function listCampaigns({ page } = {}) {
+  const { data } = await api.get("/medical_officer/campaigns", { params: clean({ page }) });
+  return { campaigns: data.campaigns.map(toCampaign), meta: data.meta };
+}
+
+/** GET /medical_officer/campaigns/:id → { campaign, recipients, meta }. status filters recipients (e.g. "failed"). */
+export async function getCampaign(id, { status, page } = {}) {
+  const { data } = await api.get(`/medical_officer/campaigns/${id}`, { params: clean({ status, page }) });
+  return { campaign: toCampaign(data.campaign), recipients: data.recipients.map(toRecipient), meta: data.meta };
+}
+
+/**
+ * POST /medical_officer/campaigns → { campaign, skipped }. Makes a DRAFT; the server rechecks every donor.
+ * skipped = selected donors who are no longer candidates (not queued).
+ */
+export async function createCampaign({ bloodGroup, district, lastBefore, donorIds, message }) {
+  const { data } = await api.post("/medical_officer/campaigns",
+    clean({ blood_group: bloodGroup, district, last_before: lastBefore, donor_ids: donorIds, message }));
+  return { campaign: toCampaign(data.campaign), skipped: data.skipped };
+}
+
+/** POST /medical_officer/campaigns/:id/deliver → { result: { delivered, failed, suppressed }, campaign } */
+export async function deliverCampaign(id) {
+  const { data } = await api.post(`/medical_officer/campaigns/${id}/deliver`);
+  return { result: data.result, campaign: toCampaign(data.campaign) };
+}
+
+/** POST /medical_officer/campaigns/:id/retry_failed → failed messages only, consent rechecked */
+export async function retryFailedMessages(id) {
+  const { data } = await api.post(`/medical_officer/campaigns/${id}/retry_failed`);
+  return { result: data.result, campaign: toCampaign(data.campaign) };
+}
+
+/** POST /medical_officer/campaigns/:id/cancel — drafts only, reason saved in the audit log */
+export async function cancelCampaign(id, reason) {
+  const { data } = await api.post(`/medical_officer/campaigns/${id}/cancel`, { reason });
+  return toCampaign(data.campaign);
+}
+
+/** POST /medical_officer/campaigns/:id/reply — response: "accepted" | "declined" (utils/schema.js SMS_RESPONSES) */
+export async function recordReply(campaignId, logId, response) {
+  const { data } = await api.post(`/medical_officer/campaigns/${campaignId}/reply`, { log_id: logId, response });
+  return toRecipient(data.recipient);
 }
