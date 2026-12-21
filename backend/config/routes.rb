@@ -7,6 +7,37 @@ Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
       get "health", to: "health#show"
+
+      post "auth/login", to: "sessions#create"
+      delete "auth/logout", to: "sessions#destroy"
+      get "auth/me", to: "sessions#show"
+
+      namespace :hospital_requester do
+        resources :blood_requests, path: "requests", only: %i[index show create] do
+          member { post :cancel }
+        end
+        get "stock", to: "stock#index"
+        get "profile", to: "profile#show"
+      end
+
+      namespace :technician do
+        get "dashboard", to: "dashboard#show"
+        resources :donors, only: :index
+        resources :donations, only: %i[index create]
+        resources :blood_units, only: %i[index show create] do
+          member do
+            post :screening
+            post :discard
+          end
+        end
+        resources :blood_requests, only: %i[index show] do
+          member { post :reserve }
+        end
+        resources :issues, only: %i[index create] do
+          member { post :confirm }
+        end
+        resources :deferrals, only: %i[index create]
+      end
     end
   end
   # Defines the root path route ("/")
