@@ -3,6 +3,7 @@ import { AuthProvider } from "./context/AuthProvider.jsx";
 import ProtectedRoute from "./routes/ProtectedRoute.jsx";
 import DashboardLayout from "./layouts/DashboardLayout.jsx";
 import LoginPage from "./views/auth/LoginPage.jsx";
+import SponsorRegistrationPage from "./views/auth/SponsorRegistrationPage.jsx";
 import HospitalDashboardPage from "./views/hospitalRequester/HospitalDashboardPage.jsx";
 import NewBloodRequestPage from "./views/hospitalRequester/NewBloodRequestPage.jsx";
 import MyRequestsPage from "./views/hospitalRequester/MyRequestsPage.jsx";
@@ -13,6 +14,11 @@ import PrecheckDonationPage from "./views/technician/PrecheckDonationPage.jsx";
 import BloodUnitsPage from "./views/technician/BloodUnitsPage.jsx";
 import IssueUnitsPage from "./views/technician/IssueUnitsPage.jsx";
 import DeferralsPage from "./views/technician/DeferralsPage.jsx";
+import SponsorDashboardPage from "./views/sponsor/SponsorDashboardPage.jsx";
+import OfferSponsorshipPage from "./views/sponsor/OfferSponsorshipPage.jsx";
+import MySponsorshipsPage from "./views/sponsor/MySponsorshipsPage.jsx";
+import UpcomingCampsPage from "./views/sponsor/UpcomingCampsPage.jsx";
+import SponsorProfilePage from "./views/sponsor/SponsorProfilePage.jsx";
 import RoleUnavailablePage from "./views/RoleUnavailablePage.jsx";
 
 function HospitalDashboardRoute() {
@@ -31,6 +37,7 @@ export default function App() {
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/register/sponsor" element={<SponsorRegistrationPage />} />
           <Route path="/unsupported" element={<RoleUnavailablePage />} />
           <Route element={<ProtectedRoute allowedRoles={["hospital_requester"]} />}>
             <Route element={<DashboardLayout />}>
@@ -48,6 +55,15 @@ export default function App() {
               <Route path="/technician/units" element={<BloodUnitsPage />} />
               <Route path="/technician/issues" element={<IssueUnitsPage />} />
               <Route path="/technician/deferrals" element={<DeferralsPage />} />
+            </Route>
+          </Route>
+          <Route element={<ProtectedRoute allowedRoles={["sponsor"]} />}>
+            <Route element={<DashboardLayout />}>
+              <Route path="/sponsor/dashboard" element={<SponsorDashboardPage />} />
+              <Route path="/sponsor/offer" element={<OfferSponsorshipPage />} />
+              <Route path="/sponsor/offers" element={<MySponsorshipsPage />} />
+              <Route path="/sponsor/camps" element={<UpcomingCampsPage />} />
+              <Route path="/sponsor/profile" element={<SponsorProfilePage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/login" replace />} />
