@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import BloodStockCard from "../../components/hospitalRequester/BloodStockCard";
+import { getRequesterProfile } from "../../services/profile.service";
 import { getAssignedBankStock } from "../../services/stock.service";
 import "./BloodStockPage.css";
 
@@ -10,8 +11,10 @@ const COMPONENTS = [
   { value: "platelets", label: "Platelets" },
 ];
 
-export default function BloodStockPage() {
+export default function BloodStockPage({ onRequest }) {
   const [componentType, setComponentType] = useState("red_cells");
+  const [bloodBankId, setBloodBankId] = useState("");
+  const [assignedBanks, setAssignedBanks] = useState([]);
   const [stock, setStock] = useState(null);
   const [state, setState] = useState("loading");
   const [error, setError] = useState("");
@@ -22,8 +25,28 @@ export default function BloodStockPage() {
 
   useEffect(() => {
     let active = true;
+    getRequesterProfile()
+      .then((profile) => {
+        if (!active) return;
+        setAssignedBanks(profile.assignedBanks);
+        setBloodBankId(String(profile.assignedBanks[0]?.id ?? ""));
+      })
+      .catch(() => {
+        if (!active) return;
+        setError("Assigned blood banks could not be loaded.");
+        setState("error");
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
-    getAssignedBankStock(componentType)
+  useEffect(() => {
+    let active = true;
+
+    if (!bloodBankId) return undefined;
+
+    getAssignedBankStock(componentType, bloodBankId)
       .then((data) => {
         if (!active) return;
         setStock(data);
@@ -38,7 +61,7 @@ export default function BloodStockPage() {
     return () => {
       active = false;
     };
-  }, [componentType]);
+  }, [bloodBankId, componentType]);
 
   return (
     <main className="blood-stock-page">
@@ -51,10 +74,12 @@ export default function BloodStockPage() {
         className="blood-stock-controls"
         aria-label="Stock selection and freshness"
       >
-        <div>
+        <label htmlFor="stock-bank">
           <span>Assigned blood bank</span>
-          <strong>{stock?.assignedBank.name ?? "Loading assigned bank…"}</strong>
-        </div>
+          <select id="stock-bank" value={bloodBankId} onChange={(event) => setBloodBankId(event.target.value)}>
+            {assignedBanks.map((bank) => <option key={bank.id} value={bank.id}>{bank.name}</option>)}
+          </select>
+        </label>
 
         <label htmlFor="stock-component">
           <span>Component</span>
@@ -99,6 +124,10 @@ export default function BloodStockPage() {
           </div>
           <span className="blood-stock-panel__synthetic">Synthetic data</span>
         </div>
+
+        <button type="button" className="blood-stock-panel__request" onClick={onRequest}>
+          Request blood
+        </button>
 
         {state === "loading" && (
           <p className="blood-stock-panel__state" role="status">
