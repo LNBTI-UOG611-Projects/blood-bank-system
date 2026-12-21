@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import BloodStockCard from "../../components/hospitalRequester/BloodStockCard";
+import { getRequesterProfile } from "../../services/profile.service";
 import { createRequest } from "../../services/requests.service";
 import { getAssignedBankStock } from "../../services/stock.service";
 import "./NewBloodRequestPage.css";
@@ -23,6 +24,7 @@ const COMPONENTS = [
 ];
 
 const INITIAL_FORM = {
+  bloodBankId: "",
   ward: "",
   referenceCode: "",
   neededBy: "",
@@ -34,18 +36,43 @@ const INITIAL_FORM = {
 };
 
 export default function NewBloodRequestPage({ onCreated }) {
+  const [minimumNeededBy] = useState(() =>
+    new Date(Date.now() + 60_000).toISOString().slice(0, 16),
+  );
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [notice, setNotice] = useState("");
   const [stock, setStock] = useState(null);
+  const [assignedBanks, setAssignedBanks] = useState([]);
   const [stockError, setStockError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const submissionKey = useRef(crypto.randomUUID());
 
   useEffect(() => {
     let active = true;
+    getRequesterProfile()
+      .then((profile) => {
+        if (!active) return;
+        setAssignedBanks(profile.assignedBanks);
+        setForm((current) => ({
+          ...current,
+          bloodBankId: current.bloodBankId || String(profile.assignedBanks[0]?.id ?? ""),
+        }));
+      })
+      .catch(() => {
+        if (active) setStockError("Assigned blood banks could not be loaded.");
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
-    getAssignedBankStock(form.componentType || "red_cells")
+  useEffect(() => {
+    let active = true;
+
+    if (!form.bloodBankId) return undefined;
+
+    getAssignedBankStock(form.componentType || "red_cells", form.bloodBankId)
       .then((data) => {
         if (active) setStock(data);
       })
@@ -56,7 +83,7 @@ export default function NewBloodRequestPage({ onCreated }) {
     return () => {
       active = false;
     };
-  }, [form.componentType]);
+  }, [form.bloodBankId, form.componentType]);
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -86,8 +113,14 @@ export default function NewBloodRequestPage({ onCreated }) {
       nextErrors.ward = "Enter a ward or request purpose.";
     }
 
+    if (!form.bloodBankId) {
+      nextErrors.bloodBankId = "Select an assigned blood bank.";
+    }
+
     if (!form.neededBy) {
       nextErrors.neededBy = "Choose when the blood is needed.";
+    } else if (new Date(form.neededBy) <= new Date()) {
+      nextErrors.neededBy = "Needed-by time must be in the future.";
     }
 
     if (!form.bloodGroup) {
@@ -139,7 +172,7 @@ export default function NewBloodRequestPage({ onCreated }) {
   }
 
   function handleClear() {
-    setForm(INITIAL_FORM);
+    setForm({ ...INITIAL_FORM, bloodBankId: form.bloodBankId });
     setErrors({});
     setNotice("");
     submissionKey.current = crypto.randomUUID();
@@ -164,13 +197,23 @@ export default function NewBloodRequestPage({ onCreated }) {
         >
           <div className="new-request-form__grid">
             <div className="new-request-form__field new-request-form__field--half">
-              <label htmlFor="blood-bank">Assigned blood bank</label>
+              <label htmlFor="blood-bank">Assigned blood bank *</label>
 
-              <input
+              <select
                 id="blood-bank"
-                value="National Blood Centre, Narahenpita"
-                readOnly
-              />
+                name="bloodBankId"
+                value={form.bloodBankId}
+                onChange={handleChange}
+                required
+                aria-invalid={Boolean(errors.bloodBankId)}
+                aria-describedby={errors.bloodBankId ? "blood-bank-error" : undefined}
+              >
+                <option value="">Select assigned blood bank</option>
+                {assignedBanks.map((bank) => (
+                  <option key={bank.id} value={bank.id}>{bank.name}</option>
+                ))}
+              </select>
+              {errors.bloodBankId && <small id="blood-bank-error" className="new-request-form__error">{errors.bloodBankId}</small>}
             </div>
 
             <div className="new-request-form__field new-request-form__field--half">
@@ -217,6 +260,7 @@ export default function NewBloodRequestPage({ onCreated }) {
                 id="needed-by"
                 name="neededBy"
                 type="datetime-local"
+                min={minimumNeededBy}
                 value={form.neededBy}
                 onChange={handleChange}
                 required
