@@ -114,3 +114,32 @@ Authorization: Bearer {{campToken}}
 ### 118. Donor reads registrations (expect 403)
 GET http://localhost:3000/api/v1/camp_manager/registrations?camp_id=1
 Authorization: Bearer {{donorToken}}
+
+### 119. Camps ready for an outcome (expect 200, published and completed camps with collected/deferred)
+GET http://localhost:3000/api/v1/camp_manager/outcomes
+Authorization: Bearer {{campToken}}
+
+### 120. Record the outcome of a PUBLISHED camp (expect 200, status = completed). Needs a published camp id; it completes the camp.
+PATCH http://localhost:3000/api/v1/camp_manager/outcomes/{{outcomeCampId}}
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "attended_count": 120 }
+
+### 121. Complete the same camp again (expect 422, "Only an approved (published) camp can be completed")
+PATCH http://localhost:3000/api/v1/camp_manager/outcomes/{{outcomeCampId}}
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "attended_count": 120 }
+
+### 122. A draft or pending camp (expect 422)
+PATCH http://localhost:3000/api/v1/camp_manager/outcomes/{{campId}}
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "attended_count": 5 }
+
+### 123. Donor reads outcomes (expect 403)
+GET http://localhost:3000/api/v1/camp_manager/outcomes
+Authorization: Bearer {{donorToken}}
