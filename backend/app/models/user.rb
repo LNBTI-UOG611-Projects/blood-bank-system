@@ -15,6 +15,7 @@ class User < ApplicationRecord
   has_secure_password
 
   belongs_to :institution, optional: true
+  has_one :sponsor, dependent: :restrict_with_error
   has_many :requested_blood_requests,
            class_name: "BloodRequest",
            foreign_key: :requested_by,
@@ -44,6 +45,10 @@ class User < ApplicationRecord
 
   def technician?
     role == "technician"
+  end
+
+  def sponsor?
+    role == "sponsor"
   end
 
   def disable!
