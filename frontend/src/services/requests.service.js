@@ -1,4 +1,9 @@
 import { REQUEST_FIXTURES } from "./hospitalRequester.fixtures.js";
+import api from "./api.js";
+
+const USE_FIXTURES =
+  typeof window === "undefined" ||
+  import.meta.env.VITE_USE_FIXTURES === "true";
 
 const COMPONENT_LABELS = {
   whole_blood: "Whole blood",
@@ -27,6 +32,39 @@ function mapRequest(request) {
   };
 }
 
+function mapApiRequest(request) {
+  return mapRequest({
+    id: String(request.id),
+    submittedAt: request.submitted_at,
+    neededBy: request.needed_by,
+    bloodGroup: request.blood_group,
+    componentType: request.component_type,
+    quantityRequested: request.quantity_requested,
+    quantityReserved: request.quantity_reserved,
+    quantityIssued: request.quantity_issued,
+    quantityRemaining: request.quantity_remaining,
+    urgency: request.urgency,
+    status: request.status,
+    ward: request.ward ?? "",
+    referenceCode: request.reference_code ?? "",
+    note: request.note ?? "",
+    rejectionReason: request.rejection_reason,
+    cancellationReason: request.cancellation_reason,
+    history: request.history ?? [
+      { status: request.status, at: request.updated_at ?? request.submitted_at },
+    ],
+  });
+}
+
+function apiError(error) {
+  const mapped = new Error(
+    error.response?.data?.error || "The request could not be completed.",
+  );
+  mapped.status = error.response?.status;
+  mapped.fieldErrors = error.response?.data?.errors;
+  return mapped;
+}
+
 function validationError(fieldErrors) {
   const error = new Error("Check the highlighted fields and try again.");
   error.status = 422;
@@ -43,10 +81,28 @@ function containsIdentifyingText(value) {
 }
 
 export async function listRequests() {
+  if (!USE_FIXTURES) {
+    try {
+      const response = await api.get("/hospital_requester/requests");
+      return response.data.blood_requests.map(mapApiRequest);
+    } catch (error) {
+      throw apiError(error);
+    }
+  }
+
   return requests.map(mapRequest);
 }
 
 export async function getRequest(id) {
+  if (!USE_FIXTURES) {
+    try {
+      const response = await api.get(`/hospital_requester/requests/${id}`);
+      return mapApiRequest(response.data.blood_request);
+    } catch (error) {
+      throw apiError(error);
+    }
+  }
+
   const request = requests.find((item) => item.id === String(id));
   if (!request) {
     const error = new Error("Request was not found.");
@@ -58,6 +114,30 @@ export async function getRequest(id) {
 }
 
 export async function createRequest(payload, { idempotencyKey } = {}) {
+  if (!USE_FIXTURES) {
+    try {
+      const response = await api.post(
+        "/hospital_requester/requests",
+        {
+          blood_request: {
+            ward: payload.ward,
+            reference_code: payload.referenceCode,
+            needed_by: payload.neededBy,
+            blood_group: payload.bloodGroup,
+            component_type: payload.componentType,
+            quantity_requested: Number(payload.quantityRequested),
+            urgency: payload.urgency,
+            note: payload.note,
+          },
+        },
+        { headers: { "Idempotency-Key": idempotencyKey } },
+      );
+      return mapApiRequest(response.data.blood_request);
+    } catch (error) {
+      throw apiError(error);
+    }
+  }
+
   if (idempotencyKey && submissions.has(idempotencyKey)) {
     return mapRequest(submissions.get(idempotencyKey));
   }
@@ -116,7 +196,19 @@ export async function createRequest(payload, { idempotencyKey } = {}) {
   return mapRequest(request);
 }
 
-export async function cancelRequest(id) {
+export async function cancelRequest(id, reason = "") {
+  if (!USE_FIXTURES) {
+    try {
+      const response = await api.post(
+        `/hospital_requester/requests/${id}/cancel`,
+        { reason },
+      );
+      return mapApiRequest(response.data.blood_request);
+    } catch (error) {
+      throw apiError(error);
+    }
+  }
+
   const index = requests.findIndex((item) => item.id === String(id));
   if (index < 0) return getRequest(id);
 
