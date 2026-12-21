@@ -2,7 +2,7 @@ import { useState } from "react";
 import FormField from "../../components/FormField";
 import useLoader from "../../controllers/useLoader";
 import useToast from "../../controllers/useToast";
-import { listOutcomeCamps, saveOutcome } from "../../services/camp.service";
+import { apiError, listOutcomeCamps, saveOutcome } from "../../services/camp.service";
 import "./camp-manager.css";
 
 const showDate = (value) => (value ? value.slice(0, 10) : "—");
@@ -32,7 +32,7 @@ export default function CampOutcomesPage() {
       setAttended("");
       setReload((n) => n + 1);
     } catch (err) {
-      toast.error("Could not save", err.message);
+      toast.error("Could not save", apiError(err).message);
     } finally {
       setBusy(false);
     }
@@ -64,8 +64,9 @@ export default function CampOutcomesPage() {
 
       <section className="camp-card">
         <h3>Past camps</h3>
+        {camps.error && !camps.data && <p className="camp-empty">{apiError(camps.error).message}</p>}
         {camps.loading && !camps.data && <p className="camp-empty">Loading…</p>}
-        {!camps.loading && !done.length && <p className="camp-empty">No completed camps yet.</p>}
+        {!camps.loading && camps.data && !done.length && <p className="camp-empty">No completed camps yet.</p>}
         {done.length > 0 && (
           <table className="camp-table">
             <thead>

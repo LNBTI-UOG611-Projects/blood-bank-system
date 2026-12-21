@@ -1,12 +1,12 @@
 // Camp manager API calls (FR-08, FR-09, FR-10).
-// Plan camp and Registrations use the REAL API. Sponsors and Outcomes below are still MOCK.
+// Plan camp, Registrations and Outcomes use the REAL API. Sponsors below is still MOCK.
 // Synthetic data only. No money fields (AC-07).
 import api from "./api";
 import { apiError } from "./admin.service";
 
 export { apiError };
 
-// Used by the mock sections below
+// Used by the mock sponsors section below
 const wait = (value) => new Promise((resolve) => setTimeout(() => resolve(value), 150));
 
 /** Quick checks before calling the server (the server checks again). { field: "message" } */
@@ -122,27 +122,21 @@ export async function decideSponsorship(id, decision) {
   return wait({ ...offer });
 }
 
-// ---------- Camp outcomes (FR-09 outcome) ----------
-// MOCK. blood_camps.attended_count + status 'completed'. Collected/deferred would come from donations.
-const mockOutcomeCamps = [
-  { id: 201, name: "Gampaha Sports Complex camp", startsAt: "2026-10-18T08:00", status: "published",
-    attendedCount: null, collected: 190, deferred: 24 },
-  { id: 202, name: "Moratuwa Town Hall camp", startsAt: "2026-09-20T08:30", status: "completed",
-    attendedCount: 160, collected: 142, deferred: 18 },
-];
-
-export async function listOutcomeCamps() {
-  return wait(mockOutcomeCamps.map((c) => ({ ...c })));
+// ---------- Camp outcomes (FR-09): REAL API ----------
+function toOutcome(c) {
+  return { ...toCamp(c), collected: c.collected, deferred: c.deferred };
 }
 
-/** Save attended_count and complete a published camp. */
+/** GET /camp_manager/outcomes: published and completed camps of this blood bank. */
+export async function listOutcomeCamps() {
+  const { data } = await api.get("/camp_manager/outcomes");
+  return data.camps.map(toOutcome);
+}
+
+/** PATCH /camp_manager/outcomes/:id: save attended_count and complete the camp. */
 export async function saveOutcome(campId, attendedCount) {
-  const camp = mockOutcomeCamps.find((c) => c.id === Number(campId));
-  if (!camp) throw new Error("Camp not found.");
-  if (camp.status !== "published") throw new Error("Only an approved (published) camp can be completed.");
-  const n = Number(attendedCount);
-  if (attendedCount === "" || !Number.isInteger(n) || n < 0) throw new Error("Attended count must be 0 or more.");
-  camp.attendedCount = n;
-  camp.status = "completed";
-  return wait({ ...camp });
+  const { data } = await api.patch(`/camp_manager/outcomes/${campId}`, {
+    attended_count: attendedCount === "" ? null : Number(attendedCount),
+  });
+  return toOutcome(data.camp);
 }
