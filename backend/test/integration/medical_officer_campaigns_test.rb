@@ -195,4 +195,17 @@ class MedicalOfficerCampaignsTest < ActionDispatch::IntegrationTest
     post "#{BASE}/#{other.id}/deliver", headers: @headers
     assert_response :not_found
   end
+
+  test "the dashboard counts this month's call-ups and replies (cancelled ones are left out)" do
+    good = candidate("Good line")
+    create_campaign([good])
+    c = campaign
+    post "#{BASE}/#{c.id}/deliver", headers: @headers
+    post "#{BASE}/#{c.id}/reply", params: { log_id: c.sms_logs.first.id, response: "declined" }, headers: @headers, as: :json
+    create_campaign([candidate("Another")])
+    post "#{BASE}/#{campaign.id}/cancel", params: { reason: "Not needed" }, headers: @headers, as: :json
+
+    get "/api/v1/medical_officer/dashboard", headers: @headers
+    assert_equal({ "campaigns" => 1, "replied" => 1 }, json["callups_this_month"])
+  end
 end

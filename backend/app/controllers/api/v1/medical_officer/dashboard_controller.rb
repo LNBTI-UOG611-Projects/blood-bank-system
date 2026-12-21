@@ -44,17 +44,10 @@ module Api
         end
 
         # Call-up campaigns of this bank started this month (Sri Lanka time), and how many donors replied.
-        # Plain SQL until the call-up feature adds the SmsCampaign / SmsLog models (MO-17).
         def callups_this_month
-          month = Time.current.all_month
-          sql = BloodCamp.sanitize_sql_array([<<~SQL, bank.id, month.begin, month.end])
-            SELECT COUNT(DISTINCT c.id), COUNT(l.id) FILTER (WHERE l.response IS NOT NULL)
-            FROM sms_campaigns c LEFT JOIN sms_logs l ON l.sms_campaign_id = c.id
-            WHERE c.blood_bank_id = ? AND c.campaign_type = 'call_up' AND c.status <> 'cancelled'
-              AND c.created_at BETWEEN ? AND ?
-          SQL
-          campaigns, replied = BloodCamp.connection.select_rows(sql).first
-          { campaigns: campaigns.to_i, replied: replied.to_i }
+          campaigns = SmsCampaign.call_ups.for_bank(bank.id).where.not(status: "cancelled")
+                                 .where(created_at: Time.current.all_month)
+          { campaigns: campaigns.count, replied: SmsLog.where(sms_campaign: campaigns).where.not(response: nil).count }
         end
 
         def camp_summary(camp)
