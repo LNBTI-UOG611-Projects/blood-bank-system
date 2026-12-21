@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import FormField from "../../components/FormField";
 import Pagination from "../../components/Pagination";
 import { BloodGroupChip, Card, EmptyState, PageHeader, SkeletonRows } from "../../components/ui";
@@ -9,6 +9,14 @@ import { listCandidates } from "../../services/medicalOfficer.service";
 import { BLOOD_GROUPS, CANDIDATE_EXCLUSIONS } from "../../utils/schema";
 import { campDate } from "./format";
 import "./medical-officer.css";
+
+// Same filters on the call-up page, where the officer ticks the recipients and writes the SMS
+function callUpLink({ bloodGroup, district, lastBefore }) {
+  const q = new URLSearchParams({ group: bloodGroup });
+  if (district) q.set("district", district);
+  if (lastBefore) q.set("last_before", lastBefore);
+  return `/dashboard/medical-officer/call-up-campaigns?${q}`;
+}
 
 /** Why other donors in the same group and district are not listed (FR-37, AC-18). Reasons can overlap. */
 function ExcludedSummary({ excluded }) {
@@ -73,10 +81,14 @@ export default function EligibleDonorsPage() {
 
       {!noRuleSet && (
         <Card title="Results" action={
-          <button type="button" className="btn btn--primary btn--sm" disabled
-            title="Call-up campaigns come in the next step (Part D)">
-            Start SMS call-up
-          </button>
+          filters.bloodGroup && rows.length ? (
+            <Link className="btn btn--primary btn--sm" to={callUpLink(filters)}>Start SMS call-up</Link>
+          ) : (
+            <button type="button" className="btn btn--primary btn--sm" disabled
+              title={filters.bloodGroup ? "No candidates to call up" : "Choose a blood group first: one call-up is for one group"}>
+              Start SMS call-up
+            </button>
+          )
         }>
           <p className="muted candidate-count">
             {data ? `${data.meta.total} ${data.meta.total === 1 ? "candidate" : "candidates"} to review` : "Loading…"}
