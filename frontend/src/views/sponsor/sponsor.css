@@ -121,9 +121,23 @@
 .sponsor-field textarea:focus { outline: 3px solid rgb(185 28 28 / 18%); border-color: #b91c1c; }
 .sponsor-form__actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem; }
 
+.sponsor-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 1rem; padding: 0.3rem; background: #e9edf2; border-radius: 10px; }
+.sponsor-tabs button { padding: 0.55rem 0.85rem; color: #667085; background: transparent; border: 0; border-radius: 7px; font: inherit; font-weight: 700; text-transform: capitalize; cursor: pointer; }
+.sponsor-tabs button.active { color: #20242a; background: #fff; }
+.sponsor-offers-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
+.sponsor-offers-layout:has(.sponsor-offer-detail) { grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.7fr); }
+.sponsor-offer-detail h3 { margin: 1.2rem 0 0.45rem; }
+.sponsor-offer-detail > p { color: #475569; }
+.sponsor-offer-actions { display: grid; gap: 0.75rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; }
+.sponsor-history { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+.sponsor-history li { display: grid; gap: 0.15rem; padding-left: 0.8rem; border-left: 3px solid #b91c1c; text-transform: capitalize; }
+.sponsor-history span,
+.sponsor-history small { color: #667085; font-size: 0.78rem; }
+
 @media (max-width: 1000px) {
   .sponsor-dashboard-grid { grid-template-columns: 1fr; }
   .sponsor-camp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sponsor-offers-layout:has(.sponsor-offer-detail) { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {
