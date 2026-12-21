@@ -92,6 +92,26 @@ second_technician = seed_user(
   institution: colombo_bank,
   password: seed_password
 )
+camp_manager = seed_user(
+  email: "camp.manager@bbms.test",
+  name: "Synthetic Colombo Camp Manager",
+  role: "camp_manager",
+  institution: colombo_bank,
+  password: seed_password
+)
+medical_officer = seed_user(
+  email: "medical.officer@bbms.test",
+  name: "Synthetic Colombo Medical Officer",
+  role: "medical_officer",
+  institution: colombo_bank,
+  password: seed_password
+)
+sponsor_user = seed_user(
+  email: "sponsor@bbms.test",
+  name: "Synthetic Community Sponsor Account",
+  role: "sponsor",
+  password: seed_password
+)
 seed_user(
   email: "kandy.technician@bbms.test",
   name: "Synthetic Kandy Technician",
@@ -99,6 +119,16 @@ seed_user(
   institution: kandy_bank,
   password: seed_password
 )
+
+sponsor = Sponsor.find_or_initialize_by(user: sponsor_user)
+sponsor.assign_attributes(
+  sponsor_type: "organisation",
+  organisation_name: "Synthetic Community Foods",
+  contact_person: "Synthetic Sponsor Contact",
+  phone: "0000003000",
+  active: true
+)
+sponsor.save!
 
 rule_set = RuleSet.find_or_initialize_by(version: 1)
 rule_set.assign_attributes(
@@ -167,6 +197,81 @@ BloodTypes::GROUPS.each_with_index do |blood_group, index|
     )
     screening.save!
   end
+end
+
+[
+  {
+    name: "Synthetic Colombo Community Camp",
+    venue: "Synthetic Town Hall",
+    district: "Colombo",
+    starts_at: "2027-01-15 08:30",
+    ends_at: "2027-01-15 15:30",
+    expected_donors: 150,
+    capacity: 180
+  },
+  {
+    name: "Synthetic University Donation Camp",
+    venue: "Synthetic University Hall",
+    district: "Colombo",
+    starts_at: "2027-02-05 09:00",
+    ends_at: "2027-02-05 16:00",
+    expected_donors: 120,
+    capacity: 150
+  },
+  {
+    name: "Synthetic Gampaha Community Camp",
+    venue: "Synthetic Sports Complex",
+    district: "Gampaha",
+    starts_at: "2027-02-20 08:00",
+    ends_at: "2027-02-20 14:00",
+    expected_donors: 200,
+    capacity: 220
+  }
+].each do |attributes|
+  camp = BloodCamp.find_or_initialize_by(name: attributes.fetch(:name), blood_bank: colombo_bank)
+  camp.assign_attributes(
+    attributes.merge(
+      manager: camp_manager,
+      approver: medical_officer,
+      approved_at: Time.zone.parse("2026-12-20 10:00"),
+      organiser_name: "Synthetic Community Organiser",
+      organiser_phone: "0000004000",
+      status: "published"
+    )
+  )
+  camp.save!
+end
+
+community_camp = BloodCamp.find_by!(name: "Synthetic Colombo Community Camp")
+university_camp = BloodCamp.find_by!(name: "Synthetic University Donation Camp")
+
+[
+  {
+    camp: community_camp,
+    support_type: "refreshments",
+    description: "Synthetic sealed refreshments for camp volunteers",
+    quantity_detail: "150 sealed drink packs",
+    delivery_date: Date.new(2027, 1, 15),
+    status: "proposed"
+  },
+  {
+    camp: university_camp,
+    support_type: "publicity",
+    description: "Synthetic poster printing and community publicity support",
+    quantity_detail: "100 synthetic posters",
+    delivery_date: Date.new(2027, 2, 1),
+    status: "accepted",
+    decider: camp_manager,
+    decided_at: Time.zone.parse("2026-12-20 11:00")
+  }
+].each do |attributes|
+  offer = CampSponsorship.find_or_initialize_by(
+    sponsor: sponsor,
+    camp: attributes.fetch(:camp),
+    support_type: attributes.fetch(:support_type)
+  )
+  offer.assign_attributes(attributes)
+  offer.save!
 end
 
 # Extra exact-match candidates make both seeded requests demonstrable.
@@ -257,4 +362,5 @@ puts "  Users: #{User.count}"
 puts "  Blood requests: #{BloodRequest.count}"
 puts "  Available blood units: #{BloodUnit.available.count}"
 puts "  Requester login: requester@bbms.test"
+puts "  Sponsor login: sponsor@bbms.test"
 puts "  Password: set by SEED_PASSWORD (default is documented development-only value)"
