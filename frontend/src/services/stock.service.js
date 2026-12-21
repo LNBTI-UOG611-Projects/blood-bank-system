@@ -10,15 +10,15 @@ const USE_FIXTURES =
 
 const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
-export async function getAssignedBankStock(componentType = "red_cells") {
+export async function getAssignedBankStock(componentType = "red_cells", bloodBankId) {
   if (!USE_FIXTURES) {
     const response = await api.get("/hospital_requester/stock", {
-      params: { component_type: componentType },
+      params: { component_type: componentType, blood_bank_id: bloodBankId },
     });
     return {
       assignedBank: response.data.assigned_bank,
       componentType: response.data.component_type,
-      updatedAt: response.data.updated_at,
+      updatedAt: response.data.updated_at ?? new Date().toISOString(),
       counts: response.data.counts.map((item) => ({
         bloodGroup: item.blood_group,
         availableUnits: item.available_units,

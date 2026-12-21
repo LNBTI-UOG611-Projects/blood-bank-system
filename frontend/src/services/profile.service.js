@@ -8,16 +8,21 @@ const USE_FIXTURES =
 export async function getRequesterProfile() {
   if (!USE_FIXTURES) {
     const response = await api.get("/hospital_requester/profile");
-    const { requester, hospital, assigned_bank: assignedBank } = response.data;
+    const {
+      requester,
+      hospital,
+      assigned_bank: assignedBank,
+      assigned_banks: assignedBanks = assignedBank ? [assignedBank] : [],
+    } = response.data;
     return {
       hospital: {
         id: hospital.id,
         name: hospital.name,
         district: hospital.district,
         phone: hospital.phone,
-        address: "Not recorded",
       },
       assignedBank,
+      assignedBanks,
       requester: {
         name: requester.full_name,
         email: requester.email,
@@ -27,5 +32,8 @@ export async function getRequesterProfile() {
     };
   }
 
-  return structuredClone(PROFILE_FIXTURE);
+  return {
+    ...structuredClone(PROFILE_FIXTURE),
+    assignedBanks: [structuredClone(PROFILE_FIXTURE.assignedBank)],
+  };
 }

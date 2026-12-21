@@ -32,7 +32,16 @@ function mapRequest(request) {
   };
 }
 
-function mapApiRequest(request) {
+const API_FIELD_NAMES = {
+  blood_bank_id: "bloodBankId",
+  reference_code: "referenceCode",
+  needed_by: "neededBy",
+  blood_group: "bloodGroup",
+  component_type: "componentType",
+  quantity_requested: "quantityRequested",
+};
+
+export function mapApiRequest(request) {
   return mapRequest({
     id: String(request.id),
     submittedAt: request.submitted_at,
@@ -50,10 +59,20 @@ function mapApiRequest(request) {
     note: request.note ?? "",
     rejectionReason: request.rejection_reason,
     cancellationReason: request.cancellation_reason,
+    updatedAt: request.updated_at,
     history: request.history ?? [
       { status: request.status, at: request.updated_at ?? request.submitted_at },
     ],
   });
+}
+
+export function mapApiErrors(errors = {}) {
+  return Object.fromEntries(
+    Object.entries(errors).map(([field, messages]) => [
+      API_FIELD_NAMES[field] ?? field,
+      Array.isArray(messages) ? messages.join(", ") : String(messages),
+    ]),
+  );
 }
 
 function apiError(error) {
@@ -61,7 +80,7 @@ function apiError(error) {
     error.response?.data?.error || "The request could not be completed.",
   );
   mapped.status = error.response?.status;
-  mapped.fieldErrors = error.response?.data?.errors;
+  mapped.fieldErrors = mapApiErrors(error.response?.data?.errors);
   return mapped;
 }
 
@@ -120,6 +139,7 @@ export async function createRequest(payload, { idempotencyKey } = {}) {
         "/hospital_requester/requests",
         {
           blood_request: {
+            blood_bank_id: payload.bloodBankId,
             ward: payload.ward,
             reference_code: payload.referenceCode,
             needed_by: payload.neededBy,
@@ -146,7 +166,11 @@ export async function createRequest(payload, { idempotencyKey } = {}) {
   const quantity = Number(payload.quantityRequested);
 
   if (!payload.ward?.trim()) fieldErrors.ward = "Enter a ward or request purpose.";
+  if (!payload.bloodBankId) fieldErrors.bloodBankId = "Select an assigned blood bank.";
   if (!payload.neededBy) fieldErrors.neededBy = "Choose when the blood is needed.";
+  else if (new Date(payload.neededBy) <= new Date()) {
+    fieldErrors.neededBy = "Needed-by time must be in the future.";
+  }
   if (!payload.bloodGroup) fieldErrors.bloodGroup = "Select a blood group.";
   if (!COMPONENT_LABELS[payload.componentType]) {
     fieldErrors.componentType = "Select a component.";
@@ -213,10 +237,12 @@ export async function cancelRequest(id, reason = "") {
   if (index < 0) return getRequest(id);
 
   const current = requests[index];
+  if (!reason.trim()) {
+    throw validationError({ cancellationReason: "Enter a cancellation reason." });
+  }
   if (
     TERMINAL_STATUSES.has(current.status) ||
-    current.status === "cancellation_requested" ||
-    current.quantityIssued > 0
+    current.status === "cancellation_requested"
   ) {
     const error = new Error("This request can no longer be cancelled.");
     error.status = 409;
@@ -231,6 +257,7 @@ export async function cancelRequest(id, reason = "") {
   const updated = {
     ...current,
     status,
+    cancellationReason: reason.trim(),
     history: [...current.history, { status, at: new Date().toISOString() }],
   };
 
