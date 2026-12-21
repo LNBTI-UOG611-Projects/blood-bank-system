@@ -1,6 +1,6 @@
 # Blood Bank and Donor Management System — Progress Tracker
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 Working branch: `dev/migara`
 
 Update this file only after work has been implemented and verified. A checked item means evidence exists in the repository; it does not mean the whole feature is complete.
@@ -91,13 +91,43 @@ Update this file only after work has been implemented and verified. A checked it
 - [x] Terminal discard workflow with required reason and auditing.
 - [x] Technician authorization, bank scoping, privacy and operational integration tests.
 
+## Sponsor — Frontend
+
+- [x] Sponsor self-registration for person and organisation profiles.
+- [x] Sponsor dashboard with own scoped offer counts and upcoming supported camps.
+- [x] Published upcoming-camps browser with district filtering and offer action.
+- [x] Non-payment sponsorship form using approved support types, quantity/delivery detail, and delivery date.
+- [x] My Sponsorships list with canonical status filters and own-offer isolation.
+- [x] Proposed-offer edit and withdrawal interactions.
+- [x] Offer detail and auditable status-history display.
+- [x] Own Sponsor profile view/update without unsupported address or payment fields.
+- [x] Shared protected routes, Axios client, authentication context, and sidebar navigation integration.
+- [x] Wireframe conflicts corrected: no financial value, draft offer, donor-reach total, unsupported address, or obsolete status labels.
+- [x] Frontend lint and production build pass.
+- [ ] Final visual verification in Safari at desktop, tablet, and mobile widths.
+
+## Sponsor — Rails Backend
+
+- [x] `Sponsor` and `CampSponsorship` domain models use the approved shared schema without a new migration.
+- [x] Audited Sponsor self-registration and own-profile update APIs.
+- [x] Server-side Sponsor role and active-profile authorization.
+- [x] Published-camp-only catalogue; Draft/Pending/Completed/Cancelled camps are not exposed.
+- [x] Own-offer list/detail scope blocks cross-Sponsor direct-ID access.
+- [x] Audited create/update/withdraw services with same-transaction audit writes.
+- [x] Sponsor edit/withdraw restricted to Proposed offers; terminal and accepted records are protected.
+- [x] No payment amount/value fields are permitted, stored, or returned.
+- [x] Sponsor dashboard derives totals only from the authenticated Sponsor's records.
+- [x] Synthetic Sponsor account, three Published camps, and demonstration offers seeded in personal Supabase.
+- [x] Sponsor integration tests pass (`11 runs, 61 assertions`).
+
 ## Integration, Review and Deployment
 
-- [ ] Hospital Requester frontend connected to Rails and personal Supabase development database.
-- [ ] Technician frontend connected to Rails and personal Supabase development database.
+- [x] Hospital Requester frontend connected to Rails and personal Supabase development database.
+- [x] Technician frontend connected to Rails and personal Supabase development database.
+- [x] Sponsor frontend connected to Rails and personal Supabase development database.
 - [ ] Cross-role flow verified: hospital request → technician processing → requester status update.
 - [x] Two-bank/two-hospital isolation and key safety restrictions verified in integration tests.
-- [x] Current `dev/migara` frontend lint/tests/build and Rails tests/style/loading checks pass.
+- [x] Current `dev/migara` frontend lint/build, complete Rails tests, targeted role style, and Rails loading checks pass. Full RuboCop still reports pre-existing formatting warnings in approved migration files, which were intentionally not edited.
 - [ ] Code review findings resolved.
 - [ ] Team leader review and merge completed.
 - [ ] Deployment configuration completed without committing secrets.
