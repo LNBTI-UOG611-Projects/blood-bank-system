@@ -85,12 +85,32 @@
 .sponsor-alert--error { color: #991b1b; background: #fee2e2; }
 .sponsor-alert--success { color: #166534; background: #dcfce7; }
 
+.sponsor-filter { display: grid; gap: 0.35rem; color: #475569; font-size: 0.82rem; font-weight: 700; }
+.sponsor-filter select { min-width: 190px; min-height: 42px; padding: 0.55rem; color: #20242a; background: #fff; border: 1px solid #cfd5dc; border-radius: 8px; }
+.sponsor-info-banner { display: grid; gap: 0.2rem; margin-bottom: 1.25rem; padding: 1rem 1.25rem; color: #065f46; background: #dff5f1; border-radius: 12px; }
+.sponsor-info-banner span { color: #475569; }
+.sponsor-camp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.sponsor-camp-card { display: flex; gap: 1rem; }
+.sponsor-camp-card__date { width: 74px; height: 78px; flex: 0 0 74px; display: grid; place-content: center; text-align: center; color: #fff; background: #b91c1c; border-radius: 12px; }
+.sponsor-camp-card__date strong { font-size: 1.7rem; line-height: 1; }
+.sponsor-camp-card__date span { margin-top: 0.2rem; font-size: 0.75rem; text-transform: uppercase; }
+.sponsor-camp-card__body { min-width: 0; flex: 1; }
+.sponsor-camp-card__body h2 { margin-bottom: 0.3rem; }
+.sponsor-camp-card__body > p { margin: 0; color: #667085; }
+.sponsor-camp-card__body .sponsor-button { width: 100%; margin-top: 1rem; }
+.sponsor-details { display: grid; gap: 0.5rem; margin: 1rem 0 0; }
+.sponsor-details div { display: grid; grid-template-columns: 120px 1fr; gap: 0.5rem; }
+.sponsor-details dt { color: #667085; }
+.sponsor-details dd { margin: 0; }
+
 @media (max-width: 1000px) {
   .sponsor-dashboard-grid { grid-template-columns: 1fr; }
+  .sponsor-camp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
   .sponsor-page { padding: 1rem; }
   .sponsor-stats { grid-template-columns: 1fr; }
   .sponsor-page__header { align-items: start; flex-direction: column; }
+  .sponsor-camp-grid { grid-template-columns: 1fr; }
 }
