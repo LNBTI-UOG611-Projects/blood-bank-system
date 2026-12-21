@@ -65,8 +65,10 @@ export default function HospitalProfilePage() {
             <ProfileField label="Hospital name" value={profile.hospital.name} />
             <ProfileField label="District" value={profile.hospital.district} />
             <ProfileField label="Phone" value={profile.hospital.phone} />
-            <ProfileField label="Address" value={profile.hospital.address} />
-            <ProfileField label="Assigned blood bank" value={profile.assignedBank.name} />
+            <ProfileField
+              label="Assigned blood banks"
+              value={profile.assignedBanks.map((bank) => bank.name).join(", ") || "None assigned"}
+            />
           </dl>
         </section>
 
