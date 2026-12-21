@@ -43,6 +43,9 @@ Rails.application.routes.draw do
       namespace :sponsor do
         resource :profile, only: %i[show update], controller: "profile"
         resources :camps, only: %i[index show]
+        resources :offers, only: %i[index show create update] do
+          member { post :withdraw }
+        end
       end
     end
   end

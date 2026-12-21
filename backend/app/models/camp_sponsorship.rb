@@ -23,8 +23,8 @@ class CampSponsorship < ApplicationRecord
     TERMINAL_STATUSES.include?(status)
   end
 
-  def as_sponsor_json
-    {
+  def as_sponsor_json(include_history: false)
+    result = {
       id: id,
       support_type: support_type,
       description: description,
@@ -36,9 +36,26 @@ class CampSponsorship < ApplicationRecord
       updated_at: updated_at,
       camp: camp.as_sponsor_json
     }
+    return result unless include_history
+
+    result.merge(status_history: status_history_json)
   end
 
   private
+
+  def status_history_json
+    AuditEvent.where(entity_type: self.class.name, entity_id: id)
+              .order(:created_at, :id)
+              .map do |event|
+      {
+        action: event.action,
+        outcome: event.outcome,
+        status: event.details["status"],
+        reason: event.reason,
+        occurred_at: event.created_at
+      }
+    end
+  end
 
   def camp_is_published_on_create
     return if camp&.status == "published"
