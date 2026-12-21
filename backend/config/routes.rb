@@ -9,6 +9,7 @@ Rails.application.routes.draw do
       get "health", to: "health#show"
 
       post "auth/login", to: "sessions#create"
+      post "auth/register/sponsor", to: "sponsor/registrations#create"
       delete "auth/logout", to: "sessions#destroy"
       get "auth/me", to: "sessions#show"
 
@@ -37,6 +38,10 @@ Rails.application.routes.draw do
           member { post :confirm }
         end
         resources :deferrals, only: %i[index create]
+      end
+
+      namespace :sponsor do
+        resource :profile, only: %i[show update], controller: "profile"
       end
     end
   end
