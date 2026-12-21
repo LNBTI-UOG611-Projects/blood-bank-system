@@ -41,6 +41,7 @@ Rails.application.routes.draw do
       end
 
       namespace :sponsor do
+        get "dashboard", to: "dashboard#show"
         resource :profile, only: %i[show update], controller: "profile"
         resources :camps, only: %i[index show]
         resources :offers, only: %i[index show create update] do
