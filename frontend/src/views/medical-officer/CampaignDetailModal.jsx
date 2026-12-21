@@ -95,21 +95,23 @@ export default function CampaignDetailModal({ campaignId, onClose, onChanged }) 
               <th scope="col">Donor</th>
               <th scope="col">Phone</th>
               <th scope="col">Status</th>
-              <th scope="col" className="num">Attempts</th>
-              <th scope="col">Last attempt</th>
               <th scope="col">Reply</th>
             </tr>
           </thead>
           <tbody>
-            {result.loading && !data && <SkeletonRows rows={4} cols={6} />}
+            {result.loading && !data && <SkeletonRows rows={4} cols={4} />}
             {data?.recipients.map((r) => (
               <tr key={r.id}>
-                <td>{r.fullName}<span className="muted">{r.donorCode}</span></td>
+                <td style={{ whiteSpace: "nowrap" }}>{r.fullName}<span className="muted">{r.donorCode}</span></td>
                 <td style={{ whiteSpace: "nowrap" }}>{r.phoneMasked}</td>
-                <td><StatusBadge kind="sms" value={r.status} /></td>
-                <td className="num">{r.attempts}</td>
-                <td style={{ whiteSpace: "nowrap" }}>{r.lastAttemptAt ? formatDateTime(r.lastAttemptAt) : "—"}</td>
                 <td>
+                  <StatusBadge kind="sms" value={r.status} />
+                  <span className="muted attempts">
+                    {r.attempts} {r.attempts === 1 ? "attempt" : "attempts"}
+                    {r.lastAttemptAt && ` · ${formatDateTime(r.lastAttemptAt)}`}
+                  </span>
+                </td>
+                <td className="reply-cell">
                   {r.response && <StatusBadge kind="response" value={r.response} />}
                   {["delivered", "replied"].includes(r.status) && (
                     <span className="reply-buttons">

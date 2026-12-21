@@ -87,8 +87,9 @@
 }
 .sms-bubble--spaced { margin-bottom: var(--space-3); }
 @media (max-width: 1100px) {
-  .officer-row--callup { grid-template-columns: 1fr; }
+  .officer-row--callup { grid-template-columns: minmax(0, 1fr); } /* minmax: the wide table scrolls inside its card */
 }
+@media (max-width: 560px) { .callup-filters { grid-template-columns: 1fr; } }
 
 /* Past call-ups + campaign detail window */
 .past-callups { margin-top: var(--space-5, 1.25rem); }
@@ -100,3 +101,7 @@
 .reply-buttons { display: inline-flex; gap: 4px; margin-left: 4px; }
 .past-callups .row-actions { white-space: nowrap; text-align: right; }
 .past-callups .row-actions .btn + .btn { margin-left: 4px; }
+.attempts { font-size: 0.78rem; }
+.reply-cell { white-space: nowrap; }
+/* visually-hidden labels are position:absolute: keep them inside the scrolling table, not the page */
+.officer-row--callup .table-wrap, .past-callups .table-wrap { position: relative; }
