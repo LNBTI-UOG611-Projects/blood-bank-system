@@ -19,11 +19,11 @@ context:
 
 **Problem:** The repository has only a health-check UI/API, so a Hospital Requester cannot submit or track blood requests, see assigned-bank aggregate stock, or view their account context. The supplied wireframes also conflict with approved terminology, privacy boundaries, and the shared database contract.
 
-**Approach:** Build the five Hospital Requester screens in React and the matching Rails `/api/v1` resources, preserving the wireframes' visual direction while correcting their unsafe or obsolete details. Work in two safe stages: implement the UI/API contract now, then connect and verify persistence only after the team leader's approved authentication and shared-schema migrations are merged from `main`.
+**Approach:** Build the five Hospital Requester screens in React and the matching Rails `/api/v1` resources, preserving the wireframes' visual direction while correcting their unsafe or obsolete details. Use the team leader's approved shared migration unchanged on `dev/migara`, apply it to the developer's personal Supabase database, and implement and verify the Hospital Requester backend on this branch before later team-database integration.
 
 ## Boundaries & Constraints
 
-**Always:** Use the PDF's exact `blood_requests`, `hospital_bank_links`, `blood_units`, institutions, and users column/value names. Scope every response to `current_user.institution_id`; expose only assigned-bank aggregate stock and the requester's hospital requests. Use `high`/`standard`, positive integer quantities, optional non-identifying `reference_code`, all 11 approved request states, remaining quantity, freshness times, accessible labels, responsive layouts, synthetic data, and Rails-side authorization/auditing. Reuse the team's shared authentication, router, `DashboardLayout`, design tokens, global styles, providers, and API client after they are merged to `main`; keep role-owned code in predictable `views/hospitalRequester`, `components/hospitalRequester`, and `services` paths. Teach the React → Rails → PostgreSQL data flow as each layer is implemented.
+**Always:** Use the PDF's exact `blood_requests`, `hospital_bank_links`, `blood_units`, institutions, and users column/value names and use the approved shared migration without editing it. Scope every response to `current_user.institution_id`; expose only assigned-bank aggregate stock and the requester's hospital requests. Use `high`/`standard`, positive integer quantities, optional non-identifying `reference_code`, all 11 approved request states, remaining quantity, freshness times, accessible labels, responsive layouts, synthetic data, and Rails-side authorization/auditing. Reuse the team's compatible authentication conventions and later integrate its shared router, `DashboardLayout`, design tokens, global styles, providers, and API client; keep role-owned code in predictable `views/hospitalRequester`, `components/hospitalRequester`, and `services` paths. Teach the React → Rails → PostgreSQL data flow as each layer is implemented.
 
 **Never:** Create or edit database migrations; use Supabase Auth/SDK/Data API; place credentials in Git; duplicate or replace shared routing, layout, authentication, provider, theme, token, or global-style infrastructure inside role-specific files; expose patient/donor identity, unit codes/IDs, screening details, other hospitals' requests, or unassigned-bank stock; imply compatibility or clinical decisions; let a requester reserve/issue/override priority; make hospital master data editable; invent notifications or clinical policy; implement the deferred Technician role in this spec.
 
@@ -46,7 +46,7 @@ context:
 - `frontend/src/components/hospitalRequester/` -- reusable UI that belongs specifically to the Hospital Requester role.
 - `frontend/src/services/requests.service.js`, `stock.service.js`, `profile.service.js` -- isolate API calls and response mapping from views.
 - `backend/config/routes.rb`, `backend/app/controllers/api/v1/` -- add requester-scoped REST endpoints following existing JSON/status conventions.
-- `backend/app/models/` and `backend/app/services/` -- add associations, validation, aggregate stock query, request creation/cancellation, and audit transactions after approved schema/auth lands.
+- `backend/app/models/` and `backend/app/services/` -- add associations, validation, aggregate stock query, request creation/cancellation, and audit transactions using the approved schema unchanged on this branch.
 - `backend/test/` -- add model/service/request tests using local PostgreSQL only, never Supabase.
 - `docs/SUPABASE.md` -- operational contract only; do not change or bypass it.
 
@@ -55,7 +55,7 @@ context:
 **Execution:**
 - [ ] Shared frontend integration -- after the approved authentication/UI work reaches `main`, merge `main` into `dev/migara` and verify its router, providers, `DashboardLayout`, tokens, global styles, and API client before adding role code.
 - [ ] `frontend/src/views/hospitalRequester/`, `frontend/src/components/hospitalRequester/`, and `frontend/src/services/` -- implement all five corrected wireframe flows inside the shared conventions, using synthetic development fixtures until Rails persistence is available.
-- [ ] `backend/app/models/`, `services/`, `controllers/api/v1/`, `config/routes.rb` -- after approved migrations/auth are merged, implement scoped requests, assigned-bank stock, read-only profile, cancellation, and same-transaction audit writes without adding migrations.
+- [ ] `backend/app/models/`, `services/`, `controllers/api/v1/`, `config/routes.rb` -- using the approved migration unchanged on this branch, implement scoped requests, assigned-bank stock, read-only profile, cancellation, and same-transaction audit writes without authoring a competing migration.
 - [ ] `backend/test/` and frontend checks -- cover the matrix, two-bank/two-hospital isolation, validation, stale/duplicate requests, and privacy redaction.
 
 **Acceptance Criteria:**
@@ -66,9 +66,13 @@ context:
 
 ## Implementation Notes
 
+- 2026-12-20: The user clarified the team leader's instruction: implement the role backend on `dev/migara` against a personal Supabase project using the approved `20261217100000_create_shared_schema_v1.rb` migration unchanged; a combined team database comes later.
 - 2026-12-20: Added frontend request, stock, and profile service boundaries backed by centralized synthetic fixtures. All five requester views now expose loading/error/empty behavior, and the temporary preview navigation supports dashboard quick actions and redirects a successful request to My Requests.
 - 2026-12-20 verification: `npm run lint`, `npm test`, `npm run build`, and `git diff --check` pass. Four service tests cover valid creation, field/privacy validation, idempotent submission, cancellation state changes, aggregate stock privacy, and read-only profile context.
-- Backend and shared-layout integration remain blocked because the approved schema migration, authentication, router, `DashboardLayout`, and shared API client implementation exist on teammate development branches but have not been merged into `main`. Per the team contract, this branch does not copy or create those migrations.
+- 2026-12-20 backend: added token authentication, active-user/institution checks, hospital-scoped request list/detail/create/cancel endpoints, assigned-bank aggregate stock, read-only profile, model validations, same-transaction append-only audit writes, idempotency protection, synthetic seeds, and model/integration tests. Live API checks against the personal Supabase database verified 401 unauthenticated, 403 wrong role, 404 cross-hospital access, 422 patient-like reference validation, request creation/idempotency/cancellation, stock aggregation, and profile responses.
+- 2026-12-20 backend verification: installed local PostgreSQL 17, created the isolated `backend_test` database, and applied the approved migrations directly because the Supabase-generated `schema.rb` lists provider-only extensions. `bundle exec rails test` passes with 9 runs and 41 assertions; `bundle exec rails zeitwerk:check` passes; `bundle exec rubocop app test config/routes.rb db/seeds.rb` reports no offenses. The test helper now aborts unless the database is a local `*_test` database and not a Supabase host.
+- 2026-12-20 compatibility review: the shared frontend authentication/layout and shared Rails foundation already exist on `origin/dev/amanda` and `origin/dev/nayanajith` but are not in `main`. Requester inventory code was aligned with the shared `Inventory::Stock.counts(bank_id)` contract. Do not copy those role/shared branches into this branch; merge the approved shared foundation from `main` when the team leader publishes it, then resolve only the requester-specific integration points.
+- Shared-layout/login integration remains pending. Browser services now call Rails by default, while frontend tests and explicit `VITE_USE_FIXTURES=true` mode use synthetic fixtures. The approved migration remains unchanged.
 
 ## Spec Change Log
 
