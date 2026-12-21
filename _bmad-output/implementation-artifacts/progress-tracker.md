@@ -13,7 +13,7 @@ Update this file only after work has been implemented and verified. A checked it
 - [x] Architecture document completed.
 - [x] Hospital Requester implementation specification created and approved.
 - [x] React dependencies installed and existing Vite frontend verified locally.
-- [ ] Shared authentication, router, dashboard layout, global styles and design tokens merged into `main` and then into `dev/migara`.
+- [x] Shared authentication, protected router, API client and responsive dashboard layout integrated on `dev/migara` (team leader declined a shared-foundation merge to `main`; final merge remains a team review action).
 - [ ] Team leader's approved shared database migration merged into `main` and then into `dev/migara`.
 - [x] Personal Supabase development project configured through ignored `backend/.env`; Rails connection verified.
 - [x] Synthetic shared seed data loaded successfully in the personal Supabase development database.
@@ -25,7 +25,7 @@ Update this file only after work has been implemented and verified. A checked it
 - [x] `HospitalStatCard` component and role-scoped CSS implemented; frontend lint passes.
 - [x] Request status badge covering all 11 approved lifecycle states; frontend lint passes.
 - [x] Blood-stock summary card implemented with aggregate counts only; frontend lint passes.
-- [ ] Request summary/detail component.
+- [x] Request summary/detail view with lifecycle history and quantity progress.
 - [x] Loading, empty and error states implemented for the five requester views.
 
 ### Pages and Flows
@@ -33,7 +33,7 @@ Update this file only after work has been implemented and verified. A checked it
 - [x] Hospital Requester dashboard page shell renders locally with responsive full-width role-scoped styling.
 - [x] Dashboard summary statistics, lifecycle badge and assigned-bank aggregate stock preview.
 - [x] Dashboard recent-requests table renders synthetic request rows with approved lifecycle badges; frontend lint passes.
-- [ ] Dashboard quick actions and final shared-layout integration.
+- [x] Dashboard quick actions and shared-layout integration.
 - [x] Dashboard service uses scoped Rails API data in the browser; fixtures remain only for automated frontend tests and explicit fixture mode.
 - [x] New blood request form fields, controlled React state and positive-integer/required-field client validation implemented.
 - [x] New request desktop grid corrected and visually verified; frontend lint passes.
@@ -41,14 +41,14 @@ Update this file only after work has been implemented and verified. A checked it
 - [x] New request Rails API submission, server errors and duplicate-submit protection.
 - [x] My Requests list with synthetic rows, search, lifecycle filters and approved terminology; desktop/mobile verified.
 - [x] Request details and progress view with requested, reserved, issued and remaining quantities plus lifecycle history.
-- [x] Cancellation/cancellation-request confirmation interaction implemented for unallocated and partially reserved synthetic requests.
+- [x] Cancellation interaction requires a reason; unallocated requests cancel immediately while allocated or partially issued requests enter `cancellation_requested` without losing issued counts.
 - [x] Assigned-bank Blood Stock page with component filtering, aggregate counts, freshness time and desktop/mobile verification.
 - [x] Read-only Hospital Requester Profile page with no editable fields or requester mutation controls; desktop/mobile verified.
-- [x] Hospital Requester request, stock and profile service modules added with centralized synthetic fixtures pending Rails integration.
+- [x] Hospital Requester request, stock and profile services integrated with Rails; fixtures are limited to tests and explicit fixture mode.
 - [x] Browser services use Rails API responses; synthetic fixtures remain isolated to tests/explicit fixture mode.
-- [ ] Shared route and navigation integration.
-- [ ] Responsive desktop/tablet/mobile behaviour verified.
-- [ ] Keyboard navigation, labels, non-colour status cues and freshness times verified.
+- [x] Shared protected routes and role navigation integration.
+- [x] Responsive desktop and mobile behaviour visually verified in a populated headless-Chrome pass; requester tables become mobile cards and navigation becomes a drawer.
+- [x] Native labels, focus styles, non-colour status text, minimum touch targets and Asia/Colombo freshness times implemented and reviewed.
 - [x] Current Hospital Requester frontend lint and production build pass.
 - [x] Hospital Requester service tests pass for creation, validation/privacy, idempotency, cancellation, stock aggregation and profile context.
 
@@ -64,7 +64,7 @@ Update this file only after work has been implemented and verified. A checked it
 - [x] Server-side `hospital_requester` role, active-institution checks and hospital scoping.
 - [x] Transaction-coupled append-only audit events for request mutations and authentication events.
 - [x] Privacy response audit: no patient/donor identity, unit identifiers or screening details; patient-like references/notes are rejected.
-- [x] Model and API integration tests pass against isolated local PostgreSQL (`9 runs, 41 assertions`).
+- [x] Targeted Hospital Requester model/API tests pass (`12 runs, 54 assertions`); full Rails suite passes (`30 runs, 152 assertions`).
 
 ## Blood Bank Technician — Frontend
 
@@ -128,7 +128,7 @@ Update this file only after work has been implemented and verified. A checked it
 - [ ] Cross-role flow verified: hospital request → technician processing → requester status update.
 - [x] Two-bank/two-hospital isolation and key safety restrictions verified in integration tests.
 - [x] Current `dev/migara` frontend lint/build, complete Rails tests, targeted role style, and Rails loading checks pass. Full RuboCop still reports pre-existing formatting warnings in approved migration files, which were intentionally not edited.
-- [ ] Code review findings resolved.
+- [x] Hospital Requester BMAD/PRD/wireframe audit findings resolved on `dev/migara`.
 - [ ] Team leader review and merge completed.
 - [ ] Deployment configuration completed without committing secrets.
 - [ ] Production migration, synthetic demo data and smoke tests completed.
