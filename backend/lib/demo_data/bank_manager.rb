@@ -281,6 +281,10 @@ module DemoData
         counts[:screening_events] = ScreeningEvent.where(blood_unit_id: units.select(:id)).delete_all
         counts[:units] = units.delete_all
         counts[:requests] = requests.delete_all
+        # Call-ups the officer sent to demo donors: their messages go first (foreign key), then any
+        # call-up left with no messages at all, so a re-seed never fails after an SMS demo
+        counts[:sms_messages] = SmsLog.where(donor_id: donors.select(:id)).delete_all
+        counts[:sms_campaigns] = SmsCampaign.call_ups.where.not(id: SmsLog.select(:sms_campaign_id)).delete_all
         counts[:deferrals] = DonorDeferral.where(donor_id: donors.select(:id)).delete_all
         counts[:donations] = Donation.where(donor_id: donors.select(:id)).delete_all
         counts[:donors] = donors.delete_all

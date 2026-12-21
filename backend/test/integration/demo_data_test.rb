@@ -55,6 +55,19 @@ class DemoDataTest < ActiveSupport::TestCase
     assert Donor.exists?(real_donor.id), "real rows are never removed"
   end
 
+  test "clear and re-seed still work after the officer sent a call-up to demo donors" do
+    officer = User.create!(email: "officer@bbms.test", full_name: "MO", role: "medical_officer", institution: @bank, password: "Synthetic#2026")
+    DemoData::BankManager.seed!(out: nil)
+    ids = Campaigns::Candidates.call(blood_group: "O-", district: "Colombo").donors.pluck(:id)
+    campaign = Campaigns::Create.call!(actor: officer, blood_group: "O-", district: "Colombo", donor_ids: ids,
+                                       message: "Please visit the blood bank this week.").campaign
+    Campaigns::Send.call!(actor: officer, campaign: campaign)
+
+    DemoData::BankManager.seed!(out: nil) # seed starts with clear!: must not hit the sms_logs foreign key
+    refute SmsCampaign.exists?(campaign.id), "a call-up left with no messages is removed too"
+    assert_equal 0, SmsLog.count
+  end
+
   test "demo camps: 3 waiting for approval, published ones have an approver, clear removes only demo camps" do
     User.create!(email: "campmanager@bbms.test", full_name: "CM", role: "camp_manager", institution: @bank, password: "Synthetic#2026")
     User.create!(email: "officer@bbms.test", full_name: "MO", role: "medical_officer", institution: @bank, password: "Synthetic#2026")
