@@ -14,6 +14,7 @@ import InventoryPage from "../views/bank-manager/InventoryPage";
 import RequestsPage from "../views/bank-manager/RequestsPage";
 import ReservationsPage from "../views/bank-manager/ReservationsPage";
 import BankActivityPage from "../views/bank-manager/BankActivityPage";
+import CallUpCampaignPage from "../views/medical-officer/CallUpCampaignPage";
 import CampApprovalsPage from "../views/medical-officer/CampApprovalsPage";
 import DonorRecordsPage from "../views/medical-officer/DonorRecordsPage";
 import EligibleDonorsPage from "../views/medical-officer/EligibleDonorsPage";
@@ -29,6 +30,7 @@ export const SECTION_PAGES = {
   medical_officer: {
     "donor-records": DonorRecordsPage,
     "approve-camps": CampApprovalsPage,
+    "call-up-campaigns": CallUpCampaignPage,
     "find-eligible-donors": EligibleDonorsPage,
   },
   bank_manager: {

@@ -70,3 +70,22 @@
 .excluded__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .excluded__item { padding: 4px 12px; border-radius: 999px; background: var(--color-bg); border: 1px solid var(--color-border); font-size: 0.85rem; }
 .excluded__note { margin: var(--space-2) 0 0; font-size: 0.78rem; color: var(--color-text-muted); }
+
+/* Call-up campaign (Figma frame 10): candidates on the left, 380px "Compose SMS" on the right */
+.officer-row--callup { grid-template-columns: minmax(0, 1fr) 380px; }
+.callup-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.callup-table__pick { width: 44px; }
+.callup-table__pick .checkbox-wrap { margin: 0; }
+.compose { display: grid; gap: var(--space-3); }
+.compose .field { margin-bottom: 0; }
+.compose__facts { margin: 0; }
+.sms-preview { padding: var(--space-4); border-radius: 12px; background: var(--color-bg); }
+.sms-preview__title { margin: 0 0 var(--space-2); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; color: var(--color-text-muted); }
+.sms-bubble {
+  margin: 0; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface, #fff);
+  font-size: 0.82rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.sms-bubble--spaced { margin-bottom: var(--space-3); }
+@media (max-width: 1100px) {
+  .officer-row--callup { grid-template-columns: 1fr; }
+}
