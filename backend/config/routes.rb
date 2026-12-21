@@ -22,6 +22,14 @@ Rails.application.routes.draw do
         get "dashboard", to: "dashboard#show"
         resources :donors, only: %i[index show update]
         resources :candidates, only: :index
+        resources :campaigns, only: %i[index show create] do
+          member do
+            post :deliver
+            post :retry_failed
+            post :cancel
+            post :reply
+          end
+        end
         resources :camps, only: :index do
           member do
             post :approve

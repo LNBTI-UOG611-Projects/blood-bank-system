@@ -12,6 +12,14 @@ module Api
 
         private
 
+        # "0771234521" → "077 ••• 4521" (Figma call-up screen). Enough to recognise, not to copy.
+        def mask_phone(phone)
+          digits = phone.to_s.gsub(/\D/, "")
+          return "•••" if digits.length < 7
+
+          "#{digits[0, 3]} ••• #{digits[-4..]}"
+        end
+
         def camp_json(camp, sponsors = {})
           camp.as_api_json.merge(
             manager_name: camp.manager&.full_name,
