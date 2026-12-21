@@ -11,6 +11,7 @@ import { apiError } from "../../services/admin.service";
 import { createCampaign, deliverCampaign, getOfficerDashboard, listCandidates } from "../../services/medicalOfficer.service";
 import { BLOOD_GROUPS } from "../../utils/schema";
 import { campDate } from "./format";
+import PastCallUps from "./PastCallUps";
 import "./medical-officer.css";
 
 const MAX_LENGTH = 320; // two SMS parts (backend SmsCampaign::MAX_LENGTH)
@@ -228,6 +229,8 @@ export default function CallUpCampaignPage() {
           </div>
         </Card>
       </div>
+
+      <PastCallUps reloadKey={sent} />
 
       {confirming && (
         <ConfirmSend count={selected.size} group={group} message={text} sending={sending}

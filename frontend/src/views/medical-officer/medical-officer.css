@@ -89,3 +89,14 @@
 @media (max-width: 1100px) {
   .officer-row--callup { grid-template-columns: 1fr; }
 }
+
+/* Past call-ups + campaign detail window */
+.past-callups { margin-top: var(--space-5, 1.25rem); }
+.campaign-counts { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.campaign-counts li { padding: 4px 12px; border-radius: 999px; background: var(--color-bg); border: 1px solid var(--color-border); font-size: 0.85rem; }
+.campaign-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.campaign-toolbar__filter { display: flex; align-items: center; gap: var(--space-2); font-size: 0.85rem; }
+.campaign-toolbar__filter .field__control { width: auto; padding-block: 6px; }
+.reply-buttons { display: inline-flex; gap: 4px; margin-left: 4px; }
+.past-callups .row-actions { white-space: nowrap; text-align: right; }
+.past-callups .row-actions .btn + .btn { margin-left: 4px; }
