@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import HospitalStatCard from "../../components/hospitalRequester/HospitalStatCard";
 import RequestStatusBadge from "../../components/hospitalRequester/RequestStatusBadge";
 import {
@@ -22,6 +23,7 @@ const FILTERS = [
   { value: "open", label: "Open" },
   { value: "fulfilled", label: "Fulfilled" },
   { value: "rejected", label: "Rejected" },
+  { value: "closed", label: "Cancelled / closed" },
 ];
 
 function formatDate(value) {
@@ -29,6 +31,9 @@ function formatDate(value) {
     day: "2-digit",
     month: "short",
     year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Asia/Colombo",
   }).format(new Date(value));
 }
 
@@ -40,14 +45,18 @@ function statusLabel(status) {
 }
 
 export default function MyRequestsPage() {
+  const [searchParams] = useSearchParams();
   const [requests, setRequests] = useState([]);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const [selectedId, setSelectedId] = useState(null);
   const [cancellationTarget, setCancellationTarget] = useState(null);
+  const [cancellationReason, setCancellationReason] = useState("");
+  const [cancellationError, setCancellationError] = useState("");
   const [notice, setNotice] = useState("");
   const [state, setState] = useState("loading");
   const [error, setError] = useState("");
+  const requestedId = searchParams.get("request");
 
   useEffect(() => {
     let active = true;
@@ -56,7 +65,7 @@ export default function MyRequestsPage() {
       .then((data) => {
         if (!active) return;
         setRequests(data);
-        setSelectedId(data[0]?.id ?? null);
+        setSelectedId(data.some((item) => item.id === requestedId) ? requestedId : data[0]?.id ?? null);
         setState("ready");
       })
       .catch(() => {
@@ -68,7 +77,7 @@ export default function MyRequestsPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [requestedId]);
 
   const filteredRequests = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -84,7 +93,8 @@ export default function MyRequestsPage() {
         filter === "all" ||
         (filter === "open" && OPEN_STATUSES.has(request.status)) ||
         (filter === "fulfilled" && request.status === "fulfilled") ||
-        (filter === "rejected" && request.status === "rejected");
+        (filter === "rejected" && request.status === "rejected") ||
+        (filter === "closed" && ["cancelled", "closed_partially_fulfilled"].includes(request.status));
 
       return matchesSearch && matchesFilter;
     });
@@ -117,16 +127,20 @@ export default function MyRequestsPage() {
 
   const canRequestCancellation =
     selectedRequest &&
-    !cannotCancelStatuses.has(selectedRequest.status) &&
-    selectedRequest.quantityIssued === 0;
+    !cannotCancelStatuses.has(selectedRequest.status);
 
   async function handleConfirmCancellation() {
     if (!cancellationTarget) {
       return;
     }
 
+    if (!cancellationReason.trim()) {
+      setCancellationError("Enter a reason for the cancellation request.");
+      return;
+    }
+
     try {
-      const updated = await cancelRequest(cancellationTarget.id);
+      const updated = await cancelRequest(cancellationTarget.id, cancellationReason);
       setRequests((currentRequests) =>
         currentRequests.map((request) =>
           request.id === updated.id ? updated : request,
@@ -138,8 +152,14 @@ export default function MyRequestsPage() {
           : `Cancellation was requested for REQ-${updated.id}.`,
       );
       setCancellationTarget(null);
+      setCancellationReason("");
+      setCancellationError("");
     } catch (requestError) {
-      setNotice(requestError.message || "The request could not be cancelled.");
+      if (requestError.fieldErrors?.cancellationReason) {
+        setCancellationError(requestError.fieldErrors.cancellationReason);
+      } else {
+        setNotice(requestError.message || "The request could not be cancelled.");
+      }
     }
   }
 
@@ -253,7 +273,7 @@ export default function MyRequestsPage() {
                   key={request.id}
                   className={selectedId === request.id ? "is-selected" : ""}
                 >
-                  <td>
+                  <td data-label="Request">
                     <button
                       type="button"
                       className="my-requests-table__request"
@@ -263,19 +283,19 @@ export default function MyRequestsPage() {
                       REQ-{request.id}
                     </button>
                   </td>
-                  <td>{formatDate(request.submittedAt)}</td>
-                  <td>{request.bloodGroup}</td>
-                  <td>{request.componentLabel}</td>
-                  <td>{request.quantityRequested}</td>
-                  <td>{request.quantityRemaining}</td>
-                  <td>
+                  <td data-label="Date">{formatDate(request.submittedAt)}</td>
+                  <td data-label="Group">{request.bloodGroup}</td>
+                  <td data-label="Component">{request.componentLabel}</td>
+                  <td data-label="Requested">{request.quantityRequested}</td>
+                  <td data-label="Remaining">{request.quantityRemaining}</td>
+                  <td data-label="Urgency">
                     <span
                       className={`my-requests-urgency my-requests-urgency--${request.urgency}`}
                     >
                       {request.urgency === "high" ? "High" : "Standard"}
                     </span>
                   </td>
-                  <td>
+                  <td data-label="Status">
                     <RequestStatusBadge status={request.status} />
                   </td>
                 </tr>
@@ -335,6 +355,13 @@ export default function MyRequestsPage() {
               </p>
             )}
 
+            {selectedRequest.cancellationReason && (
+              <p className="request-detail-panel__reason">
+                <strong>Cancellation reason:</strong>{" "}
+                {selectedRequest.cancellationReason}
+              </p>
+            )}
+
             {canRequestCancellation && (
               <div className="request-cancellation">
                 {cancellationTarget?.id === selectedRequest.id ? (
@@ -348,15 +375,35 @@ export default function MyRequestsPage() {
                       Confirm cancellation
                     </h3>
                     <p id="cancel-confirmation-description">
-                      {selectedRequest.quantityReserved > 0
-                        ? "This request already has reserved units, so staff must review and safely release the allocation."
+                      {selectedRequest.quantityReserved > 0 || selectedRequest.quantityIssued > 0
+                        ? "This request has allocated or issued units, so staff must review it and close the workflow safely. Already issued units remain recorded."
                         : "This request has no reserved or issued units and can be cancelled immediately."}
                     </p>
+                    <label className="request-cancellation__reason" htmlFor="cancellation-reason">
+                      <span>Reason *</span>
+                      <textarea
+                        id="cancellation-reason"
+                        rows="3"
+                        value={cancellationReason}
+                        onChange={(event) => {
+                          setCancellationReason(event.target.value);
+                          setCancellationError("");
+                        }}
+                        autoFocus
+                        aria-invalid={Boolean(cancellationError)}
+                        aria-describedby={cancellationError ? "cancellation-reason-error" : undefined}
+                      />
+                    </label>
+                    {cancellationError && <p id="cancellation-reason-error" className="request-cancellation__error">{cancellationError}</p>}
                     <div className="request-cancellation__actions">
                       <button
                         type="button"
                         className="request-cancellation__secondary"
-                        onClick={() => setCancellationTarget(null)}
+                        onClick={() => {
+                          setCancellationTarget(null);
+                          setCancellationReason("");
+                          setCancellationError("");
+                        }}
                       >
                         Keep request
                       </button>
@@ -365,7 +412,7 @@ export default function MyRequestsPage() {
                         className="request-cancellation__danger"
                         onClick={handleConfirmCancellation}
                       >
-                        {selectedRequest.quantityReserved > 0
+                        {selectedRequest.quantityReserved > 0 || selectedRequest.quantityIssued > 0
                           ? "Request cancellation"
                           : "Cancel request"}
                       </button>
@@ -377,10 +424,12 @@ export default function MyRequestsPage() {
                     className="request-cancellation__danger"
                     onClick={() => {
                       setNotice("");
+                      setCancellationReason("");
+                      setCancellationError("");
                       setCancellationTarget(selectedRequest);
                     }}
                   >
-                    {selectedRequest.quantityReserved > 0
+                    {selectedRequest.quantityReserved > 0 || selectedRequest.quantityIssued > 0
                       ? "Request cancellation"
                       : "Cancel request"}
                   </button>
