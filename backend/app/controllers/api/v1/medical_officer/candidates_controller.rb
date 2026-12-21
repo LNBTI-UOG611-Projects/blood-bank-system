@@ -35,9 +35,10 @@ module Api
           raise ServiceError.new("Last donation before must be a date (YYYY-MM-DD)", field: :last_before)
         end
 
-        # Only what a call-up needs to be reviewed: no phone number, date of birth or anything medical
+        # Only what a call-up needs to be reviewed: a masked phone (077 ••• 4521), no date of birth or anything medical
         def candidate_json(d)
           { id: d.id, donor_code: format("DN-%05d", d.id), full_name: d.full_name, blood_group: d.blood_group,
+            phone_masked: mask_phone(d.phone),
             district: d.district, last_donation_at: d.last_donation_at, donations_count: d.donations_count.to_i }
         end
       end

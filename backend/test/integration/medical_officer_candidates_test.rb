@@ -38,7 +38,8 @@ class MedicalOfficerCandidatesTest < ActionDispatch::IntegrationTest
     assert_equal ["Ready Donor"], names
     row = json["candidates"].first
     assert_equal [2, format("DN-%05d", ok.id)], [row["donations_count"], row["donor_code"]]
-    assert_nil row["phone"], "no phone numbers in the review list"
+    assert_nil row["phone"], "no full phone numbers in the review list"
+    assert_equal "071 ••• #{ok.phone[-4..]}", row["phone_masked"]
     assert_equal (Date.current - 120).iso8601, json["cutoff"]
   end
 
