@@ -46,6 +46,13 @@ module Inventory
       request.quantity_reserved -= 1
       request.status = request.allocation_status
       request.save!
+      Audit.record!(
+        actor: actor,
+        action: "blood_request.reservation_invalidated",
+        entity: request,
+        reason: reason,
+        details: { request_status: request.status, reservation_id: reservation.id }
+      )
     end
 
     private_class_method :release_reservation!

@@ -64,7 +64,7 @@ class HospitalRequesterApiTest < ActionDispatch::IntegrationTest
     assert_equal first_id, response.parsed_body.dig("blood_request", "id")
   end
 
-  test "cancels unallocated requests and rejects requests with issued units" do
+  test "cancels unallocated requests and requests cancellation after a partial issue" do
     assert_difference "AuditEvent.count", 1 do
       post "/api/v1/hospital_requester/requests/#{@request_a.id}/cancel",
            params: { reason: "Synthetic test" },
@@ -76,10 +76,35 @@ class HospitalRequesterApiTest < ActionDispatch::IntegrationTest
 
     @request_a.update!(status: "partially_issued", quantity_issued: 1)
     post "/api/v1/hospital_requester/requests/#{@request_a.id}/cancel",
+         params: { reason: "Synthetic partial cancellation" },
          headers: auth_headers(@requester_a),
          as: :json
-    assert_response :conflict
-    assert_equal "partially_issued", @request_a.reload.status
+    assert_response :success
+    assert_equal "cancellation_requested", @request_a.reload.status
+    assert_equal 1, @request_a.quantity_issued
+  end
+
+  test "requires a cancellation reason without changing the request" do
+    assert_no_difference "AuditEvent.count" do
+      post "/api/v1/hospital_requester/requests/#{@request_a.id}/cancel",
+           params: { reason: "" },
+           headers: auth_headers(@requester_a),
+           as: :json
+      assert_response :unprocessable_entity
+    end
+    assert_equal "submitted", @request_a.reload.status
+  end
+
+  test "returns requester-safe lifecycle history" do
+    post "/api/v1/hospital_requester/requests/#{@request_a.id}/cancel",
+         params: { reason: "Synthetic history test" },
+         headers: auth_headers(@requester_a),
+         as: :json
+    assert_response :success
+
+    history = response.parsed_body.dig("blood_request", "history")
+    assert_equal %w[submitted cancelled], history.map { |entry| entry.fetch("status") }
+    assert history.all? { |entry| entry.key?("at") }
   end
 
   test "returns assigned-bank aggregate stock without unit or donor identifiers" do
@@ -89,16 +114,22 @@ class HospitalRequesterApiTest < ActionDispatch::IntegrationTest
 
     body = response.parsed_body
     assert_equal @bank_a.id, body.dig("assigned_bank", "id")
+    assert body.fetch("updated_at").present?
     assert_equal BloodTypes::GROUPS.sort, body.fetch("counts").map { |row| row.fetch("blood_group") }.sort
     assert_not_includes response.body, "unit_code"
     assert_not_includes response.body, "donor"
   end
 
   test "returns a read-only profile for the current requester institution" do
+    second_bank = Institution.create!(name: "API Bank A2", kind: "blood_bank")
+    HospitalBankLink.create!(hospital: @hospital_a, blood_bank: second_bank)
+
     get "/api/v1/hospital_requester/profile", headers: auth_headers(@requester_a)
     assert_response :success
     assert_equal @hospital_a.id, response.parsed_body.dig("hospital", "id")
     assert_equal @bank_a.id, response.parsed_body.dig("assigned_bank", "id")
+    assert_equal [ @bank_a.id, second_bank.id ].sort,
+                 response.parsed_body.fetch("assigned_banks").pluck("id").sort
     assert_nil response.parsed_body.dig("requester", "password_digest")
   end
 

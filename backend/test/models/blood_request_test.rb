@@ -40,6 +40,13 @@ class BloodRequestTest < ActiveSupport::TestCase
     assert request.errors[:blood_bank].any?
   end
 
+  test "rejects a needed-by time that is not in the future" do
+    request = build_request(needed_by: 1.minute.ago)
+
+    assert_not request.valid?
+    assert_includes request.errors[:needed_by], "must be in the future"
+  end
+
   private
 
   def build_request(overrides = {})

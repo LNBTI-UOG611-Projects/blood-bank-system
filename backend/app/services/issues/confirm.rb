@@ -31,7 +31,12 @@ module Issues
           action: "blood_issue.confirmed",
           entity: issue,
           ip: ip,
-          details: { initiated_by: issue.initiated_by, confirmed_by: actor.id, blood_request_id: request.id }
+          details: {
+            initiated_by: issue.initiated_by,
+            confirmed_by: actor.id,
+            blood_request_id: request.id,
+            request_status: request.status
+          }
         )
         issue
       end

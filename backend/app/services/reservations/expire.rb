@@ -22,7 +22,12 @@ module Reservations
         request.quantity_reserved -= 1
         request.status = request.allocation_status
         request.save!
-        Audit.record!(actor: actor, action: "reservation.expired", entity: reservation, details: { blood_request_id: request.id })
+        Audit.record!(
+          actor: actor,
+          action: "reservation.expired",
+          entity: reservation,
+          details: { blood_request_id: request.id, request_status: request.status }
+        )
       end
     end
 

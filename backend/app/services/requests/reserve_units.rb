@@ -36,7 +36,12 @@ module Requests
           action: "blood_request.units_reserved",
           entity: blood_request,
           ip: ip,
-          details: { reservation_ids: reservations.map(&:id), unit_ids: units.map(&:id) }
+          details: {
+            reservation_ids: reservations.map(&:id),
+            unit_ids: units.map(&:id),
+            blood_request_id: blood_request.id,
+            request_status: blood_request.status
+          }
         )
         reservations
       end

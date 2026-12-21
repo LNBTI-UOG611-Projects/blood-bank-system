@@ -35,7 +35,8 @@ module HospitalRequests
             blood_group: blood_request.blood_group,
             component_type: blood_request.component_type,
             quantity_requested: blood_request.quantity_requested,
-            urgency: blood_request.urgency
+            urgency: blood_request.urgency,
+            request_status: blood_request.status
           }
         )
         blood_request

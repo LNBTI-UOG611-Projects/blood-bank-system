@@ -3,14 +3,17 @@ module Api
     module HospitalRequester
       class ProfileController < BaseController
         def show
-          link = HospitalBankLink.active
-                                 .includes(:blood_bank)
-                                 .find_by(hospital_id: hospital.id)
+          links = HospitalBankLink.active
+                                  .includes(:blood_bank)
+                                  .where(hospital_id: hospital.id)
+                                  .order(:id)
+          banks = links.map(&:blood_bank)
 
           render json: {
             requester: current_user.as_api_json,
             hospital: hospital.as_api_json,
-            assigned_bank: link&.blood_bank&.as_api_json
+            assigned_bank: banks.first&.as_api_json,
+            assigned_banks: banks.map(&:as_api_json)
           }
         end
       end

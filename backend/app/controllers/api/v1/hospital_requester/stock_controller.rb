@@ -18,7 +18,7 @@ module Api
           render json: {
             assigned_bank: link.blood_bank.as_api_json,
             component_type: component,
-            updated_at: stock_updated_at,
+            updated_at: stock_updated_at || Time.current,
             counts: counts.map do |blood_group, components|
               {
                 blood_group: blood_group,

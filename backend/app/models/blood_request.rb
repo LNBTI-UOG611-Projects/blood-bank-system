@@ -42,6 +42,7 @@ class BloodRequest < ApplicationRecord
   validate :reference_is_not_an_id
   validate :note_has_no_identifying_text
   validate :institutions_are_linked, on: :create
+  validate :needed_by_is_in_future, on: :create
 
   scope :for_hospital, ->(hospital_id) { where(hospital_id: hospital_id) }
   scope :for_bank, ->(bank_id) { where(blood_bank_id: bank_id) }
@@ -100,11 +101,31 @@ class BloodRequest < ApplicationRecord
       reference_code: reference_code,
       note: note,
       rejection_reason: rejection_reason,
-      cancellation_reason: cancellation_reason
+      cancellation_reason: cancellation_reason,
+      updated_at: updated_at,
+      history: requester_history
     }
   end
 
   private
+
+  def requester_history
+    events = [ { status: "submitted", at: created_at } ]
+    related_audits.each do |event|
+      event_status = event.details["request_status"] || event.details["status"]
+      next unless STATUSES.include?(event_status)
+
+      events << { status: event_status, at: event.created_at }
+    end
+    events << { status: status, at: updated_at } unless events.any? { |event| event[:status] == status }
+    events.uniq { |event| [ event[:status], event[:at]&.to_i ] }.sort_by { |event| event[:at] || Time.at(0) }
+  end
+
+  def related_audits
+    direct = AuditEvent.where(entity_type: self.class.name, entity_id: id)
+    related = AuditEvent.where("details ->> 'blood_request_id' = ?", id.to_s)
+    direct.or(related).order(:created_at, :id)
+  end
 
   def quantity_invariant
     return unless quantity_requested && quantity_reserved && quantity_issued
@@ -134,5 +155,11 @@ class BloodRequest < ApplicationRecord
       blood_bank_id: blood_bank_id
     )
     errors.add(:blood_bank, "is not linked to this hospital") unless linked
+  end
+
+  def needed_by_is_in_future
+    return if needed_by.blank? || needed_by > Time.current
+
+    errors.add(:needed_by, "must be in the future")
   end
 end
