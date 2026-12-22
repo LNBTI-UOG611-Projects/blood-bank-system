@@ -132,3 +132,23 @@ export async function getMyDonations() {
     },
   });
 }
+
+// ---------- Camp notices I received (FR-38): REAL API ----------
+function toMessage(m) {
+  return {
+    id: m.id, message: m.message, campName: m.camp_name, sentAt: m.sent_at,
+    status: m.status, response: m.response,
+  };
+}
+
+/** GET /donor/sms_messages (422 "Complete your donor profile first" if no profile) */
+export async function listMessages() {
+  const { data } = await api.get("/donor/sms_messages");
+  return data.messages.map(toMessage);
+}
+
+/** POST /donor/sms_messages/:id/respond  (accepted | declined) */
+export async function respondToMessage(id, response) {
+  const { data } = await api.post(`/donor/sms_messages/${id}/respond`, { response });
+  return toMessage(data.message);
+}

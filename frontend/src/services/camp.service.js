@@ -140,3 +140,24 @@ export async function saveOutcome(campId, attendedCount) {
   });
   return toOutcome(data.camp);
 }
+
+// ---------- Camp SMS notices (FR-36..FR-39): REAL API ----------
+function toNotice(n) {
+  return {
+    id: n.id, campId: n.camp_id, campName: n.camp_name, district: n.district, message: n.message_template,
+    status: n.status, createdAt: n.created_at,
+    recipients: n.recipients, delivered: n.delivered, suppressed: n.suppressed, replied: n.replied,
+  };
+}
+
+/** GET /camp_manager/sms_notices */
+export async function listNotices() {
+  const { data } = await api.get("/camp_manager/sms_notices");
+  return data.notices.map(toNotice);
+}
+
+/** POST /camp_manager/sms_notices (simulated gateway) */
+export async function sendNotice(campId, message) {
+  const { data } = await api.post("/camp_manager/sms_notices", { camp_id: campId, message });
+  return toNotice(data.notice);
+}

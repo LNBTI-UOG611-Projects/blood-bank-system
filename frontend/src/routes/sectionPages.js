@@ -22,6 +22,7 @@ import InventoryPage from "../views/bank-manager/InventoryPage";
 import RequestsPage from "../views/bank-manager/RequestsPage";
 import ReservationsPage from "../views/bank-manager/ReservationsPage";
 import BankActivityPage from "../views/bank-manager/BankActivityPage";
+import CampSmsPage from "../views/camp-manager/CampSmsPage";
 
 export const SECTION_PAGES = {
   admin: {
@@ -35,6 +36,7 @@ export const SECTION_PAGES = {
     registrations: RegistrationsPage,
     sponsors: SponsorsPage,
     "camp-outcomes": CampOutcomesPage,
+    "camp-sms": CampSmsPage,
   },
   donor: {
     "upcoming-camps": UpcomingCampsPage,

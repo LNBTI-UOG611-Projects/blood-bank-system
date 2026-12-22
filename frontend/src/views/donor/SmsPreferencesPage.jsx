@@ -1,7 +1,7 @@
 import { useState } from "react";
 import useLoader from "../../controllers/useLoader";
 import useToast from "../../controllers/useToast";
-import { apiError, getSmsPreferences, saveSmsPreferences } from "../../services/donor.service";
+import { apiError, getSmsPreferences, listMessages, respondToMessage, saveSmsPreferences } from "../../services/donor.service";
 import "./donor.css";
 
 const showDate = (value) => (value ? value.replace("T", " ").slice(0, 16) : "—");
@@ -14,6 +14,18 @@ export default function SmsPreferencesPage() {
 
   const prefs = useLoader(() => getSmsPreferences(), `prefs-${reload}`);
   const data = prefs.data;
+  const messages = useLoader(() => listMessages(), `messages-${reload}`);
+  const inbox = messages.data || [];
+
+  const handleReply = async (id, response) => {
+    try {
+      await respondToMessage(id, response);
+      toast.success("Reply sent", response === "accepted" ? "Thank you, see you there." : "Thanks for letting us know.");
+      setReload((n) => n + 1);
+    } catch (err) {
+      toast.error("Could not reply", apiError(err).message);
+    }
+  };
 
   const handleToggle = async (e) => {
     e.preventDefault();
@@ -59,6 +71,28 @@ export default function SmsPreferencesPage() {
             </button>
           </form>
         )}
+      </section>
+      <section className="donor-card">
+        <h3>My camp notices</h3>
+        {!inbox.length && <p className="donor-empty">No camp notices yet.</p>}
+        {inbox.map((m) => (
+          <div key={m.id} style={{ borderTop: "1px solid #eee", padding: "10px 0" }}>
+            <strong>{m.campName}</strong>
+            <p>{m.message}</p>
+            {m.status === "replied" ? (
+              <span className="donor-badge">You replied: {m.response}</span>
+            ) : (
+              <>
+                <button type="button" className="btn btn--primary btn--sm" onClick={() => handleReply(m.id, "accepted")}>
+                  I can come
+                </button>{" "}
+                <button type="button" className="btn btn--ghost btn--sm" onClick={() => handleReply(m.id, "declined")}>
+                  Not now
+                </button>
+              </>
+            )}
+          </div>
+        ))}
       </section>
     </>
   );
