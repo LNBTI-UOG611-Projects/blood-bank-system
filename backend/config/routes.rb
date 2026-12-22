@@ -78,6 +78,11 @@ Rails.application.routes.draw do
         
         # FR-36..FR-39: camp SMS notices (simulated gateway)
         resources :sms_notices, only: %i[index create]
+        
+        # FR-12: sponsor offers for my blood bank's camps
+        resources :sponsorships, only: :index do
+          member { post :decide }
+        end
       end
 
       namespace :donor do
