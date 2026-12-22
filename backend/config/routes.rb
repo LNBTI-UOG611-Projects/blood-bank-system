@@ -75,6 +75,9 @@ Rails.application.routes.draw do
         
         # FR-09: record the outcome of a published camp
         resources :outcomes, only: %i[index update]
+        
+        # FR-36..FR-39: camp SMS notices (simulated gateway)
+        resources :sms_notices, only: %i[index create]
       end
 
       namespace :donor do
@@ -85,6 +88,11 @@ Rails.application.routes.draw do
         # FR-10: pre-register for a published camp, cancel my booking
         resources :appointments, only: %i[index create] do
           member { post :cancel }
+        end
+        
+        # FR-38: camp notices I received, and my replies
+        resources :sms_messages, only: :index do
+          member { post :respond }
         end
       end
 
