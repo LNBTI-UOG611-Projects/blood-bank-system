@@ -143,3 +143,39 @@ Content-Type: application/json
 ### 123. Donor reads outcomes (expect 403)
 GET http://localhost:3000/api/v1/camp_manager/outcomes
 Authorization: Bearer {{donorToken}}
+
+### 124. Send a camp notice (expect 201; recipients = opted-in donors of the camp's district)
+POST http://localhost:3000/api/v1/camp_manager/sms_notices
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "camp_id": 1, "message": "Blood donation camp at Town Hall, Colombo on 22 Jan. Pre-register on BBDMS." }
+
+### 125. Empty message (expect 422)
+POST http://localhost:3000/api/v1/camp_manager/sms_notices
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "camp_id": 1, "message": "" }
+
+### 126. Medical or patient details in the message (expect 422)
+POST http://localhost:3000/api/v1/camp_manager/sms_notices
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "camp_id": 1, "message": "Patient needs blood urgently" }
+
+### 127. Camp that is not published (expect 422)
+POST http://localhost:3000/api/v1/camp_manager/sms_notices
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "camp_id": 4, "message": "Camp notice" }
+
+### 128. Sent notices with counts (expect 200)
+GET http://localhost:3000/api/v1/camp_manager/sms_notices
+Authorization: Bearer {{campToken}}
+
+### 129. Donor reads sms notices of camp manager (expect 403)
+GET http://localhost:3000/api/v1/camp_manager/sms_notices
+Authorization: Bearer {{donorToken}}

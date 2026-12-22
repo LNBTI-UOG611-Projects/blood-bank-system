@@ -119,3 +119,27 @@ Authorization: Bearer {{campToken}}
 Content-Type: application/json
 
 { "camp_id": 1 }
+
+### 219. My camp notices (expect 200)
+GET http://localhost:3000/api/v1/donor/sms_messages
+Authorization: Bearer {{donorToken}}
+
+> {% client.global.set("smsLogId", response.body.messages[0].id); %}
+
+### 220. Reply to a notice (expect 200, status = replied, response = accepted)
+POST http://localhost:3000/api/v1/donor/sms_messages/{{smsLogId}}/respond
+Authorization: Bearer {{donorToken}}
+Content-Type: application/json
+
+{ "response": "accepted" }
+
+### 221. Invalid reply (expect 422)
+POST http://localhost:3000/api/v1/donor/sms_messages/{{smsLogId}}/respond
+Authorization: Bearer {{donorToken}}
+Content-Type: application/json
+
+{ "response": "maybe" }
+
+### 222. Camp manager reads donor messages (expect 403)
+GET http://localhost:3000/api/v1/donor/sms_messages
+Authorization: Bearer {{campToken}}
