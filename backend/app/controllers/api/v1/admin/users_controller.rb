@@ -17,11 +17,12 @@ module Api
           users = users.where(active: params[:status] == "active") if %w[active disabled].include?(params[:status])
 
           page  = [params[:page].to_i, 1].max
+          size  = per_page(PER_PAGE)
           total = users.count
 
           render json: {
-            users: users.offset((page - 1) * PER_PAGE).limit(PER_PAGE).map(&:as_admin_json),
-            meta: { page: page, per_page: PER_PAGE, total: total, pages: (total / PER_PAGE.to_f).ceil }
+            users: users.offset((page - 1) * size).limit(size).map(&:as_admin_json),
+            meta: { page: page, per_page: size, total: total, pages: (total / size.to_f).ceil }
           }
         end
 

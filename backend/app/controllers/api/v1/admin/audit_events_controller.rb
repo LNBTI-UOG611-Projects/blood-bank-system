@@ -4,7 +4,7 @@ module Api
       # FR-43: the Admin reads the audit log (read-only — there is no create/update/delete here).
       class AuditEventsController < ApplicationController
         PER_PAGE = 50
-        FILTERS  = %w[action_prefix outcome actor_id entity_type entity_id from to page].freeze
+        FILTERS  = %w[action_prefix outcome actor_id entity_type entity_id from to page per_page].freeze
 
         before_action -> { require_role!(:admin) }
 
@@ -20,8 +20,9 @@ module Api
           events = events.where(created_at: ..Date.parse(params[:to]).end_of_day) if params[:to].present?
 
           page  = [params[:page].to_i, 1].max
+          size  = per_page(PER_PAGE)
           total = events.count
-          rows  = events.offset((page - 1) * PER_PAGE).limit(PER_PAGE).to_a # read BEFORE recording this view
+          rows  = events.offset((page - 1) * size).limit(size).to_a # read BEFORE recording this view
 
           # FR-43: reading the audit log is itself recorded
           Audit.record!(actor: current_user, action: "audit.viewed", ip: request.remote_ip,
@@ -29,7 +30,7 @@ module Api
 
           render json: {
             audit_events: rows.map(&:as_api_json),
-            meta: { page: page, per_page: PER_PAGE, total: total, pages: (total / PER_PAGE.to_f).ceil }
+            meta: { page: page, per_page: size, total: total, pages: (total / size.to_f).ceil }
           }
         rescue Date::Error
           render json: { error: "Dates must look like 2026-12-08" }, status: :bad_request

@@ -17,6 +17,14 @@ class ApplicationController < ActionController::API
 
   private
 
+  MAX_PER_PAGE = 100
+
+  # ?per_page=10 asks for a shorter page (1–100). Anything else keeps the list's own default.
+  def per_page(default)
+    asked = params[:per_page].to_i
+    asked.between?(1, MAX_PER_PAGE) ? asked : default
+  end
+
   def current_user
     @current_user ||= AuthToken.user_from(bearer_token)
   end

@@ -28,10 +28,11 @@ module BankScoped
     [params[:page].to_i, 1].max
   end
 
-  # [rows of this page, meta for the Pagination component]
+  # [rows of this page, meta for the Pagination component]. ?per_page=10 → 10 rows (default 50).
   def paged(scope)
     total = scope.count
-    [scope.offset((page - 1) * PER_PAGE).limit(PER_PAGE),
-     { page: page, per_page: PER_PAGE, total: total, pages: (total / PER_PAGE.to_f).ceil }]
+    size = per_page(PER_PAGE)
+    [scope.offset((page - 1) * size).limit(size),
+     { page: page, per_page: size, total: total, pages: (total / size.to_f).ceil }]
   end
 end

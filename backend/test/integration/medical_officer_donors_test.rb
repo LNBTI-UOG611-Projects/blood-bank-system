@@ -131,4 +131,12 @@ class MedicalOfficerDonorsTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_content
     assert_equal ["O+", false], [@kasuni.reload.blood_group, @kasuni.sms_consent]
   end
+
+  test "per_page=10 gives pages of 10 donors" do
+    12.times { |i| make_donor("Paged donor #{i}", format("07755%05d", i), "B+", "Matara") }
+    get "/api/v1/medical_officer/donors", params: { per_page: 10, page: 2, district: "Matara" }, headers: @headers
+    assert_response :success
+    assert_equal 2, json["donors"].size
+    assert_equal [2, 10, 12, 2], json["meta"].values_at("page", "per_page", "total", "pages")
+  end
 end
