@@ -351,7 +351,34 @@ textarea {
 
 .pagination__buttons {
   display: flex;
-  gap: var(--space-2);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1, 4px);
+}
+
+.pagination__page {
+  min-width: 34px;
+  justify-content: center;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--color-text);
+}
+
+.pagination__page:hover { background: var(--color-bg); }
+
+.pagination__page.is-current {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-weight: var(--fw-semibold);
+}
+
+.pagination__gap { padding: 0 4px; }
+
+/* Phone: arrows only, the numbers carry the meaning */
+@media (max-width: 480px) {
+  .pagination { justify-content: center; }
+  .pagination__word { display: none; }
 }
 
 /* Segmented buttons: All / Blood banks / Hospitals */
