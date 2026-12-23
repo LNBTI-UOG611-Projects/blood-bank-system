@@ -50,4 +50,10 @@ Rails.application.configure do
 
   # Raise error when a before_action's only/except options reference missing actions.
   config.action_controller.raise_on_missing_callback_actions = true
+
+  # Build the test database with MIGRATIONS (npm run test:api), not from db/schema.rb:
+  # schema.rb is dumped from Supabase and lists Supabase-only extensions (supabase_vault)
+  # that a local PostgreSQL does not have. Migrations also create the audit trigger.
+  config.active_record.maintain_test_schema = false
+  config.active_record.dump_schema_after_migration = false # keep db/schema.rb as Supabase wrote it
 end
