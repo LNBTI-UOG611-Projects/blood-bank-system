@@ -58,12 +58,10 @@
 
 /* Find eligible donors (Figma frame 29) */
 .candidate-filters-card { margin-bottom: 0; }
-.candidate-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
-@media (max-width: 860px) { .candidate-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .candidate-filters { grid-template-columns: 1fr; } }
 .candidate-count { margin: -0.5rem 0 var(--space-3); font-size: 0.85rem; }
 .excluded { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
-.excluded__title { margin: 0 0 var(--space-2); font-size: 0.9rem; }
+.excluded__title { font-size: 0.9rem; font-weight: var(--fw-semibold); cursor: pointer; width: fit-content; }
+.excluded[open] .excluded__title { margin-bottom: var(--space-3); }
 .excluded__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .excluded__item { padding: 4px 12px; border-radius: 999px; background: var(--color-bg); border: 1px solid var(--color-border); font-size: 0.85rem; }
 .excluded__note { margin: var(--space-2) 0 0; font-size: 0.78rem; color: var(--color-text-muted); }

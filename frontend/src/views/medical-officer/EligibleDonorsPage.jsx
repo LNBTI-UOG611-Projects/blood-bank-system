@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import FilterPanel from "../../components/FilterPanel";
 import FormField from "../../components/FormField";
 import Pagination from "../../components/Pagination";
 import { BloodGroupChip, Card, EmptyState, PageHeader, SkeletonRows } from "../../components/ui";
 import useLoader from "../../controllers/useLoader";
 import { apiError } from "../../services/admin.service";
 import { listCandidates } from "../../services/medicalOfficer.service";
-import { BLOOD_GROUPS, CANDIDATE_EXCLUSIONS } from "../../utils/schema";
+import { BLOOD_GROUPS, CANDIDATE_EXCLUSIONS, PAGE_SIZE } from "../../utils/schema";
 import { campDate } from "./format";
 import "./medical-officer.css";
 
@@ -18,13 +19,18 @@ function callUpLink({ bloodGroup, district, lastBefore }) {
   return `/dashboard/medical-officer/call-up-campaigns?${q}`;
 }
 
-/** Why other donors in the same group and district are not listed (FR-37, AC-18). Reasons can overlap. */
+/**
+ * Why other donors in the same group and district are not listed (FR-37, AC-18). Reasons can overlap.
+ * Kept, but folded: it answers "why is Kasuni not in the list?" (no SMS consent, donated recently,
+ * deferred…) without opening each record, and shows opted-out donors were left out on purpose.
+ */
 function ExcludedSummary({ excluded }) {
   const reasons = Object.entries(CANDIDATE_EXCLUSIONS).filter(([key]) => excluded[key] > 0);
   if (!reasons.length) return null;
+  const total = reasons.reduce((sum, [key]) => sum + excluded[key], 0);
   return (
-    <section className="excluded" aria-labelledby="excluded-title">
-      <h3 id="excluded-title" className="excluded__title">Why others are left out</h3>
+    <details className="excluded">
+      <summary className="excluded__title">Why are some donors not listed? <span className="muted">({total})</span></summary>
       <ul className="excluded__list">
         {reasons.map(([key, label]) => (
           <li key={key} className="excluded__item">
@@ -33,7 +39,7 @@ function ExcludedSummary({ excluded }) {
         ))}
       </ul>
       <p className="excluded__note">Same blood group and district. One donor can have more than one reason.</p>
-    </section>
+    </details>
   );
 }
 
@@ -46,21 +52,21 @@ export default function EligibleDonorsPage() {
   const [params] = useSearchParams();
   const startGroup = BLOOD_GROUPS.includes(params.get("group")) ? params.get("group") : "";
   const [filters, setFilters] = useState({ bloodGroup: startGroup, district: "", lastBefore: "", page: 1 });
-  const result = useLoader(() => listCandidates(filters), JSON.stringify(filters));
+  const result = useLoader(() => listCandidates({ ...filters, perPage: PAGE_SIZE }), JSON.stringify(filters));
   const data = result.data;
   const rows = data?.candidates || [];
   const set = (field) => (e) => setFilters((f) => ({ ...f, [field]: e.target.value, page: 1 }));
+  const extraSet = ["district", "lastBefore"].filter((k) => filters[k]).length;
   const noRuleSet = result.error?.response?.status === 422 && /rule set/i.test(apiError(result.error).message);
 
   return (
     <>
-      <PageHeader icon="search" title="Find eligible donors"
-        description="Candidates to review for an SMS call-up. The list is a filter; you confirm every recipient." />
+      <PageHeader icon="search" title="Find eligible donors" />
 
-      <Card title="Filters" className="candidate-filters-card">
-        <div className="candidate-filters">
-          <FormField label="Blood group" name="bloodGroup" as="select" placeholder="All groups"
-            options={BLOOD_GROUPS.map((g) => ({ value: g, label: g }))} value={filters.bloodGroup} onChange={set("bloodGroup")} />
+      <Card className="candidate-filters-card">
+        <FilterPanel active={extraSet} onClear={() => setFilters((f) => ({ ...f, district: "", lastBefore: "", page: 1 }))}
+          search={<FormField label="Blood group" name="bloodGroup" as="select" placeholder="All groups"
+            options={BLOOD_GROUPS.map((g) => ({ value: g, label: g }))} value={filters.bloodGroup} onChange={set("bloodGroup")} />}>
           <FormField label="District" name="district" as="select" placeholder="All districts"
             options={(data?.districts || []).map((d) => ({ value: d, label: d }))} value={filters.district} onChange={set("district")} />
           <FormField label="Last donation before" name="lastBefore" type="date" value={filters.lastBefore || data?.cutoff || ""}
@@ -68,7 +74,7 @@ export default function EligibleDonorsPage() {
             hint={data ? `Rule: before ${campDate(data.cutoff, true)} (${data.ruleSet.donationIntervalDays}-day interval). You can only choose earlier.` : undefined} />
           <FormField label="SMS opt-in" name="smsOptIn" as="select" value="yes" disabled
             options={[{ value: "yes", label: "Yes (required)" }]} hint="Only donors who agreed to SMS can be called up." />
-        </div>
+        </FilterPanel>
       </Card>
 
       {noRuleSet ? (
@@ -123,7 +129,7 @@ export default function EligibleDonorsPage() {
                 text="Try another district, or check the reasons below." />
             )}
           </div>
-          {data?.meta && data.meta.pages > 1 && (
+          {data?.meta && (
             <Pagination page={data.meta.page} pages={data.meta.pages} total={data.meta.total} noun="candidates"
               onChange={(page) => setFilters((f) => ({ ...f, page }))} />
           )}
