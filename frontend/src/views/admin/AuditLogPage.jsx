@@ -1,4 +1,5 @@
 import { Fragment, useState } from "react";
+import FilterPanel from "../../components/FilterPanel";
 import FormField from "../../components/FormField";
 import Pagination from "../../components/Pagination";
 import { PageHeader, SkeletonRows } from "../../components/ui";
@@ -6,6 +7,7 @@ import useLoader from "../../controllers/useLoader";
 import { ROLES } from "../../utils/roles";
 import { formatDateTime } from "../../utils/format";
 import { apiError, listAuditEvents } from "../../services/admin.service";
+import { PAGE_SIZE } from "../../utils/schema";
 import "./admin.css";
 
 // What people see instead of the action codes stored in the database
@@ -53,6 +55,7 @@ export default function AuditLogPage() {
     from: filters.from,
     to: filters.to,
     page: filters.page,
+    perPage: PAGE_SIZE,
   };
   const result = useLoader(() => listAuditEvents(apiFilters), JSON.stringify(filters));
   const events = result.data?.events || [];
@@ -64,18 +67,13 @@ export default function AuditLogPage() {
       <PageHeader icon="shield" title="Audit log"
         description="Every important action, newest first. Nobody can edit or delete these records, not even the admin. Opening this page is recorded too." />
 
-      <div className="toolbar">
-        <FormField label="Show" name="category" as="select" options={CATEGORIES} placeholder="All events"
-          value={filters.category} onChange={set("category")} />
+      <FilterPanel active={[filters.from, filters.to].filter(Boolean).length}
+        onClear={() => setFilters((f) => ({ ...f, from: "", to: "", page: 1 }))} label="Dates"
+        search={<FormField label="Show" name="category" as="select" options={CATEGORIES} placeholder="All events"
+          value={filters.category} onChange={set("category")} />}>
         <FormField label="From" name="from" type="date" value={filters.from} onChange={set("from")} />
         <FormField label="To" name="to" type="date" value={filters.to} min={filters.from || undefined} onChange={set("to")} />
-        {(filters.category || filters.from || filters.to) && (
-          <button type="button" className="btn btn--ghost toolbar__button"
-            onClick={() => setFilters({ category: "", from: "", to: "", page: 1 })}>
-            Clear filters
-          </button>
-        )}
-      </div>
+      </FilterPanel>
 
       {result.error && (
         <p className="alert alert--error" role="alert">

@@ -155,7 +155,12 @@
 .rule-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .rule-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .rule-grid--8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-.rule-hint { margin: -0.5rem 0 0; font-size: 0.8rem; color: var(--color-text-muted); }
+.rule-hint { margin: var(--space-1) 0 0; font-size: 0.8rem; line-height: 1.45; color: var(--color-text-muted); }
+.rule-values { display: grid; gap: var(--space-4); }
+.rule-values[hidden] { display: none; }
+.rule-values-toggle { justify-self: start; gap: var(--space-2); }
+.rule-values-toggle__chevron { transition: transform 0.18s ease; }
+.rule-values-toggle__chevron.is-open { transform: rotate(180deg); }
 .rule-editor__actions { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
 .rule-editor__spacer { flex: 1; }
 .btn--danger-text { color: var(--color-primary); }

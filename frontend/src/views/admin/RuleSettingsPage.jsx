@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Icon from "../../components/Icon";
 import FormField from "../../components/FormField";
 import ReasonModal from "../../components/ReasonModal";
 import { Card, EmptyState, PageHeader, Skeleton, StatusBadge } from "../../components/ui";
@@ -48,6 +49,8 @@ function RuleSetEditor({ ruleSet, limits, usage, onSaved, onActivate, onDelete, 
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState(false);
+  // A read-only (active or retired) version starts folded: open it to see every value. Drafts stay open.
+  const [showValues, setShowValues] = useState(editable);
 
   const setValue = (group, key) => (e) => {
     const value = e.target.value;
@@ -106,6 +109,15 @@ function RuleSetEditor({ ruleSet, limits, usage, onSaved, onActivate, onDelete, 
       </div>
 
       {!editable && (
+        <button type="button" className="btn btn--ghost rule-values-toggle" aria-expanded={showValues}
+          aria-controls={`rule-values-${ruleSet.id}`} onClick={() => setShowValues((v) => !v)}>
+          {showValues ? "Hide" : "Show"} the rules of version {ruleSet.version}
+          <Icon name="chevron-down" className={`rule-values-toggle__chevron${showValues ? " is-open" : ""}`} />
+        </button>
+      )}
+
+      <div id={`rule-values-${ruleSet.id}`} className="rule-values" hidden={!showValues}>
+      {!editable && (
         <p className="alert alert--info">
           <strong>Read-only.</strong> Active and retired versions never change, so every unit keeps the exact rules that set
           its expiry. To change a value, make a new draft.
@@ -140,6 +152,7 @@ function RuleSetEditor({ ruleSet, limits, usage, onSaved, onActivate, onDelete, 
           ))}
         </div>
       </fieldset>
+      </div>
 
       {editable && (
         <div className="rule-editor__actions">
