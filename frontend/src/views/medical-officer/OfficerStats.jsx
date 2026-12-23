@@ -1,10 +1,9 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { BloodGroupChip, Card, EmptyState, Skeleton, StatCard } from "../../components/ui";
+import useAutoRefresh from "../../controllers/useAutoRefresh";
 import useLoader from "../../controllers/useLoader";
 import { apiError } from "../../services/admin.service";
 import { getOfficerDashboard } from "../../services/medicalOfficer.service";
-import { formatDateTime } from "../../utils/format";
 import { campDate } from "./format";
 import "../bank-manager/bank-manager.css";
 import "./medical-officer.css";
@@ -19,8 +18,9 @@ const pretty = (group) => group.replace("-", "−");
  * 4 numbers → low-stock alert with "Start call-up" → camps waiting for approval + low stock tiles.
  */
 export default function OfficerStats() {
-  const [reload, setReload] = useState(0);
-  const { data, error, loading } = useLoader(getOfficerDashboard, `officer-dashboard-${reload}`);
+  // Loads on every visit, again when you come back to the tab and every 2 minutes: no Refresh button
+  const tick = useAutoRefresh();
+  const { data, error } = useLoader(getOfficerDashboard, `officer-dashboard-${tick}`);
 
   if (error && !data) {
     return <p className="alert alert--error" role="alert"><strong>Could not load the dashboard.</strong> {apiError(error).message}</p>;
@@ -44,22 +44,6 @@ export default function OfficerStats() {
 
   return (
     <>
-      <div className="manager-freshness">
-        <span>
-          {data.bank.name} · numbers taken {formatDateTime(data.generatedAt)}
-          {data.ruleSet ? ` · rule set v${data.ruleSet.version}` : ""}
-        </span>
-        <button type="button" className="btn btn--ghost btn--sm" onClick={() => setReload((n) => n + 1)} disabled={loading}>
-          {loading && <span className="spinner" aria-hidden="true" />} Refresh
-        </button>
-      </div>
-      {data.demoData && (
-        <p className="alert alert--info demo-note" role="note">
-          <strong>Synthetic demo data.</strong> Camps named "Demo camp" come from the demo seed. Real camps from the
-          camp manager screens appear in the same places.
-        </p>
-      )}
-
       <ul className="dash-stats dash-stats--4">
         <li>
           <StatCard label="Camps to approve" value={camps.pending} note="Waiting for review" tone="amber"
