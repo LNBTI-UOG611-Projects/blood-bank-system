@@ -87,7 +87,7 @@ export default function InventoryPage() {
             {units.loading && !units.data && <SkeletonRows rows={6} cols={7} />}
             {rows.map((u) => (
               <tr key={u.id}>
-                <td><code>{u.unitCode}</code></td>
+                <td style={{ whiteSpace: "nowrap" }}><code>{u.unitCode}</code></td>
                 <td><BloodGroupChip group={u.bloodGroup} /></td>
                 <td>{COMPONENTS[u.componentType]} <span className="muted">{u.volumeMl} ml</span></td>
                 <td style={{ whiteSpace: "nowrap" }}>

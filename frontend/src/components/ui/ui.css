@@ -54,6 +54,7 @@
 
 .card__head {
   display: flex;
+  flex-wrap: wrap; /* a long title and its button share a phone-width row by wrapping */
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
