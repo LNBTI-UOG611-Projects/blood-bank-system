@@ -181,3 +181,6 @@ export const STATUS_SETS = {
 export function statusLabel(kind, value) {
   return STATUS_SETS[kind]?.[value]?.label || value;
 }
+
+// Rows per page on list screens (admin, bank manager, medical officer). Sent as ?per_page=.
+export const PAGE_SIZE = 10;

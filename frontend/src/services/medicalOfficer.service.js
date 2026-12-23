@@ -56,8 +56,8 @@ export async function getOfficerDashboard() {
 }
 
 /** GET /medical_officer/camps → { camps, counts, meta }. view: pending (default) | published | returned | all */
-export async function listOfficerCamps({ view, page } = {}) {
-  const { data } = await api.get("/medical_officer/camps", { params: clean({ view, page }) });
+export async function listOfficerCamps({ view, page, perPage } = {}) {
+  const { data } = await api.get("/medical_officer/camps", { params: clean({ view, page, per_page: perPage }) });
   return { camps: data.camps.map(toCamp), counts: data.counts, meta: data.meta };
 }
 
@@ -114,9 +114,9 @@ function toDonor(d) {
 }
 
 /** GET /medical_officer/donors → { donors, meta (incl. registered), districts } */
-export async function listOfficerDonors({ q, bloodGroup, district, status, page } = {}) {
+export async function listOfficerDonors({ q, bloodGroup, district, status, page, perPage } = {}) {
   const { data } = await api.get("/medical_officer/donors", {
-    params: clean({ q, blood_group: bloodGroup, district, status, page }),
+    params: clean({ q, blood_group: bloodGroup, district, status, page, per_page: perPage }),
   });
   return { donors: data.donors.map(toDonorRow), meta: data.meta, districts: data.districts };
 }
@@ -144,9 +144,9 @@ export async function updateOfficerDonor(id, changes, reason) {
  * GET /medical_officer/candidates → { candidates, meta, cutoff, ruleSet, excluded, districts }
  * lastBefore (YYYY-MM-DD) can only make the rule stricter. No active rule set → 422 (fail closed).
  */
-export async function listCandidates({ bloodGroup, district, lastBefore, page } = {}) {
+export async function listCandidates({ bloodGroup, district, lastBefore, page, perPage } = {}) {
   const { data } = await api.get("/medical_officer/candidates", {
-    params: clean({ blood_group: bloodGroup, district, last_before: lastBefore, page }),
+    params: clean({ blood_group: bloodGroup, district, last_before: lastBefore, page, per_page: perPage }),
   });
   return {
     candidates: data.candidates.map((c) => ({
@@ -189,8 +189,8 @@ function toRecipient(l) {
 }
 
 /** GET /medical_officer/campaigns → { campaigns, meta } newest first */
-export async function listCampaigns({ page } = {}) {
-  const { data } = await api.get("/medical_officer/campaigns", { params: clean({ page }) });
+export async function listCampaigns({ page, perPage } = {}) {
+  const { data } = await api.get("/medical_officer/campaigns", { params: clean({ page, per_page: perPage }) });
   return { campaigns: data.campaigns.map(toCampaign), meta: data.meta };
 }
 

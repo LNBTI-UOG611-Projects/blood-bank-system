@@ -45,9 +45,9 @@ export async function getManagerDashboard() {
 }
 
 /** GET /bank_manager/blood_units → { units, meta } */
-export async function listBloodUnits({ bloodGroup, componentType, status, expiring, q, page } = {}) {
+export async function listBloodUnits({ bloodGroup, componentType, status, expiring, q, page, perPage } = {}) {
   const { data } = await api.get("/bank_manager/blood_units", {
-    params: clean({ blood_group: bloodGroup, component_type: componentType, status, expiring: expiring ? "1" : "", q, page }),
+    params: clean({ blood_group: bloodGroup, component_type: componentType, status, expiring: expiring ? "1" : "", q, page, per_page: perPage }),
   });
   return {
     units: data.blood_units.map((u) => ({
@@ -136,8 +136,8 @@ export async function releaseReservation(id, reason) {
 }
 
 /** GET /bank_manager/audit_events → { events, meta } — this bank's staff only */
-export async function listBankActivity({ actionPrefix, page } = {}) {
-  const { data } = await api.get("/bank_manager/audit_events", { params: clean({ action_prefix: actionPrefix, page }) });
+export async function listBankActivity({ actionPrefix, page, perPage } = {}) {
+  const { data } = await api.get("/bank_manager/audit_events", { params: clean({ action_prefix: actionPrefix, page, per_page: perPage }) });
   return {
     events: data.audit_events.map((e) => ({
       id: e.id, createdAt: e.created_at, action: e.action, outcome: e.outcome,
