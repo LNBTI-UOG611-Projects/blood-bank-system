@@ -179,3 +179,34 @@ Authorization: Bearer {{campToken}}
 ### 129. Donor reads sms notices of camp manager (expect 403)
 GET http://localhost:3000/api/v1/camp_manager/sms_notices
 Authorization: Bearer {{donorToken}}
+
+### 130. Sponsor offers for my blood bank's camps (expect 200, no money fields)
+GET http://localhost:3000/api/v1/camp_manager/sponsorships
+Authorization: Bearer {{campToken}}
+
+> {% client.global.set("offerId", response.body.sponsorships[0].id); %}
+
+### 131. Accept an offer (expect 200, status = accepted; needs a proposed offer)
+POST http://localhost:3000/api/v1/camp_manager/sponsorships/{{offerId}}/decide
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "decision": "accepted" }
+
+### 132. Decide again (expect 422, "This offer was already decided")
+POST http://localhost:3000/api/v1/camp_manager/sponsorships/{{offerId}}/decide
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "decision": "accepted" }
+
+### 133. Invalid decision (expect 422)
+POST http://localhost:3000/api/v1/camp_manager/sponsorships/{{offerId}}/decide
+Authorization: Bearer {{campToken}}
+Content-Type: application/json
+
+{ "decision": "maybe" }
+
+### 134. Donor reads sponsor offers (expect 403)
+GET http://localhost:3000/api/v1/camp_manager/sponsorships
+Authorization: Bearer {{donorToken}}
