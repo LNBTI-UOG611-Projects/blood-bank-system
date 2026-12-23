@@ -117,7 +117,7 @@ export default function OfficerStats() {
                 <tbody>
                   {camps.nextPending.map((c, i) => (
                     <tr key={c.id}>
-                      <td>{c.venue}<span className="muted">{c.name}</span></td>
+                      <td className="cell-main">{c.venue}<span className="muted">{c.name}</span></td>
                       <td style={{ whiteSpace: "nowrap" }}>{campDate(c.startsAt)}</td>
                       <td className="num">{c.expectedDonors ?? "—"}</td>
                       <td className="num">

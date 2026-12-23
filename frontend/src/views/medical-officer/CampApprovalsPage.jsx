@@ -114,7 +114,7 @@ export default function CampApprovalsPage() {
                   const active = selected?.id === c.id;
                   return (
                     <tr key={c.id} className={active ? "is-selected" : undefined} aria-selected={active}>
-                      <td>{c.venue}<span className="muted">{c.district}</span></td>
+                      <td className="cell-main">{c.venue}<span className="muted">{c.district}</span></td>
                       <td>{c.managerName || "—"}</td>
                       <td style={{ whiteSpace: "nowrap" }}>{campDate(c.startsAt, true)}</td>
                       <td className="num">{c.expectedDonors ?? "—"}</td>

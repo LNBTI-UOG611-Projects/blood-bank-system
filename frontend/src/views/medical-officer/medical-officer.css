@@ -13,7 +13,7 @@
 .officer-row { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--space-5, 1.25rem); align-items: start; }
 .officer-row--review { grid-template-columns: minmax(0, 1fr) 400px; }
 .officer-row__button { margin-top: var(--space-4); }
-@media (max-width: 1100px) { .officer-row, .officer-row--review { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .officer-row, .officer-row--review { grid-template-columns: minmax(0, 1fr); } }
 
 /* Low stock tiles */
 .stock-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
@@ -38,7 +38,7 @@
 @media (max-width: 860px) { .donor-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .donor-filters { grid-template-columns: 1fr; } }
 .officer-row--donors { grid-template-columns: minmax(0, 1fr) 320px; }
-@media (max-width: 1100px) { .officer-row--donors { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .officer-row--donors { grid-template-columns: minmax(0, 1fr); } }
 .donor-count { margin: -0.5rem 0 var(--space-3); font-size: 0.85rem; }
 .row-pick { cursor: pointer; }
 .row-pick:hover td { background: var(--color-bg); }
@@ -103,5 +103,5 @@
 .past-callups .row-actions .btn + .btn { margin-left: 4px; }
 .attempts { font-size: 0.78rem; }
 .reply-cell { white-space: nowrap; }
-/* visually-hidden labels are position:absolute: keep them inside the scrolling table, not the page */
-.officer-row--callup .table-wrap, .past-callups .table-wrap { position: relative; }
+.donor-panel { scroll-margin-top: 84px; } /* stays clear of the sticky phone top bar */
+.cell-main { min-width: 11rem; } /* the main text column of a table: no 1-word-per-line on phones (the table scrolls instead) */

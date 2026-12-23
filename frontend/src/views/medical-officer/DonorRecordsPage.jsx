@@ -100,7 +100,13 @@ export default function DonorRecordsPage() {
   const filtered = JSON.stringify({ ...filters, page: 1 }) !== JSON.stringify(EMPTY);
 
   const set = (field) => (e) => setFilters((f) => ({ ...f, [field]: e.target.value, page: 1 }));
-  const select = (id) => setParams({ donor: String(id) }, { replace: true });
+  const select = (id) => {
+    setParams({ donor: String(id) }, { replace: true });
+    // One-column layout (phones, tablets): the record panel sits under the long list, so bring it into view
+    if (window.matchMedia("(max-width: 1100px)").matches) {
+      requestAnimationFrame(() => document.querySelector(".donor-panel")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
+  };
 
   return (
     <>
@@ -144,8 +150,8 @@ export default function DonorRecordsPage() {
                   const active = d.id === selectedId;
                   return (
                     <tr key={d.id} className={`row-pick${active ? " is-selected" : ""}`} onClick={() => select(d.id)}>
-                      <td><code>{d.donorCode}</code></td>
-                      <td>
+                      <td style={{ whiteSpace: "nowrap" }}><code>{d.donorCode}</code></td>
+                      <td style={{ whiteSpace: "nowrap" }}>
                         {/* The name is a button, so the keyboard (Tab + Enter) can pick a donor too */}
                         <button type="button" className="link-button" aria-pressed={active} onClick={() => select(d.id)}>
                           {d.fullName}
