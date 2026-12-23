@@ -275,6 +275,7 @@ textarea {
 
 /* Data tables: scroll sideways on small screens instead of squashing */
 .table-wrap {
+  position: relative; /* keeps visually-hidden labels (position: absolute) inside the scroll area, not the page */
   overflow-x: auto;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
