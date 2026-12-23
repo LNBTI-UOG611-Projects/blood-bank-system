@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import FilterPanel from "../../components/FilterPanel";
 import FormField from "../../components/FormField";
 import Pagination from "../../components/Pagination";
 import { BloodGroupChip, Card, EmptyState, PageHeader, Skeleton, SkeletonRows, StatusBadge } from "../../components/ui";
 import useLoader from "../../controllers/useLoader";
 import { apiError } from "../../services/admin.service";
 import { getOfficerDonor, listOfficerDonors } from "../../services/medicalOfficer.service";
-import { BLOOD_GROUPS, DONOR_STATUSES } from "../../utils/schema";
+import { BLOOD_GROUPS, DONOR_STATUSES, PAGE_SIZE } from "../../utils/schema";
 import DonorEditModal from "./DonorEditModal";
 import DonorHistoryModal from "./DonorHistoryModal";
 import { campDate } from "./format";
@@ -93,11 +94,12 @@ export default function DonorRecordsPage() {
   const [editing, setEditing] = useState(null);
   const [version, setVersion] = useState(0); // bumped after a save: reloads the list and the panel
   const [filters, setFilters] = useState(EMPTY);
-  const result = useLoader(() => listOfficerDonors(filters), JSON.stringify({ ...filters, version }));
+  const result = useLoader(() => listOfficerDonors({ ...filters, perPage: PAGE_SIZE }), JSON.stringify({ ...filters, version }));
   const donors = result.data?.donors || [];
   const pickedId = Number(params.get("donor"));
   const selectedId = donors.some((d) => d.id === pickedId) ? pickedId : donors[0]?.id;
   const filtered = JSON.stringify({ ...filters, page: 1 }) !== JSON.stringify(EMPTY);
+  const extraSet = ["bloodGroup", "district", "status"].filter((k) => filters[k]).length;
 
   const set = (field) => (e) => setFilters((f) => ({ ...f, [field]: e.target.value, page: 1 }));
   const select = (id) => {
@@ -112,15 +114,17 @@ export default function DonorRecordsPage() {
     <>
       <PageHeader icon="user" title="Donor records" description="Search and review registered donors." />
 
-      <div className="toolbar donor-filters">
-        <FormField label="Search" name="q" type="search" placeholder="Name, ID or phone" value={filters.q} onChange={set("q")} />
+      <FilterPanel active={extraSet}
+        onClear={() => setFilters((f) => ({ ...EMPTY, q: f.q }))}
+        search={<FormField label="Search" name="q" type="search" icon="search" placeholder="Name, ID or phone"
+          value={filters.q} onChange={set("q")} />}>
         <FormField label="Blood group" name="bloodGroup" as="select" placeholder="All"
           options={BLOOD_GROUPS.map((g) => ({ value: g, label: g }))} value={filters.bloodGroup} onChange={set("bloodGroup")} />
         <FormField label="District" name="district" as="select" placeholder="All"
           options={(result.data?.districts || []).map((d) => ({ value: d, label: d }))} value={filters.district} onChange={set("district")} />
         <FormField label="Status" name="status" as="select" placeholder="All"
           options={Object.entries(DONOR_STATUSES).map(([value, s]) => ({ value, label: s.label }))} value={filters.status} onChange={set("status")} />
-      </div>
+      </FilterPanel>
 
       {result.error && (
         <p className="alert alert--error" role="alert"><strong>Could not load donors.</strong> {apiError(result.error).message}</p>
@@ -172,7 +176,7 @@ export default function DonorRecordsPage() {
                 action={filtered && <button type="button" className="btn btn--ghost" onClick={() => setFilters(EMPTY)}>Clear filters</button>} />
             )}
           </div>
-          {result.data?.meta && result.data.meta.pages > 1 && (
+          {result.data?.meta && (
             <Pagination page={result.data.meta.page} pages={result.data.meta.pages} total={result.data.meta.total} noun="donors"
               onChange={(page) => setFilters((f) => ({ ...f, page }))} />
           )}

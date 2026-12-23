@@ -9,6 +9,7 @@ import { apiError } from "../../services/admin.service";
 import { approveCamp, listOfficerCamps, rejectCamp } from "../../services/medicalOfficer.service";
 import { formatDateTime } from "../../utils/format";
 import { campDate, campDay, campTime } from "./format";
+import { PAGE_SIZE } from "../../utils/schema";
 import "./medical-officer.css";
 
 // Figma tabs → API views. "Rejected" camps go back to the camp manager as drafts with a reason.
@@ -27,7 +28,7 @@ export default function CampApprovalsPage() {
   const [comment, setComment] = useState("");
   const [commentError, setCommentError] = useState("");
   const [saving, setSaving] = useState(null); // "approve" | "reject"
-  const result = useLoader(() => listOfficerCamps(filters), JSON.stringify({ ...filters, reload }));
+  const result = useLoader(() => listOfficerCamps({ ...filters, perPage: PAGE_SIZE }), JSON.stringify({ ...filters, reload }));
 
   const camps = result.data?.camps || [];
   const counts = result.data?.counts || {};
@@ -131,7 +132,7 @@ export default function CampApprovalsPage() {
             </table>
             {result.data && !camps.length && !result.error && <EmptyState icon="calendar" title={tab.empty} text={tab.text} />}
           </div>
-          {result.data?.meta && result.data.meta.pages > 1 && (
+          {result.data?.meta && (
             <Pagination page={result.data.meta.page} pages={result.data.meta.pages} total={result.data.meta.total} noun="camps"
               onChange={(page) => setFilters((f) => ({ ...f, page }))} />
           )}

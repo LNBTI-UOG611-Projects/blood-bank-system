@@ -6,6 +6,7 @@ import useLoader from "../../controllers/useLoader";
 import useToast from "../../controllers/useToast";
 import { apiError } from "../../services/admin.service";
 import { cancelCampaign, deliverCampaign, listCampaigns } from "../../services/medicalOfficer.service";
+import { PAGE_SIZE } from "../../utils/schema";
 import { campDate } from "./format";
 import CampaignDetailModal from "./CampaignDetailModal";
 
@@ -20,7 +21,7 @@ export default function PastCallUps({ reloadKey, onChanged }) {
   const [openId, setOpenId] = useState(null);
   const [cancelling, setCancelling] = useState(null);
   const [sendingId, setSendingId] = useState(null);
-  const result = useLoader(() => listCampaigns({ page }), JSON.stringify({ page, reload, reloadKey }));
+  const result = useLoader(() => listCampaigns({ page, perPage: PAGE_SIZE }), JSON.stringify({ page, reload, reloadKey }));
   const data = result.data;
 
   const changed = () => {
@@ -106,7 +107,7 @@ export default function PastCallUps({ reloadKey, onChanged }) {
           <EmptyState icon="mail" title="No call-ups yet" text="Select donors above and send your first simulated call-up." />
         )}
       </div>
-      {data?.meta && data.meta.pages > 1 && (
+      {data?.meta && (
         <Pagination page={data.meta.page} pages={data.meta.pages} total={data.meta.total} noun="call-ups" onChange={setPage} />
       )}
       <p className="edit-note">* Simulated delivery. No real SMS is sent by this prototype.</p>
