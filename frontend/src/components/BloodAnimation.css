@@ -1,0 +1,113 @@
+.blood-anim {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  overflow: visible;
+}
+
+/* Drop */
+.blood-anim__heart {
+  transform-origin: 160px 150px;
+  animation: blood-beat 1.6s ease-in-out infinite;
+}
+
+/* White drop (like a blood bag) that fills with red */
+.blood-anim__glass {
+  fill: rgb(255 255 255 / 0.96);
+}
+
+.blood-anim__outline {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+.blood-anim__shine {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+/* Liquid: two waves sliding sideways, level rising and falling a little */
+.blood-anim__level {
+  animation: blood-level 6s ease-in-out infinite;
+}
+
+.blood-anim__wave.front {
+  fill: #d32f2f;
+  animation: blood-wave 3.2s linear infinite;
+}
+
+.blood-anim__wave.back {
+  fill: #ef9a9a;
+  animation: blood-wave 5s linear infinite reverse;
+}
+
+/* Heartbeat line draws itself, then fades */
+.blood-anim__ecg {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.9);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: blood-ecg 3.2s ease-in-out infinite;
+}
+
+/* Small drops and a cross floating up */
+.blood-anim__bubble,
+.blood-anim__plus {
+  fill: rgb(255 255 255 / 0.35);
+  animation: blood-float 7s ease-in-out infinite;
+}
+
+.blood-anim__bubble.b2 { animation-delay: 2s; }
+.blood-anim__bubble.b3 { animation-delay: 4s; }
+.blood-anim__plus { animation-delay: 1s; }
+
+@keyframes blood-beat {
+  0%, 40%, 100% { transform: scale(1); }
+  12% { transform: scale(1.045); }
+  24% { transform: scale(1.015); }
+}
+
+@keyframes blood-level {
+  0%, 100% { transform: translateY(6px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes blood-wave {
+  from { transform: translateX(0); }
+  to { transform: translateX(-80px); }
+}
+
+@keyframes blood-ecg {
+  0% { stroke-dashoffset: 420; opacity: 1; }
+  60% { stroke-dashoffset: 0; opacity: 1; }
+  85%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes blood-float {
+  0% { transform: translateY(12px); opacity: 0; }
+  20%, 70% { opacity: 1; }
+  100% { transform: translateY(-36px); opacity: 0; }
+}
+
+/* Less motion requested: a still picture */
+@media (prefers-reduced-motion: reduce) {
+  .blood-anim__heart,
+  .blood-anim__level,
+  .blood-anim__wave,
+  .blood-anim__bubble,
+  .blood-anim__plus {
+    animation: none;
+  }
+
+  .blood-anim__ecg {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
