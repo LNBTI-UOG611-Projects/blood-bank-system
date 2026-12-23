@@ -1,5 +1,7 @@
 import { useState } from "react";
+import FilterPanel from "../../components/FilterPanel";
 import FormField from "../../components/FormField";
+import Pagination from "../../components/Pagination";
 import ReasonModal from "../../components/ReasonModal";
 import Icon from "../../components/Icon";
 import { PageHeader, SkeletonRows } from "../../components/ui";
@@ -9,6 +11,7 @@ import { BANK_TYPE_LABELS, INSTITUTION_KIND_LABELS } from "../../utils/roles";
 import { activateInstitution, apiError, deactivateInstitution, listInstitutions } from "../../services/admin.service";
 import InstitutionFormModal from "./InstitutionFormModal";
 import LinksModal from "./LinksModal";
+import { PAGE_SIZE } from "../../utils/schema";
 import "./admin.css";
 
 const KIND_TABS = [
@@ -26,6 +29,7 @@ export default function InstitutionsPage() {
   const toast = useToast();
   const [search, setSearch] = useState("");
   const [filters, setFilters] = useState({ kind: "", status: "", q: "" });
+  const [page, setPage] = useState(1);
   const [reload, setReload] = useState(0);
   const [modal, setModal] = useState(null); // { type: "form" | "deactivate" | "links", institution }
 
@@ -35,7 +39,15 @@ export default function InstitutionsPage() {
 
   const refresh = () => setReload((n) => n + 1);
   const close = () => setModal(null);
-  const list = result.data || [];
+  // The list is short and also feeds the pick-lists elsewhere, so it is loaded whole and shown 10 at a time here
+  const found = result.data || [];
+  const pages = Math.max(1, Math.ceil(found.length / PAGE_SIZE));
+  const shownPage = Math.min(page, pages);
+  const list = found.slice((shownPage - 1) * PAGE_SIZE, shownPage * PAGE_SIZE);
+  const filterBy = (change) => {
+    setFilters((f) => ({ ...f, ...change }));
+    setPage(1);
+  };
 
   const handleSaved = (inst, editing) => {
     toast.success(editing ? "Changes saved" : "Added", `${inst.name} ${editing ? "was updated" : "was added"}.`);
@@ -77,24 +89,26 @@ export default function InstitutionsPage() {
           </button>
         } />
 
-      <div className="toolbar">
-        <div className="segmented" role="group" aria-label="Show">
-          {KIND_TABS.map((tab) => (
-            <button key={tab.value} type="button" aria-pressed={filters.kind === tab.value}
-              onClick={() => setFilters((f) => ({ ...f, kind: tab.value }))}>
-              {tab.label}
-            </button>
-          ))}
-        </div>
-        <form className="toolbar__search" role="search"
-          onSubmit={(e) => { e.preventDefault(); setFilters((f) => ({ ...f, q: search.trim() })); }}>
-          <FormField label="Search" name="q" type="search" icon="search" placeholder="Name or district"
-            value={search} onChange={(e) => setSearch(e.target.value)} />
-          <button type="submit" className="btn btn--ghost toolbar__button">Search</button>
-        </form>
-        <FormField label="Status" name="status" as="select" options={STATUS_FILTER} placeholder="All"
-          value={filters.status} onChange={(e) => setFilters((f) => ({ ...f, status: e.target.value }))} />
+      <div className="segmented institution-tabs" role="group" aria-label="Show">
+        {KIND_TABS.map((tab) => (
+          <button key={tab.value} type="button" aria-pressed={filters.kind === tab.value}
+            onClick={() => filterBy({ kind: tab.value })}>
+            {tab.label}
+          </button>
+        ))}
       </div>
+      <FilterPanel active={filters.status ? 1 : 0} onClear={() => filterBy({ status: "" })}
+        search={
+          <form className="toolbar__search" role="search"
+            onSubmit={(e) => { e.preventDefault(); filterBy({ q: search.trim() }); }}>
+            <FormField label="Search" name="q" type="search" icon="search" placeholder="Name or district (press Enter)"
+              value={search} onChange={(e) => setSearch(e.target.value)} />
+            <button type="submit" className="btn btn--ghost toolbar__button">Search</button>
+          </form>
+        }>
+        <FormField label="Status" name="status" as="select" options={STATUS_FILTER} placeholder="All"
+          value={filters.status} onChange={(e) => filterBy({ status: e.target.value })} />
+      </FilterPanel>
 
       {result.error && !result.data && (
         <p className="alert alert--error" role="alert">
@@ -167,6 +181,8 @@ export default function InstitutionsPage() {
         {!result.loading && !list.length && !result.error && <p className="table-message">Nothing matches these filters.</p>}
         
       </div>
+
+      <Pagination page={shownPage} pages={pages} total={found.length} noun="places" onChange={setPage} />
 
       {modal?.type === "form" && (
         <InstitutionFormModal institution={modal.institution} defaultKind={modal.defaultKind}

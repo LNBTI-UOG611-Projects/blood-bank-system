@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import FilterPanel from "../../components/FilterPanel";
 import FormField from "../../components/FormField";
 import Pagination from "../../components/Pagination";
 import ReasonModal from "../../components/ReasonModal";
@@ -16,6 +17,7 @@ import {
 } from "../../services/admin.service";
 import UserFormModal from "./UserFormModal";
 import TempPasswordModal from "./TempPasswordModal";
+import { PAGE_SIZE } from "../../utils/schema";
 import "./admin.css";
 
 const ROLE_FILTER = Object.entries(ROLES).map(([value, r]) => ({ value, label: r.label }));
@@ -36,7 +38,7 @@ export default function UsersPage() {
   // Which pop-up is open: { type: "form" | "disable" | "reset" | "password", user, ... }
   const [modal, setModal] = useState(searchParams.get("new") ? { type: "form" } : null);
 
-  const users = useLoader(() => listUsers(filters), JSON.stringify({ ...filters, reload }));
+  const users = useLoader(() => listUsers({ ...filters, perPage: PAGE_SIZE }), JSON.stringify({ ...filters, reload }));
   const institutions = useLoader(() => listInstitutions(), "institutions");
 
   const refresh = () => setReload((n) => n + 1);
@@ -104,24 +106,27 @@ export default function UsersPage() {
           </button>
         } />
 
-      <div className="toolbar">
-        <form
-          className="toolbar__search"
-          role="search"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setFilters((f) => ({ ...f, q: search.trim(), page: 1 }));
-          }}
-        >
-          <FormField label="Search" name="q" type="search" icon="search" placeholder="Name or email"
-            value={search} onChange={(e) => setSearch(e.target.value)} />
-          <button type="submit" className="btn btn--ghost toolbar__button">Search</button>
-        </form>
+      <FilterPanel active={[filters.role, filters.status].filter(Boolean).length}
+        onClear={() => setFilters((f) => ({ ...f, role: "", status: "", page: 1 }))}
+        search={
+          <form
+            className="toolbar__search"
+            role="search"
+            onSubmit={(e) => {
+              e.preventDefault();
+              setFilters((f) => ({ ...f, q: search.trim(), page: 1 }));
+            }}
+          >
+            <FormField label="Search" name="q" type="search" icon="search" placeholder="Name or email (press Enter)"
+              value={search} onChange={(e) => setSearch(e.target.value)} />
+            <button type="submit" className="btn btn--ghost toolbar__button">Search</button>
+          </form>
+        }>
         <FormField label="Role" name="role" as="select" options={ROLE_FILTER} placeholder="All roles"
           value={filters.role} onChange={setFilter("role")} />
         <FormField label="Status" name="status" as="select" options={STATUS_FILTER} placeholder="All"
           value={filters.status} onChange={setFilter("status")} />
-      </div>
+      </FilterPanel>
 
       {users.error && !users.data && (
         <p className="alert alert--error" role="alert">

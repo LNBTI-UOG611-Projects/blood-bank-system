@@ -166,3 +166,4 @@
   .rule-grid--3, .rule-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) { .rule-grid--8 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.institution-tabs { margin-bottom: var(--space-1); }
