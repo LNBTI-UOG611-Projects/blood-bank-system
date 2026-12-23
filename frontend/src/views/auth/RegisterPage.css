@@ -1,0 +1,57 @@
+/* Donor / Sponsor choice shown as two large options */
+.account-type {
+  border: 0;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.account-type legend {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  margin-bottom: var(--space-2);
+}
+
+.account-type__option {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.account-type__option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.account-type__option strong {
+  font-size: var(--fs-body);
+}
+
+.account-type__option span {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.account-type__option:has(input:checked) {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.account-type__option:has(input:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+.account-type__error {
+  grid-column: 1 / -1;
+  color: var(--color-danger);
+  font-size: var(--fs-sm);
+}
