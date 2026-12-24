@@ -1,13 +1,9 @@
-// Camp manager API calls (FR-08, FR-09, FR-10).
-// Plan camp, Registrations and Outcomes use the REAL API. Sponsors below is still MOCK.
+// Camp manager API calls (FR-08..FR-12, FR-36..FR-39). All sections use the REAL API.
 // Synthetic data only. No money fields (AC-07).
 import api from "./api";
 import { apiError } from "./admin.service";
 
 export { apiError };
-
-// Used by the mock sponsors section below
-const wait = (value) => new Promise((resolve) => setTimeout(() => resolve(value), 150));
 
 /** Quick checks before calling the server (the server checks again). { field: "message" } */
 export function validateCamp(c) {
@@ -76,7 +72,7 @@ export async function submitForApproval(id) {
   return toCamp(data.camp);
 }
 
-// ---------- Registrations (FR-10): REAL API ----------
+// ---------- Registrations (FR-10) ----------
 /** GET /camp_manager/registrations?camp_id= */
 export async function listRegistrations(campId) {
   const { data } = await api.get("/camp_manager/registrations", { params: { camp_id: campId } });
@@ -93,36 +89,28 @@ export async function listRegistrations(campId) {
   };
 }
 
-// ---------- Camp sponsorships (FR-11, FR-12) ----------
-// MOCK. Field names follow camp_sponsorships. NO money fields (AC-07). Synthetic data only.
-const mockSponsorships = [
-  { id: 1, campName: "Town Hall camp", sponsorName: "Lanka Foods (Pvt) Ltd", supportType: "refreshments",
-    description: "Free breakfast and drinks for donors and volunteers.", quantityDetail: "200 food packs",
-    deliveryDate: "2026-12-22", status: "proposed", decidedAt: null },
-  { id: 2, campName: "Town Hall camp", sponsorName: "City Print House", supportType: "publicity",
-    description: "Posters and banners for the camp.", quantityDetail: "50 posters, 4 banners",
-    deliveryDate: "2026-12-18", status: "proposed", decidedAt: null },
-  { id: 3, campName: "University camp", sponsorName: "Gampaha Traders", supportType: "refreshments",
-    description: "Drinks for donors.", quantityDetail: "150 bottles",
-    deliveryDate: "2026-12-29", status: "accepted", decidedAt: "2026-12-10T09:00" },
-];
+// ---------- Camp sponsorships (FR-12). NO money fields (AC-07). ----------
+function toSponsorship(s) {
+  return {
+    id: s.id, campId: s.camp_id, campName: s.camp_name, sponsorName: s.sponsor_name,
+    supportType: s.support_type, description: s.description, quantityDetail: s.quantity_detail,
+    deliveryDate: s.delivery_date, status: s.status, decidedAt: s.decided_at,
+  };
+}
 
+/** GET /camp_manager/sponsorships */
 export async function listSponsorships() {
-  return wait(mockSponsorships.map((s) => ({ ...s })));
+  const { data } = await api.get("/camp_manager/sponsorships");
+  return data.sponsorships.map(toSponsorship);
 }
 
-/** Accept or decline an offer (FR-12). Only a 'proposed' offer can be decided. */
+/** POST /camp_manager/sponsorships/:id/decide (accepted | declined) */
 export async function decideSponsorship(id, decision) {
-  if (!["accepted", "declined"].includes(decision)) throw new Error("Invalid decision.");
-  const offer = mockSponsorships.find((s) => s.id === id);
-  if (!offer) throw new Error("Offer not found.");
-  if (offer.status !== "proposed") throw new Error("This offer was already decided.");
-  offer.status = decision;
-  offer.decidedAt = new Date().toISOString().slice(0, 16);
-  return wait({ ...offer });
+  const { data } = await api.post(`/camp_manager/sponsorships/${id}/decide`, { decision });
+  return toSponsorship(data.sponsorship);
 }
 
-// ---------- Camp outcomes (FR-09): REAL API ----------
+// ---------- Camp outcomes (FR-09) ----------
 function toOutcome(c) {
   return { ...toCamp(c), collected: c.collected, deferred: c.deferred };
 }
@@ -141,7 +129,7 @@ export async function saveOutcome(campId, attendedCount) {
   return toOutcome(data.camp);
 }
 
-// ---------- Camp SMS notices (FR-36..FR-39): REAL API ----------
+// ---------- Camp SMS notices (FR-36..FR-39) ----------
 function toNotice(n) {
   return {
     id: n.id, campId: n.camp_id, campName: n.camp_name, district: n.district, message: n.message_template,

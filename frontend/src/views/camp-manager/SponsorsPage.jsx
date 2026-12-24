@@ -1,7 +1,7 @@
 import { useState } from "react";
 import useLoader from "../../controllers/useLoader";
 import useToast from "../../controllers/useToast";
-import { decideSponsorship, listSponsorships } from "../../services/camp.service";
+import { apiError, decideSponsorship, listSponsorships } from "../../services/camp.service";
 import "./camp-manager.css";
 
 const STATUS_LABELS = {
@@ -23,10 +23,10 @@ export default function SponsorsPage() {
   const decide = async (offer, decision) => {
     try {
       await decideSponsorship(offer.id, decision);
-      toast.success(decision === "accepted" ? "Offer accepted" : "Offer declined", `${offer.sponsorName} was notified.`);
+      toast.success(decision === "accepted" ? "Offer accepted" : "Offer declined", `${offer.sponsorName}'s offer was ${decision}.`);
       setReload((n) => n + 1);
     } catch (err) {
-      toast.error("Could not save", err.message);
+      toast.error("Could not save", apiError(err).message);
     }
   };
 
@@ -40,7 +40,8 @@ export default function SponsorsPage() {
       <section className="camp-card">
         <h3>Offers waiting ({open.length})</h3>
         {offers.loading && !offers.data && <p className="camp-empty">Loading offers…</p>}
-        {!offers.loading && !open.length && <p className="camp-empty">No offers waiting.</p>}
+        {offers.error && !offers.data && <p className="camp-empty">{apiError(offers.error).message}</p>}
+        {offers.data && !open.length && <p className="camp-empty">No offers waiting.</p>}
         {open.length > 0 && (
           <table className="camp-table">
             <thead>
@@ -74,7 +75,7 @@ export default function SponsorsPage() {
 
       <section className="camp-card">
         <h3>Decided offers ({decided.length})</h3>
-        {!decided.length && <p className="camp-empty">Nothing decided yet.</p>}
+        {offers.data && !decided.length && <p className="camp-empty">Nothing decided yet.</p>}
         {decided.length > 0 && (
           <table className="camp-table">
             <thead>
