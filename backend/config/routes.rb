@@ -7,11 +7,11 @@ Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
       get "health", to: "health#show"
-
-      post "auth/login", to: "sessions#create"
-      post "auth/register/sponsor", to: "sponsor/registrations#create"
+      post   "auth/login",  to: "sessions#create"
       delete "auth/logout", to: "sessions#destroy"
-      get "auth/me", to: "sessions#show"
+      get    "auth/me",       to: "sessions#show"
+      post   "auth/register", to: "registrations#create"
+      post   "auth/register/sponsor", to: "sponsor/registrations#create"
 
       namespace :hospital_requester do
         resources :blood_requests, path: "requests", only: %i[index show create] do
@@ -41,6 +41,7 @@ Rails.application.routes.draw do
       end
 
       namespace :sponsor do
+        post "registrations", to: "registrations#create"
         get "dashboard", to: "dashboard#show"
         resource :profile, only: %i[show update], controller: "profile"
         resources :camps, only: %i[index show]
@@ -50,6 +51,4 @@ Rails.application.routes.draw do
       end
     end
   end
-  # Defines the root path route ("/")
-  # root "posts#index"
 end

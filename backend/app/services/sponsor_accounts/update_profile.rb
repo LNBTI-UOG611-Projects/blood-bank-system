@@ -4,7 +4,7 @@ module SponsorAccounts
     USER_ATTRIBUTES = %i[email full_name].freeze
 
     def self.call!(actor:, attributes:, ip: nil)
-      sponsor = actor.sponsor
+      sponsor = Sponsor.find_by(user_id: actor.id)
       raise ServiceError.new("Sponsor profile is unavailable", field: :profile, status: :not_found) unless sponsor
 
       values = attributes.to_h.symbolize_keys

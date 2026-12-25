@@ -1,3 +1,4 @@
+# FR-32, FR-34: issue of a reserved unit, confirmed by a SECOND technician (schema v1, table 17).
 class BloodIssue < ApplicationRecord
   STATUSES = %w[initiated confirmed cancelled].freeze
 
@@ -9,30 +10,11 @@ class BloodIssue < ApplicationRecord
 
   validates :status, inclusion: { in: STATUSES }
   validates :initiated_at, presence: true
-  validate :different_technicians
-
-  scope :for_bank, ->(bank_id) { joins(:blood_unit).where(blood_units: { blood_bank_id: bank_id }) }
-
-  def as_technician_json
-    {
-      id: id,
-      blood_request_id: blood_request_id,
-      blood_unit: blood_unit.as_technician_json,
-      reservation_id: reservation_id,
-      initiated_by: { id: initiator.id, name: initiator.full_name },
-      initiated_at: initiated_at,
-      confirmed_by: confirmer && { id: confirmer.id, name: confirmer.full_name },
-      confirmed_at: confirmed_at,
-      status: status,
-      outcome: outcome
-    }
-  end
+  validate :two_different_people
 
   private
 
-  def different_technicians
-    return if confirmed_by.blank? || confirmed_by != initiated_by
-
-    errors.add(:confirmed_by, "must be a different technician")
+  def two_different_people
+    errors.add(:confirmed_by, "must be a different technician") if confirmed_by.present? && confirmed_by == initiated_by
   end
 end

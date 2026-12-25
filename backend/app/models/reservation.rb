@@ -1,3 +1,4 @@
+# FR-20, FR-21, FR-31: holds ONE unit for ONE request for a short time (schema v1, table 16).
 class Reservation < ApplicationRecord
   STATUSES = %w[active issued cancelled expired].freeze
 
@@ -8,30 +9,12 @@ class Reservation < ApplicationRecord
 
   validates :status, inclusion: { in: STATUSES }
   validates :reserved_at, :expires_at, presence: true
-  validate :expiry_after_reservation
+  validates :release_reason, presence: true, if: -> { status == "cancelled" }
 
   scope :active, -> { where(status: "active") }
+  # Active reservations whose time is up (the sweep job turns them into "expired")
+  scope :overdue, -> { active.where("reservations.expires_at <= ?", Time.current) }
 
-  def expired?
-    expires_at <= Time.current
-  end
-
-  def as_technician_json
-    {
-      id: id,
-      blood_request_id: blood_request_id,
-      blood_unit: blood_unit.as_technician_json,
-      reserved_at: reserved_at,
-      expires_at: expires_at,
-      status: status
-    }
-  end
-
-  private
-
-  def expiry_after_reservation
-    return if reserved_at.blank? || expires_at.blank?
-
-    errors.add(:expires_at, "must be after reservation") if expires_at <= reserved_at
-  end
+  def active? = status == "active"
+  def current? = active? && expires_at > Time.current
 end

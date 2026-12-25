@@ -1,13 +1,118 @@
-import { useContext, useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
-import { AuthContext } from "../../context/AuthContext.js";
-import "./LoginPage.css";
+import { useRef, useState } from "react";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import AuthLayout from "../../layouts/AuthLayout";
+import FormField from "../../components/FormField";
+import PasswordInput from "../../components/PasswordInput";
+import Checkbox from "../../components/Checkbox";
+import Icon from "../../components/Icon";
+import { validateLogin } from "../../utils/validators";
+import useAuth from "../../controllers/useAuth";
+import useToast from "../../controllers/useToast";
+import { errorMessage } from "../../services/auth.service";
+import { dashboardPath } from "../../utils/roles";
 
 export default function LoginPage() {
-  const auth = useContext(AuthContext); const navigate = useNavigate();
-  const [email, setEmail] = useState(""); const [password, setPassword] = useState(""); const [remember, setRemember] = useState(false); const [error, setError] = useState(""); const [submitting, setSubmitting] = useState(false);
-  const homeFor = (role) => role === "technician" ? "/technician/dashboard" : role === "hospital_requester" ? "/hospital/dashboard" : role === "sponsor" ? "/sponsor/dashboard" : "/unsupported";
-  if (!auth.loading && auth.user) return <Navigate to={homeFor(auth.user.role)} replace />;
-  async function submit(event) { event.preventDefault(); setError(""); setSubmitting(true); try { const user = await auth.login(email, password, remember); navigate(homeFor(user.role), { replace: true }); } catch (requestError) { setError(requestError.response?.data?.error || "Sign-in failed. Check your email and password."); } finally { setSubmitting(false); } }
-  return <main className="login-page"><form className="login-card" onSubmit={submit}><div className="login-brand"><strong>BBDMS</strong><span>Blood Bank & Donor Management System</span></div><h1>Sign in</h1><p>Use your synthetic development account.</p>{error && <div className="login-error" role="alert">{error}</div>}<label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" /></label><label>Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" /></label><label className="login-remember"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Remember me</label><button type="submit" disabled={submitting}>{submitting ? "Signing in…" : "Sign in"}</button><Link className="login-register-link" to="/register/sponsor">Register as a sponsor</Link><small>Requester: requester@bbms.test · Technician: technician@bbms.test · Sponsor: sponsor@bbms.test</small></form></main>;
+  const { user, login } = useAuth();
+  const toast = useToast();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const [form, setForm] = useState({ email: "", password: "", remember: false });
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
+  const passwordRef = useRef(null);
+
+  // Already logged in? Go straight to your dashboard.
+  if (user) return <Navigate to={dashboardPath(user.role)} replace />;
+
+  const update = (e) => {
+    const { name, value, type, checked } = e.target;
+    setForm((f) => ({ ...f, [name]: type === "checkbox" ? checked : value }));
+    if (errors[name]) setErrors((err) => ({ ...err, [name]: undefined }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const found = validateLogin(form);
+    setErrors(found);
+    if (Object.keys(found).length) return;
+
+    setLoading(true);
+    try {
+      const loggedIn = await login(form);
+      toast.success(`Welcome back, ${loggedIn.fullName.split(" ")[0]}!`, "You have logged in successfully.");
+      // Back to the page they tried to open, if it belongs to their role; else their dashboard
+      const home = dashboardPath(loggedIn.role);
+      const wanted = location.state?.from;
+      navigate(wanted && wanted.startsWith(home) ? wanted : home, { replace: true });
+    } catch (err) {
+      // 401 → "Invalid email or password", 429 → "Too many login attempts…" (from the API)
+      toast.error("Login failed", errorMessage(err));
+      setLoading(false);
+      // Clear the password and put the cursor back, ready for another try
+      setForm((f) => ({ ...f, password: "" }));
+      passwordRef.current?.focus();
+    }
+  };
+
+  return (
+    <AuthLayout
+      headline="Every drop counts."
+      text="Manage donors, camps, testing and blood stock in one place, so the right blood reaches the right patient on time."
+    >
+      <h2 className="auth-title">Welcome back</h2>
+      <p className="auth-subtitle">Log in to continue to your dashboard.</p>
+
+      <form className="auth__form" onSubmit={handleSubmit} noValidate>
+        <FormField
+          label="Email"
+          name="email"
+          type="email"
+          autoComplete="username"
+          placeholder="name@email.com"
+          icon="mail"
+          autoFocus
+          value={form.email}
+          onChange={update}
+          error={errors.email}
+        />
+        <PasswordInput
+          name="password"
+          autoComplete="current-password"
+          placeholder="Enter your password"
+          ref={passwordRef}
+          value={form.password}
+          onChange={update}
+          error={errors.password}
+        />
+
+        <div className="auth-row">
+          <Checkbox label="Remember me" name="remember" checked={form.remember} onChange={update} />
+          <Link to="/forgot-password" className="text-link">
+            Forgot password?
+          </Link>
+        </div>
+
+        <button type="submit" className="btn btn--primary btn--lg btn--block" disabled={loading}>
+          {loading ? (
+            <>
+              <span className="spinner" aria-hidden="true" /> Logging in…
+            </>
+          ) : (
+            <>
+              <Icon name="log-in" /> Log in
+            </>
+          )}
+        </button>
+      </form>
+
+      <p className="auth-switch">
+        New donor or sponsor?{" "}
+        <Link to="/register" className="text-link">
+          Create an account
+        </Link>
+      </p>
+
+    </AuthLayout>
+  );
 }

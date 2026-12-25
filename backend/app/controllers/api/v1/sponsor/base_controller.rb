@@ -9,14 +9,14 @@ module Api
         def require_active_sponsor!
           require_role!(:sponsor)
           return if performed?
-          return if current_user.sponsor&.active?
+          return if current_sponsor&.active?
 
           render json: { error: "Sponsor profile is inactive or unavailable" },
                  status: :forbidden
         end
 
         def current_sponsor
-          current_user.sponsor
+          @current_sponsor ||= Sponsor.find_by(user_id: current_user.id)
         end
       end
     end

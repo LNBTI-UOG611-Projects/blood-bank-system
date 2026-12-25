@@ -31,7 +31,7 @@ module Sponsorships
     end
 
     def self.active_sponsor!(actor)
-      sponsor = actor.sponsor
+      sponsor = Sponsor.find_by(user_id: actor.id)
       return sponsor if sponsor&.active?
 
       raise ServiceError.new("An active sponsor profile is required", field: :sponsor)

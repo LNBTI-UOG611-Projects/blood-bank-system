@@ -15,7 +15,7 @@ class TechnicianApiTest < ActionDispatch::IntegrationTest
     @rule_set = RuleSet.create!(
       version: 100,
       label: "Synthetic test rules",
-      settings: {},
+      settings: RuleSet::DEFAULT_SETTINGS.deep_dup,
       status: "active",
       creator: @admin
     )

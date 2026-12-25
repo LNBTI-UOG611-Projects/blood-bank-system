@@ -1,7 +1,7 @@
 module Api
   module V1
     class HealthController < ApplicationController
-      skip_before_action :authenticate_user!
+        skip_before_action :authenticate_user!
 
       # GET /api/v1/health — proves Rails is running and can reach Supabase
       def show

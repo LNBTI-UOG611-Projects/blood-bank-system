@@ -1,13 +1,30 @@
-import { useContext } from "react";
-import { Navigate, Outlet } from "react-router-dom";
-import { AuthContext } from "../context/AuthContext.js";
+import { Navigate, useLocation, useParams } from "react-router-dom";
+import useAuth from "../controllers/useAuth";
+import { dashboardPath, roleFromSlug } from "../utils/roles";
 
-export default function ProtectedRoute({ allowedRoles }) {
-  const auth = useContext(AuthContext);
-  if (auth.loading) return <p className="app-loading">Restoring session…</p>;
-  if (!auth.user) return <Navigate to="/login" replace />;
-  if (!allowedRoles.includes(auth.user.role)) {
-    return <Navigate to="/unsupported" replace />;
+/**
+ * Guards the dashboard URLs. This only decides what to SHOW;
+ * the API still checks every request itself (hiding a screen is not security, PRD §7.1).
+ * - Still checking a saved token → wait.
+ * - Not logged in → /login.
+ * - Logged in, but the URL is another role's dashboard → your own dashboard.
+ */
+export default function ProtectedRoute({ children }) {
+  const { user, ready } = useAuth();
+  const { roleSlug } = useParams();
+  const location = useLocation();
+
+  if (!ready) {
+    return <p style={{ padding: "2rem", textAlign: "center" }}>Checking your session…</p>;
   }
-  return <Outlet />;
+
+  if (!user) {
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  }
+
+  if (roleFromSlug(roleSlug) !== user.role) {
+    return <Navigate to={dashboardPath(user.role)} replace />;
+  }
+
+  return children;
 }

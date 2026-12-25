@@ -1,0 +1,36 @@
+# Synthetic test institutions (FR-06). Two banks + two hospitals for scope tests.
+colombo_bank:
+  name: Colombo Blood Bank (test)
+  kind: blood_bank
+  district: Colombo
+  phone: "0110000001"
+  bank_type: national_centre
+  active: true
+
+kandy_bank:
+  name: Kandy Blood Bank (test)
+  kind: blood_bank
+  district: Kandy
+  phone: "0810000001"
+  bank_type: cluster_centre
+  active: true
+
+colombo_hospital:
+  name: Colombo General Hospital (test)
+  kind: hospital
+  district: Colombo
+  phone: "0110000002"
+  active: true
+
+kandy_hospital:
+  name: Kandy Teaching Hospital (test)
+  kind: hospital
+  district: Kandy
+  phone: "0810000002"
+  active: true
+
+closed_bank:
+  name: Galle Blood Bank (test, closed)
+  kind: blood_bank
+  district: Galle
+  active: false
