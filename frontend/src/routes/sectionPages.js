@@ -8,21 +8,26 @@ import UsersPage from "../views/admin/UsersPage";
 import InstitutionsPage from "../views/admin/InstitutionsPage";
 import AuditLogPage from "../views/admin/AuditLogPage";
 import AdminStats from "../views/admin/AdminStats";
-import PlanCampPage from "../views/camp-manager/PlanCampPage";
-import UpcomingCampsPage from "../views/donor/UpcomingCampsPage";
-import RegistrationsPage from "../views/camp-manager/RegistrationsPage";
-import MyDonationsPage from "../views/donor/MyDonationsPage";
-import SmsPreferencesPage from "../views/donor/SmsPreferencesPage";
-import SponsorsPage from "../views/camp-manager/SponsorsPage";
-import CampOutcomesPage from "../views/camp-manager/CampOutcomesPage";
-import ProfilePage from "../views/donor/ProfilePage";
 import RuleSettingsPage from "../views/admin/RuleSettingsPage";
 import ManagerStats from "../views/bank-manager/ManagerStats";
 import InventoryPage from "../views/bank-manager/InventoryPage";
 import RequestsPage from "../views/bank-manager/RequestsPage";
 import ReservationsPage from "../views/bank-manager/ReservationsPage";
 import BankActivityPage from "../views/bank-manager/BankActivityPage";
+import CallUpCampaignPage from "../views/medical-officer/CallUpCampaignPage";
+import CampApprovalsPage from "../views/medical-officer/CampApprovalsPage";
+import DonorRecordsPage from "../views/medical-officer/DonorRecordsPage";
+import EligibleDonorsPage from "../views/medical-officer/EligibleDonorsPage";
+import CampOutcomesPage from "../views/camp-manager/CampOutcomesPage";
 import CampSmsPage from "../views/camp-manager/CampSmsPage";
+import PlanCampPage from "../views/camp-manager/PlanCampPage";
+import RegistrationsPage from "../views/camp-manager/RegistrationsPage";
+import SponsorsPage from "../views/camp-manager/SponsorsPage";
+import MyDonationsPage from "../views/donor/MyDonationsPage";
+import ProfilePage from "../views/donor/ProfilePage";
+import SmsPreferencesPage from "../views/donor/SmsPreferencesPage";
+import UpcomingCampsPage from "../views/donor/UpcomingCampsPage";
+import OfficerStats from "../views/medical-officer/OfficerStats";
 
 export const SECTION_PAGES = {
   admin: {
@@ -30,6 +35,12 @@ export const SECTION_PAGES = {
     "banks-and-hospitals": InstitutionsPage,
     "rule-settings": RuleSettingsPage,
     "audit-log": AuditLogPage,
+  },
+  medical_officer: {
+    "donor-records": DonorRecordsPage,
+    "approve-camps": CampApprovalsPage,
+    "call-up-campaigns": CallUpCampaignPage,
+    "find-eligible-donors": EligibleDonorsPage,
   },
   camp_manager: {
     "plan-camp": PlanCampPage,
@@ -56,4 +67,5 @@ export const SECTION_PAGES = {
 export const HOME_STATS = {
   admin: AdminStats,
   bank_manager: ManagerStats,
+  medical_officer: OfficerStats,
 };

@@ -41,10 +41,44 @@ class DemoDataTest < ActiveSupport::TestCase
     low = Inventory::Stock.low_stock(@bank.id, RuleSet.current!).map { |w| w[:blood_group] }
     assert_equal %w[AB- O-], low.sort
 
+    assert_equal 1, DonorDeferral.active_on.joins(:donor).where("donors.full_name LIKE 'Demo donor%'").count
+
+    # "Find eligible donors" has candidates in the demo: 3 O- at Colombo (two past donors + a first-timer)
+    candidates = Campaigns::Candidates.call(blood_group: "O-", district: "Colombo")
+    assert_equal 3, candidates.donors.where("donors.full_name LIKE 'Demo donor%'").count
+
     DemoData::BankManager.clear!(out: nil)
+    assert_equal 0, DonorDeferral.joins(:donor).where("donors.full_name LIKE 'Demo donor%'").count
     assert_equal 0, BloodUnit.where("unit_code LIKE 'DEMO-%'").count
     assert_equal 0, BloodRequest.where("reference_code LIKE 'DEMO-%'").count
     assert_equal 0, Donor.where("full_name LIKE 'Demo donor%'").count
     assert Donor.exists?(real_donor.id), "real rows are never removed"
+  end
+
+  test "clear and re-seed still work after the officer sent a call-up to demo donors" do
+    officer = User.create!(email: "officer@bbms.test", full_name: "MO", role: "medical_officer", institution: @bank, password: "Synthetic#2026")
+    DemoData::BankManager.seed!(out: nil)
+    ids = Campaigns::Candidates.call(blood_group: "O-", district: "Colombo").donors.pluck(:id)
+    campaign = Campaigns::Create.call!(actor: officer, blood_group: "O-", district: "Colombo", donor_ids: ids,
+                                       message: "Please visit the blood bank this week.").campaign
+    Campaigns::Send.call!(actor: officer, campaign: campaign)
+
+    DemoData::BankManager.seed!(out: nil) # seed starts with clear!: must not hit the sms_logs foreign key
+    refute SmsCampaign.exists?(campaign.id), "a call-up left with no messages is removed too"
+    assert_equal 0, SmsLog.count
+  end
+
+  test "demo camps: 3 waiting for approval, published ones have an approver, clear removes only demo camps" do
+    User.create!(email: "campmanager@bbms.test", full_name: "CM", role: "camp_manager", institution: @bank, password: "Synthetic#2026")
+    User.create!(email: "officer@bbms.test", full_name: "MO", role: "medical_officer", institution: @bank, password: "Synthetic#2026")
+
+    DemoData::MedicalOfficer.seed!(out: nil)
+    demo = BloodCamp.where("name LIKE 'Demo camp%'")
+    assert_equal 3, demo.where(status: "pending_approval").count
+    assert demo.where(status: "published").all? { |c| c.approved_by.present? }
+    assert_equal 1, demo.where(status: "draft").where.not(rejection_reason: nil).count
+
+    DemoData::MedicalOfficer.clear!(out: nil)
+    assert_equal 0, BloodCamp.where("name LIKE 'Demo camp%'").count
   end
 end

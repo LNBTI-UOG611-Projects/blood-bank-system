@@ -1,0 +1,78 @@
+/* FilterPanel: search always visible, the other filters fold away behind "Filters". */
+.filter-panel {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.filter-panel__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.filter-panel__search {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.filter-panel__search .field { margin-bottom: 0; }
+
+.filter-panel__actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+/* Same height as the inputs next to it, so the row lines up */
+.filter-panel__toggle,
+.filter-panel__clear {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.filter-panel__toggle { gap: var(--space-2); }
+
+.filter-panel__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: var(--fw-semibold);
+}
+
+.filter-panel__chevron { transition: transform 0.18s ease; }
+.filter-panel.is-open .filter-panel__chevron { transform: rotate(180deg); }
+
+.filter-panel__body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  align-items: end;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 12px);
+  background: var(--color-surface);
+}
+
+.filter-panel__body[hidden] { display: none; }
+.filter-panel__body .field { margin-bottom: 0; }
+.filter-panel__body .checkbox-wrap { margin: 0 0 10px; }
+
+/* A panel inside a card needs no second box around its filters */
+.card .filter-panel__body { padding: 0; border: 0; background: none; }
+
+@media (max-width: 560px) {
+  .filter-panel__search { flex-basis: 100%; }
+  .filter-panel__actions { margin-left: 0; width: 100%; }
+  .filter-panel__toggle { flex: 1; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-panel__chevron { transition: none; }
+}

@@ -17,4 +17,6 @@ class Reservation < ApplicationRecord
 
   def active? = status == "active"
   def current? = active? && expires_at > Time.current
+  def current? = active? && expires_at > Time.current
+  def expired? = expires_at <= Time.current # the hold time is over (the sweep then sets status "expired")
 end

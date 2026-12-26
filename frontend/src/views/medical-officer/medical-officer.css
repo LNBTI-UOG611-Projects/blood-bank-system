@@ -1,0 +1,102 @@
+/* Medical Officer pages (Figma frames 11 and 27). Shared look comes from components/ui and theme/. */
+
+/* Red alert strip with a button on the right (dashboard: "O− stock is below the minimum") */
+.officer-alert {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap;
+  margin-bottom: var(--space-5, 1.25rem); padding: var(--space-4) var(--space-5, 1.25rem);
+  border-radius: 12px; background: var(--color-primary-light); border-left: 4px solid var(--color-primary);
+}
+.officer-alert__title { margin: 0 0 2px; font-size: 0.95rem; color: var(--color-primary); }
+.officer-alert__text { margin: 0; font-size: 0.9rem; }
+
+/* Two columns: main card + 360 px side card (dashboard) / 400 px review panel (approve camps) */
+.officer-row { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--space-5, 1.25rem); align-items: start; }
+.officer-row--review { grid-template-columns: minmax(0, 1fr) 400px; }
+.officer-row__button { margin-top: var(--space-4); }
+@media (max-width: 1100px) { .officer-row, .officer-row--review { grid-template-columns: minmax(0, 1fr); } }
+
+/* Low stock tiles */
+.stock-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.stock-tile { display: grid; gap: 6px; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: 10px; }
+.stock-tile__head { display: flex; align-items: center; justify-content: space-between; }
+.stock-tile .muted { font-size: 0.8rem; }
+.stock-tile__bar { display: block; height: 6px; border-radius: 999px; background: var(--color-bg); overflow: hidden; }
+.stock-tile__bar > span { display: block; height: 100%; min-width: 6px; border-radius: 999px; background: var(--color-primary); }
+
+/* Approve camps: selected row + review panel */
+.data-table tr.is-selected td { background: var(--color-primary-light); }
+.camp-review__name { margin: 0 0 var(--space-3); font-size: 0.95rem; }
+.camp-facts { margin: 0 0 var(--space-4); display: grid; gap: var(--space-3); }
+.camp-facts__row { display: flex; justify-content: space-between; gap: var(--space-4); font-size: 0.9rem; }
+.camp-facts__row dt { color: var(--color-text-muted); }
+.camp-facts__row dd { margin: 0; font-weight: 500; text-align: right; }
+.camp-review__form { display: grid; gap: var(--space-3); }
+.camp-review__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+
+/* Donor records (Figma frame 28): 4 equal filters, table + 320 px panel */
+.officer-row--donors { grid-template-columns: minmax(0, 1fr) 320px; }
+@media (max-width: 1100px) { .officer-row--donors { grid-template-columns: minmax(0, 1fr); } }
+.donor-count { margin: -0.5rem 0 var(--space-3); font-size: 0.85rem; }
+.row-pick { cursor: pointer; }
+.row-pick:hover td { background: var(--color-bg); }
+.row-pick.is-selected td { background: var(--color-primary-light); }
+.link-button { border: 0; background: none; padding: 0; font: inherit; color: var(--color-text); text-align: left; cursor: pointer; }
+.link-button:hover { color: var(--color-primary); text-decoration: underline; }
+.link-button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 4px; }
+.donor-panel__head { display: grid; gap: 2px; justify-items: start; margin-bottom: var(--space-4); }
+.donor-panel__head h3 { margin: 0; font-size: 1.05rem; }
+.donor-panel__head p { margin: 0 0 var(--space-1, 4px); font-size: 0.85rem; }
+.donor-panel__flags { display: flex; gap: var(--space-1, 4px); flex-wrap: wrap; justify-content: flex-end; }
+.donor-panel__note { margin: 0 0 var(--space-4); font-size: 0.78rem; color: var(--color-text-muted); }
+.donor-panel__actions { display: grid; gap: var(--space-2); }
+.history-title { margin: var(--space-4) 0 var(--space-2); font-size: 0.95rem; }
+.edit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-3); }
+@media (max-width: 560px) { .edit-grid { grid-template-columns: 1fr; } }
+.edit-flags { border: 1px solid var(--color-border); border-radius: 12px; padding: var(--space-3) var(--space-4); margin: 0 0 var(--space-3); display: grid; gap: var(--space-2); }
+.edit-flags legend { font-weight: 600; padding: 0 var(--space-2); }
+.edit-note { margin: var(--space-1, 4px) 0 0; font-size: 0.82rem; color: var(--color-text-muted); }
+
+/* Find eligible donors (Figma frame 29) */
+.candidate-filters-card { margin-bottom: 0; }
+.candidate-count { margin: -0.5rem 0 var(--space-3); font-size: 0.85rem; }
+.excluded { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+.excluded__title { font-size: 0.9rem; font-weight: var(--fw-semibold); cursor: pointer; width: fit-content; }
+.excluded[open] .excluded__title { margin-bottom: var(--space-3); }
+.excluded__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.excluded__item { padding: 4px 12px; border-radius: 999px; background: var(--color-bg); border: 1px solid var(--color-border); font-size: 0.85rem; }
+.excluded__note { margin: var(--space-2) 0 0; font-size: 0.78rem; color: var(--color-text-muted); }
+
+/* Call-up campaign (Figma frame 10): candidates on the left, 380px "Compose SMS" on the right */
+.officer-row--callup { grid-template-columns: minmax(0, 1fr) 380px; }
+.callup-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.callup-table__pick { width: 44px; }
+.callup-table__pick .checkbox-wrap { margin: 0; }
+.compose { display: grid; gap: var(--space-3); }
+.compose .field { margin-bottom: 0; }
+.compose__facts { margin: 0; }
+.sms-preview { padding: var(--space-4); border-radius: 12px; background: var(--color-bg); }
+.sms-preview__title { margin: 0 0 var(--space-2); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; color: var(--color-text-muted); }
+.sms-bubble {
+  margin: 0; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface, #fff);
+  font-size: 0.82rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.sms-bubble--spaced { margin-bottom: var(--space-3); }
+@media (max-width: 1100px) {
+  .officer-row--callup { grid-template-columns: minmax(0, 1fr); } /* minmax: the wide table scrolls inside its card */
+}
+@media (max-width: 560px) { .callup-filters { grid-template-columns: 1fr; } }
+
+/* Past call-ups + campaign detail window */
+.past-callups { margin-top: var(--space-5, 1.25rem); }
+.campaign-counts { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.campaign-counts li { padding: 4px 12px; border-radius: 999px; background: var(--color-bg); border: 1px solid var(--color-border); font-size: 0.85rem; }
+.campaign-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.campaign-toolbar__filter { display: flex; align-items: center; gap: var(--space-2); font-size: 0.85rem; }
+.campaign-toolbar__filter .field__control { width: auto; padding-block: 6px; }
+.reply-buttons { display: inline-flex; gap: 4px; margin-left: 4px; }
+.past-callups .row-actions { white-space: nowrap; text-align: right; }
+.past-callups .row-actions .btn + .btn { margin-left: 4px; }
+.attempts { font-size: 0.78rem; }
+.reply-cell { white-space: nowrap; }
+.donor-panel { scroll-margin-top: 84px; } /* stays clear of the sticky phone top bar */
+.cell-main { min-width: 11rem; } /* the main text column of a table: no 1-word-per-line on phones (the table scrolls instead) */

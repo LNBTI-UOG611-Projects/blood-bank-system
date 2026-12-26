@@ -209,80 +209,125 @@
   padding: var(--space-8);
 }
 
-/* ---------- Tablet & mobile: sidebar becomes a top bar with a scrolling menu ---------- */
+/* ---------- Wrapper around the menu + footer (desktop: just the rest of the sidebar) ---------- */
+.dash__panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+.dash__brand { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+
+.dash__burger,
+.dash__close,
+.dash__panel-head,
+.dash__backdrop {
+  display: none;
+}
+
+.dash__burger,
+.dash__close {
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.dash__burger:focus-visible,
+.dash__close:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* ---------- Tablet & mobile: slim top bar + hamburger, the menu slides in from the left ---------- */
 @media (max-width: 899px) {
   .dash {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr); /* minmax: a wide table scrolls in its card, never widens the page */
   }
 
   .dash__sidebar {
-    min-width: 0; /* let the menu scroll instead of widening the page */
-    position: static;
+    position: sticky;
+    top: 0;
+    z-index: 30;
     height: auto;
-    padding: var(--space-4) var(--gutter) var(--space-3);
+    padding: var(--space-3) var(--gutter);
     border-right: 0;
     border-bottom: 1px solid var(--color-border);
   }
 
-  .dash__sidebar {
-    position: relative;
+  .dash__burger { display: inline-flex; }
+
+  .dash__panel {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+    width: min(300px, 86vw);
+    padding: var(--space-4);
+    overflow-y: auto;
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+    box-shadow: 0 10px 40px rgb(0 0 0 / 0.18);
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform 0.22s ease, visibility 0s linear 0.22s;
   }
 
-  .dash__role {
-    display: none;
+  .dash__sidebar.is-open .dash__panel {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.22s ease;
   }
 
-  /* Phones and tablets: Log out and the avatar sit top right */
-  .dash__footer {
-    position: absolute;
-    top: var(--space-3);
-    right: var(--gutter);
-    flex-direction: row-reverse;
+  .dash__panel-head {
+    display: flex;
     align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .dash__panel-role {
     margin: 0;
-    padding: 0;
-    border: 0;
+    font-size: 0.6875rem;
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-faint);
   }
 
-  .dash__logout span,
-  .dash__profile .dash__user-text,
-  .dash__profile-arrow {
-    display: none;
+  .dash__close { display: inline-flex; }
+
+  .dash__role { display: none; }
+
+  .dash__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgb(15 18 25 / 0.45);
   }
 
-  .dash__logout {
-    min-height: 40px;
-    padding: 0 0.625rem;
-  }
+  .dash__date { display: none; }
 
-  .dash__profile {
-    padding: 2px;
-    border-radius: 50%;
-    background: transparent;
-  }
-
-  .dash__date {
-    display: none;
-  }
-
-  .dash__menu {
-    flex-direction: row;
-    overflow-x: auto;
-    gap: var(--space-1);
-    margin-top: var(--space-3);
-    scrollbar-width: none;
-  }
-
-  .dash__link {
-    white-space: nowrap;
-  }
-
-  .dash__link::before {
-    display: none;
+  .dash__topbar {
+    padding-block: var(--space-4);
   }
 
   .dash__topbar,
   .dash__content {
     padding-inline: var(--gutter);
   }
+
+  .dash__content { gap: var(--space-5); }
+}
+
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .dash__panel,
+  .dash__sidebar.is-open .dash__panel { transition: none; }
 }

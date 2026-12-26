@@ -1,4 +1,6 @@
-# FR-38, FR-39: ONE row per campaign + donor, with an attempts counter (schema v1, table 19).
+# FR-38 / FR-39: ONE logical message per campaign + donor (unique index), however many attempts.
+#   queued → delivered (simulated) | failed (can retry) | suppressed (consent gone at send time)
+#   delivered → replied (the donor answered: accepted / declined)
 class SmsLog < ApplicationRecord
   STATUSES = %w[queued delivered failed suppressed replied].freeze
   RESPONSES = %w[accepted declined].freeze
@@ -10,6 +12,9 @@ class SmsLog < ApplicationRecord
   validates :response, inclusion: { in: RESPONSES }, allow_nil: true
   validates :attempts, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validates :donor_id, uniqueness: { scope: :sms_campaign_id }
+
+  scope :to_send, -> { where(status: "queued") }
+  scope :failed, -> { where(status: "failed") }
 
   def as_api_json
     {

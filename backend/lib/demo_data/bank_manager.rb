@@ -10,7 +10,7 @@
 # Every demo row can be recognised:
 #   blood_units.unit_code       starts with "DEMO-"
 #   blood_requests.reference_code starts with "DEMO-"
-#   donors.full_name            starts with "Demo donor" (phone 0700000xxx, synthetic)
+#   donors.full_name            starts with "Demo donor" (phone 0700000xxx, synthetic); their donor_deferrals too
 #   screening_events.source_reference starts with "DEMO-"
 # All values are synthetic and are NOT clinical advice (PRD A-5, FR-06).
 module DemoData
@@ -30,6 +30,21 @@ module DemoData
       28, 30, 31, 32, 34, 36, 38, 40, 41, 43, 44, 46, 48, 50, 53
     ].freeze
     KANDY_EVERY = 7 # every 7th donation is at the Kandy bank
+
+    # Past donors for "Find eligible donors" (FR-36): their last donation was long ago, so they can be
+    # call-up candidates. A few are left out on purpose, so the excluded counts have something to show.
+    #   [blood group, district, [days ago of each completed donation], extra donor fields]
+    PAST_DONORS = [
+      ["O-", "Colombo", [160, 420], {}],
+      ["O-", "Colombo", [210], {}],
+      ["O-", "Gampaha", [135, 300, 520], {}],
+      ["O-", "Colombo", [], {}],                              # never donated: a first-time candidate
+      ["AB-", "Colombo", [190], {}],
+      ["AB-", "Kandy", [260], {}],
+      ["O-", "Colombo", [60], {}],                            # left out: donated too recently
+      ["O-", "Colombo", [300], { sms_consent: false }],       # left out: no SMS consent
+      ["AB-", "Colombo", [240], { callup_suppressed: true }]  # left out: call-ups paused
+    ].freeze
 
     LOCATIONS = { "whole_blood" => "Fridge 2, shelf A", "red_cells" => "Fridge 1, shelf B",
                   "plasma" => "Freezer 1, rack 3", "platelets" => "Platelet agitator 1" }.freeze
@@ -162,9 +177,39 @@ module DemoData
       ActiveRecord::Base.transaction do
         clear!(out: nil)
 
+        # Most demo donors agreed to SMS; a few opted out or are suppressed, so call-up filters have something to skip
         donors = p[:donors].to_h do |d|
-          [d[:key], Donor.create!(d.except(:key).merge(sms_consent: false, status: "active"))]
+          consent = d[:key] % 6 != 5
+          [d[:key], Donor.create!(d.except(:key).merge(
+            status: "active", sms_consent: consent, consent_source: consent ? "staff_form" : nil,
+            consent_at: consent ? now - 30.days : nil, do_not_contact: d[:key] == 7,
+            opted_out_at: d[:key] == 7 ? now - 3.days : nil, callup_suppressed: d[:key] == 13
+          ))]
         end
+
+        # Past donors (Demo donor 21, 22 …) with old donations at the Colombo bank
+        colombo_bank = people[:colombo]
+        PAST_DONORS.each_with_index do |(group, district, days, extra), i|
+          n = DONOR_GROUPS.size + i + 1
+          consent = extra.fetch(:sms_consent, true)
+          donor = Donor.create!(full_name: format("%s %02d", DONOR_PREFIX, n), blood_group: group, district: district,
+                                date_of_birth: "#{1970 + (n * 3 % 30)}-0#{(n % 9) + 1}-10", sex: n.even? ? "male" : "female",
+                                phone: format("0700000%03d", n), status: "active",
+                                sms_consent: consent, consent_source: consent ? "staff_form" : nil, consent_at: consent ? now - 400.days : nil,
+                                callup_suppressed: extra.fetch(:callup_suppressed, false))
+          days.each do |d|
+            Donation.create!(donor: donor, blood_bank: colombo_bank[:bank], collected_by: colombo_bank[:technician].id,
+                             collected_at: now - d.days, precheck_outcome: "passed", volume_ml: 450, status: "completed")
+          end
+        end
+
+        # Two demo deferrals (FR-23): Demo donor 03 is deferred now, Demo donor 05 had one that ended.
+        # Synthetic codes only. Real deferrals are recorded by technicians.
+        recorder = people[:colombo][:technician].id
+        DonorDeferral.create!(donor: donors[2], recorded_by: recorder, category_code: "temporary",
+                              start_date: Date.current - 5, end_date: Date.current + 25)
+        DonorDeferral.create!(donor: donors[4], recorded_by: recorder, category_code: "travel",
+                              start_date: Date.current - 120, end_date: Date.current - 60)
 
         donations = p[:donations].to_h do |d|
           bank = people[d[:bank]]
@@ -236,6 +281,11 @@ module DemoData
         counts[:screening_events] = ScreeningEvent.where(blood_unit_id: units.select(:id)).delete_all
         counts[:units] = units.delete_all
         counts[:requests] = requests.delete_all
+        # Call-ups the officer sent to demo donors: their messages go first (foreign key), then any
+        # call-up left with no messages at all, so a re-seed never fails after an SMS demo
+        counts[:sms_messages] = SmsLog.where(donor_id: donors.select(:id)).delete_all
+        counts[:sms_campaigns] = SmsCampaign.call_ups.where.not(id: SmsLog.select(:sms_campaign_id)).delete_all
+        counts[:deferrals] = DonorDeferral.where(donor_id: donors.select(:id)).delete_all
         counts[:donations] = Donation.where(donor_id: donors.select(:id)).delete_all
         counts[:donors] = donors.delete_all
       end

@@ -48,9 +48,9 @@ function toUser(u) {
 }
 
 /** GET /admin/users → { users, meta: { page, pages, total } } */
-export async function listUsers({ q, role, status, institutionId, page } = {}) {
+export async function listUsers({ q, role, status, institutionId, page, perPage } = {}) {
   const { data } = await api.get("/admin/users", {
-    params: clean({ q, role, status, institution_id: institutionId, page }),
+    params: clean({ q, role, status, institution_id: institutionId, page, per_page: perPage }),
   });
   return { users: data.users.map(toUser), meta: data.meta };
 }
@@ -172,9 +172,9 @@ function toEvent(e) {
 }
 
 /** GET /admin/audit_events → { events, meta } (opening it is itself recorded) */
-export async function listAuditEvents({ actionPrefix, outcome, from, to, page } = {}) {
+export async function listAuditEvents({ actionPrefix, outcome, from, to, page, perPage } = {}) {
   const { data } = await api.get("/admin/audit_events", {
-    params: clean({ action_prefix: actionPrefix, outcome, from, to, page }),
+    params: clean({ action_prefix: actionPrefix, outcome, from, to, page, per_page: perPage }),
   });
   return { events: data.audit_events.map(toEvent), meta: data.meta };
 }

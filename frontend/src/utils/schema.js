@@ -98,12 +98,67 @@ export const SMS_STATUSES = {
   replied: { label: "Replied", tone: "green" },
 };
 
+// sms_campaigns.status (FR-37, FR-38)
+export const CAMPAIGN_STATUSES = {
+  draft: { label: "Draft", tone: "gray" },
+  approved: { label: "Approved", tone: "blue" },
+  sending: { label: "Sending (simulated)", tone: "amber" },
+  completed: { label: "Completed", tone: "green" },
+  cancelled: { label: "Cancelled", tone: "gray" },
+};
+
+// sms_campaigns.campaign_type
+export const CAMPAIGN_TYPES = {
+  call_up: "Call-up",
+  camp_notice: "Camp notice",
+};
+
+// donors.status
+// donors.status (active | inactive) + "deferred", which the API derives from a deferral active today (FR-23)
+export const DONOR_STATUSES = {
+  active: { label: "Active", tone: "green" },
+  deferred: { label: "Deferred", tone: "amber" },
+  inactive: { label: "Inactive", tone: "gray" },
+};
+
+// Why a donor is not a call-up candidate (backend Campaigns::Candidates, FR-37). A donor can have several.
+export const CANDIDATE_EXCLUSIONS = {
+  donated_recently: "Donated too recently",
+  no_consent: "No SMS consent",
+  do_not_contact: "Asked not to be contacted",
+  paused: "Call-ups paused",
+  deferred: "Deferred today",
+  inactive: "Record closed",
+};
+
+// donor_deferrals.category_code: synthetic codes, never a medical narrative (backend DonorDeferral::CATEGORY_CODES)
+export const DEFERRAL_CATEGORIES = {
+  temporary: "Temporary",
+  short_interval: "Short interval",
+  travel: "Travel",
+  review: "Needs review",
+  other: "Other",
+};
+
+// sms_logs.response (the donor's reply)
+export const SMS_RESPONSES = {
+  accepted: { label: "Will donate", tone: "green" },
+  declined: { label: "Can't donate", tone: "gray" },
+};
+
 // rule_sets.status (FR-45)
 export const RULE_SET_STATUSES = {
   draft: { label: "Draft", tone: "amber" },
   active: { label: "Active", tone: "teal" },
   retired: { label: "Retired", tone: "gray" },
 };
+
+// Sri Lanka's 25 districts (donors.district, blood_camps.district)
+export const DISTRICTS = [
+  "Ampara", "Anuradhapura", "Badulla", "Batticaloa", "Colombo", "Galle", "Gampaha", "Hambantota", "Jaffna",
+  "Kalutara", "Kandy", "Kegalle", "Kilinochchi", "Kurunegala", "Mannar", "Matale", "Matara", "Monaragala",
+  "Mullaitivu", "Nuwara Eliya", "Polonnaruwa", "Puttalam", "Ratnapura", "Trincomalee", "Vavuniya",
+];
 
 // <StatusBadge kind="…"> looks the value up here
 export const STATUS_SETS = {
@@ -116,6 +171,9 @@ export const STATUS_SETS = {
   sponsorship: SPONSORSHIP_STATUSES,
   sms: SMS_STATUSES,
   ruleSet: RULE_SET_STATUSES,
+  campaign: CAMPAIGN_STATUSES,
+  donor: DONOR_STATUSES,
+  response: SMS_RESPONSES,
   urgency: URGENCIES,
 };
 
@@ -123,3 +181,6 @@ export const STATUS_SETS = {
 export function statusLabel(kind, value) {
   return STATUS_SETS[kind]?.[value]?.label || value;
 }
+
+// Rows per page on list screens (admin, bank manager, medical officer). Sent as ?per_page=.
+export const PAGE_SIZE = 10;

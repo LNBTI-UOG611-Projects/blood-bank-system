@@ -27,6 +27,15 @@ class AdminUsersTest < ActionDispatch::IntegrationTest
     assert json["users"].first.key?("active")
   end
 
+  test "per_page asks for shorter pages (1-100); anything else keeps the default 20" do
+    get "/api/v1/admin/users", params: { per_page: 2, page: 2 }, headers: @admin
+    assert_equal 2, json["users"].size
+    assert_equal [2, 2, (User.count / 2.0).ceil], json["meta"].values_at("page", "per_page", "pages")
+
+    get "/api/v1/admin/users", params: { per_page: 5000 }, headers: @admin
+    assert_equal 20, json["meta"]["per_page"], "too big = default, so nobody can pull the whole table in one go"
+  end
+
   test "admin filters by role, status and search text" do
     get "/api/v1/admin/users", params: { role: "technician" }, headers: @admin
     assert_equal 2, json["users"].size

@@ -275,6 +275,7 @@ textarea {
 
 /* Data tables: scroll sideways on small screens instead of squashing */
 .table-wrap {
+  position: relative; /* keeps visually-hidden labels (position: absolute) inside the scroll area, not the page */
   overflow-x: auto;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -350,7 +351,34 @@ textarea {
 
 .pagination__buttons {
   display: flex;
-  gap: var(--space-2);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1, 4px);
+}
+
+.pagination__page {
+  min-width: 34px;
+  justify-content: center;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--color-text);
+}
+
+.pagination__page:hover { background: var(--color-bg); }
+
+.pagination__page.is-current {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-weight: var(--fw-semibold);
+}
+
+.pagination__gap { padding: 0 4px; }
+
+/* Phone: arrows only, the numbers carry the meaning */
+@media (max-width: 480px) {
+  .pagination { justify-content: center; }
+  .pagination__word { display: none; }
 }
 
 /* Segmented buttons: All / Blood banks / Hospitals */

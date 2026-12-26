@@ -14,7 +14,7 @@ module Api
           requests = queue_view ? requests.queue_order : requests.order(created_at: :desc, id: :desc)
 
           rows, meta = paged(requests)
-          offset = (meta[:page] - 1) * PER_PAGE
+          offset = (meta[:page] - 1) * meta[:per_page]
           render json: {
             blood_requests: rows.each_with_index.map { |r, i| request_json(r).merge(queue_position: queue_view ? offset + i + 1 : nil) },
             meta: meta

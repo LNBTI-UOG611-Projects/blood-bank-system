@@ -7,6 +7,7 @@ import { listBankActivity } from "../../services/bankManager.service";
 import { apiError } from "../../services/admin.service";
 import { ROLES } from "../../utils/roles";
 import { formatDateTime } from "../../utils/format";
+import { PAGE_SIZE } from "../../utils/schema";
 import "./bank-manager.css";
 
 // Teammates: add a label here when your feature records a new action
@@ -31,7 +32,7 @@ const OUTCOME_BADGE = { success: "badge--green", failure: "badge--amber", denied
 /** Manager › Bank activity: what this bank's staff did (read-only, PRD §3). Opening it is recorded. */
 export default function BankActivityPage() {
   const [filters, setFilters] = useState({ actionPrefix: "", page: 1 });
-  const result = useLoader(() => listBankActivity(filters), JSON.stringify(filters));
+  const result = useLoader(() => listBankActivity({ ...filters, perPage: PAGE_SIZE }), JSON.stringify(filters));
   const events = result.data?.events || [];
 
   return (

@@ -29,10 +29,13 @@ These model files exist. Add your methods to them; never make a second model for
 | `Reservation`, `BloodIssue`, `Donation`, `ScreeningEvent` | Associations, validations that match the database CHECKs |
 | `RuleSet` | `RuleSet.current!` (fails closed), `expiry_days_for`, `low_stock_for`, `reservation_minutes` |
 | `BloodTypes` | `GROUPS`, `COMPONENTS` |
+| `DonorDeferral` | `CATEGORY_CODES`, `active_on(date)` scope, `active?`. Technicians record deferrals (FR-23); the Medical Officer only reads them |
+| `SmsCampaign` | `TYPES` (`camp_notice`, `call_up`), `STATUSES`, `MAX_LENGTH` (320), the word check that keeps screening/diagnosis words out of messages (FR-39), `label` |
+| `SmsLog` | ONE row per campaign + donor (unique index). `STATUSES` (`queued` → `delivered` / `failed` / `suppressed` → `replied`), `RESPONSES` (`accepted`, `declined`) |
 | `Inventory::Stock` (service) | `counts(bank_id)`: stock numbers for ANY screen (hospital requesters see only these counts) |
 
-Models for sponsors, appointments, camp_sponsorships, donor_deferrals, sms_campaigns and sms_logs are not
-made yet. The owner of that feature creates them (file name = singular table name, e.g. `sponsor.rb`).
+Models for sponsors, appointments and camp_sponsorships are not made yet. The owner of that feature creates
+them (file name = singular table name, e.g. `sponsor.rb`).
 
 ## 3. Exact values, never typed by hand
 
@@ -51,13 +54,56 @@ made yet. The owner of that feature creates them (file name = singular table nam
 "Demo donor NN"). `rails demo:clear` removes only those rows. Screens read the real tables, so when real
 features write real rows, **no code changes**.
 
-## 6. When you merge dev/amanda
+## 6. SMS: simulated only (FR-38)
+
+Every SMS goes through `Sms::SimulatedGateway.deliver(phone:, body:, attempt:)`. Nothing leaves the server and
+"delivered" means *simulated* delivered. Same input, same answer: a phone ending in 9 fails on its first attempt
+and is delivered on a retry, so demos and tests always behave the same.
+
+**Medical Officer call-ups** (`/api/v1/medical_officer/…`, role `medical_officer`, own blood bank only):
+
+| Method + path | What it does |
+|---|---|
+| `GET candidates?blood_group&district&last_before&page&per_page` | Donors to review (active, SMS consent, not opted out or paused, no active deferral, last donation before the rule-set cutoff). Masked phones only. 422 without an active rule set |
+| `GET campaigns?page&per_page` | Call-ups of this bank, newest first, with message counts |
+| `GET campaigns/:id?status&page&per_page` | One call-up and its recipients |
+| `POST campaigns` `{blood_group, district, last_before, donor_ids, message}` | Makes a DRAFT. The server checks every donor again; one `queued` log each; `skipped` = no longer candidates |
+| `POST campaigns/:id/deliver` | Approves (the caller is the approver) and sends the queued messages |
+| `POST campaigns/:id/retry_failed` | Sends the FAILED messages again, on the same log (attempts + 1) |
+| `POST campaigns/:id/cancel` `{reason}` | Drafts only; the reason goes in the audit log |
+| `POST campaigns/:id/reply` `{log_id, response}` | Saves the donor's answer on a delivered message |
+
+Services: `Campaigns::Candidates`, `Campaigns::Create`, `Campaigns::Send`, `Campaigns::RecordReply`,
+`Campaigns::Cancel`. Consent is checked again on every attempt: a donor who opted out, was paused or deferred
+since the list was made becomes `suppressed`, not sent.
+
+**Camp notices (camp manager)** use the same tables: `SmsCampaign` with `campaign_type: "camp_notice"` and a
+`camp_id` (no blood group, no rule set), sent through the same gateway. **A donor's reply** to any SMS sets
+`sms_logs.status = "replied"` and `response` (`accepted` / `declined`).
+
+## 7. Lists and filters on screens
+
+- Lists accept `?per_page=` (1–100; anything else keeps the list's default). Screens send
+  `PAGE_SIZE` (10) from `src/utils/schema.js` and show `<Pagination>` with page numbers.
+- Filters: `<FilterPanel search={…} active={n} onClear={…}>` keeps the main search visible and folds the
+  other filters behind a "Filters" button (phone and desktop).
+
+## 8. Getting `main` into your branch
+
+`main` has the landing, login and register pages (PR #11) with a cut-down `schema.rb`, `seeds.rb` and
+`routes.rb`. The full versions, all 9 migrations and the shared models are on `dev/amanda` until the next
+approved merge.
 
 ```
+git checkout dev/<your-name>
 git fetch origin
-git merge origin/dev/amanda
-# conflict in backend/db/schema.rb → take either side, then:
-cd backend
-rails db:migrate
-rails db:seed
+git merge --no-commit --no-ff origin/main   # preview: see the conflicts first
+git status
 ```
+
+- Shared auth files (App.jsx, AuthProvider, ProtectedRoute, api.js, auth.service.js, LoginPage, sessions /
+  application controllers, User, Institution, AuditEvent, Audit): keep **main's** version.
+- `schema.rb`, `seeds.rb`, migrations and shared models: take **dev/amanda's** version
+  (`git checkout origin/dev/amanda -- <file>`), never main's cut-down copy.
+- `routes.rb` and `routes/AppRoutes.jsx`: keep main's part and add your own routes below it.
+- Then `git add -A`, commit, `npm run test:api`, push. Unsure about a conflict? Ask before committing.
