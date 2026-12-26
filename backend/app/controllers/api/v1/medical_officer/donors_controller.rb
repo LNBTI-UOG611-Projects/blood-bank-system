@@ -17,24 +17,24 @@ module Api
         def index
           # Count first, THEN add the two extra columns to this page's rows only:
           # COUNT(...) cannot include "AS" columns (PG::SyntaxError)
-          rows, meta = paged(filtered(Donor.all).order(id: :desc))
+          rows, meta = paged(filtered(::Donor.all).order(id: :desc))
           rows = rows.select("donors.*", "#{LAST_DONATION} AS last_donation_at", "#{deferral_sql} AS deferred_now")
           render json: {
             donors: rows.map { |d| row_json(d) },
-            meta: meta.merge(registered: Donor.count),
-            districts: Donor.distinct.order(:district).pluck(:district)
+            meta: meta.merge(registered: ::Donor.count),
+            districts: ::Donor.distinct.order(:district).pluck(:district)
           }
         end
 
         # GET /api/v1/medical_officer/donors/:id — the panel and the full history
         def show
-          render json: { donor: detail_json(Donor.find(params[:id])) }
+          render json: { donor: detail_json(::Donor.find(params[:id])) }
         end
 
         # PATCH /api/v1/medical_officer/donors/:id
         #   { "donor": { "phone": "0771234567", "do_not_contact": true }, "reason": "Donor phoned to opt out" }
         def update
-          donor = Donors::UpdateRecord.call!(actor: current_user, donor: Donor.find(params[:id]), attrs: update_params,
+          donor = Donors::UpdateRecord.call!(actor: current_user, donor: ::Donor.find(params[:id]), attrs: update_params,
                                              reason: params[:reason], ip: request.remote_ip)
           render json: { donor: detail_json(donor) }
         end
@@ -48,7 +48,7 @@ module Api
 
         def today = Date.current
 
-        def deferral_sql = Donor.sanitize_sql_array([ACTIVE_DEFERRAL, { today: today }])
+        def deferral_sql = ::Donor.sanitize_sql_array([ACTIVE_DEFERRAL, { today: today }])
 
         def filtered(donors)
           q = params[:q].to_s.strip
@@ -60,7 +60,7 @@ module Api
           elsif compact.match?(/\A\d{1,5}\z/)                        # a short number → donor ID
             donors = donors.where(id: compact.to_i)
           elsif q.present?
-            like = "%#{Donor.sanitize_sql_like(q)}%"
+            like = "%#{::Donor.sanitize_sql_like(q)}%"
             donors = donors.where("donors.full_name ILIKE :like OR donors.phone LIKE :like", like: like)
           end
           donors = donors.where(blood_group: params[:blood_group]) if BloodTypes::GROUPS.include?(params[:blood_group])

@@ -25,7 +25,7 @@ module Api
               next_published: upcoming.includes(:manager).order(:starts_at, :id).limit(3).map { |c| camp_summary(c) }
             },
             donors: {
-              active: Donor.where(status: "active").count,
+              active: ::Donor.where(status: "active").count,
               contactable: contactable.count,
               contactable_by_group: BloodTypes::GROUPS.index_with { |g| 0 }.merge(contactable.group(:blood_group).count.slice(*BloodTypes::GROUPS))
             },
@@ -40,7 +40,7 @@ module Api
         # Who may receive an SMS at all (FR-37): active, consented, not opted out, not suppressed.
         # This is NOT eligibility to donate — the officer still reviews every candidate.
         def contactable_donors
-          Donor.where(status: "active", sms_consent: true, do_not_contact: false, callup_suppressed: false)
+          ::Donor.where(status: "active", sms_consent: true, do_not_contact: false, callup_suppressed: false)
         end
 
         # Call-up campaigns of this bank started this month (Sri Lanka time), and how many donors replied.

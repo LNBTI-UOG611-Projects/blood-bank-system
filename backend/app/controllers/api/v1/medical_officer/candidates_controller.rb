@@ -19,7 +19,7 @@ module Api
             rule_set: { id: result.rule_set.id, version: result.rule_set.version,
                         donation_interval_days: result.rule_set.donation_interval_days },
             excluded: result.excluded,
-            districts: Donor.distinct.order(:district).pluck(:district)
+            districts: ::Donor.distinct.order(:district).pluck(:district)
           }
         end
 
