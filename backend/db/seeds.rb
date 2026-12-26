@@ -55,17 +55,7 @@ seed_user("kandy.requester@bbms.test",   "hospital_requester", "Synthetic Kandy 
 disabled = seed_user("disabled@bbms.test", "donor", "Synthetic Disabled Donor")
 disabled.disable! if disabled.active?
 
-# ---------- Synthetic operational rules, version 1 (FR-16, FR-45) ----------
-# Blood units need an active rule set from day one. Only created when there is none yet,
-# so a version the Admin activated later is never overwritten.
-unless RuleSet.exists?
-  admin = User.find_by!(email: "admin@bbms.test")
-  RuleSet.create!(version: 1, label: "Synthetic rules v1", settings: RuleSet::DEFAULT_SETTINGS,
-                  status: "active", created_by: admin.id, activated_by: admin.id, activated_at: Time.current)
-end
-puts "Active rule set: v#{RuleSet.active_set&.version || 'NONE'}"
-
-# Demo data for the Blood Bank Manager screens is separate: rails demo:seed (remove: rails demo:clear)
+# (The first rule set is created by the next merge, together with the Admin rule settings.)
 
 puts "Seeded #{Institution.count} institutions, #{HospitalBankLink.count} hospital-bank links and #{User.count} users."
 User.order(:role, :email).each do |u|
