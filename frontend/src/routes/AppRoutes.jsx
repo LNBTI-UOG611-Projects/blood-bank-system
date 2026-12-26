@@ -4,7 +4,7 @@ import LandingPage from "../views/public/LandingPage";
 import LoginPage from "../views/auth/LoginPage";
 import RegisterPage from "../views/auth/RegisterPage";
 import ForgotPasswordPage from "../views/auth/ForgotPasswordPage";
-import DashboardComingSoon from "../views/dashboard/DashboardComingSoon";
+import DashboardPage from "../views/dashboard/DashboardPage";
 import SystemCheckPage from "../views/SystemCheckPage";
 import NotFoundPage from "../views/NotFoundPage";
 import ProtectedRoute from "./ProtectedRoute";
@@ -47,14 +47,13 @@ export default function AppRoutes() {
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/system-check" element={<SystemCheckPage />} />
 
-        {/* Role dashboards: /dashboard/donor, /dashboard/technician, ...
-            (first merge: a "coming soon" page; the real dashboards come with the next merge) */}
+        {/* Role dashboards: /dashboard/donor, /dashboard/technician, ... */}
         <Route path="/dashboard" element={<DashboardRedirect />} />
         <Route
           path="/dashboard/:roleSlug/:section?"
           element={
             <ProtectedRoute>
-              <DashboardComingSoon />
+              <DashboardPage />
             </ProtectedRoute>
           }
         />
