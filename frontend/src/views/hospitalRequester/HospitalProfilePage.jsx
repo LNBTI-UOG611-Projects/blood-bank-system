@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getRequesterProfile } from "../../services/profile.service";
+import { getRequesterProfile } from "../../services/hospitalProfile.service";
 import "./HospitalProfilePage.css";
 
 function ProfileField({ label, value }) {
@@ -37,9 +37,8 @@ export default function HospitalProfilePage() {
   }, []);
 
   return (
-    <main className="hospital-profile-page">
+    <div className="hospital-profile-page">
       <header className="hospital-profile-page__header">
-        <h1>Hospital profile</h1>
         <p>Read-only hospital and requester account information.</p>
       </header>
 
@@ -87,6 +86,6 @@ export default function HospitalProfilePage() {
           </p>
         </section>
       </div>}
-    </main>
+    </div>
   );
 }

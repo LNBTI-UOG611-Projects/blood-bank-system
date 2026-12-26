@@ -46,6 +46,12 @@ seed_user("technician@bbms.test",  "technician",         "Synthetic Technician",
 seed_user("campmanager@bbms.test", "camp_manager",       "Synthetic Camp Manager",       colombo_bank)
 seed_user("bankmanager@bbms.test", "bank_manager",       "Synthetic Bank Manager",       colombo_bank)
 
+# The sponsor screens need a sponsor record next to the user account (FR-11)
+Sponsor.find_or_create_by!(user: User.find_by!(email: "sponsor@bbms.test")) do |sponsor|
+  sponsor.assign_attributes(sponsor_type: "organisation", organisation_name: "Synthetic Sponsor Organisation",
+                            contact_person: "Synthetic Sponsor", phone: "0110000099")
+end
+
 # Extras: second technician (two-person issue rule) and second scopes (AC-03)
 seed_user("technician2@bbms.test",       "technician",         "Synthetic Technician 2",       colombo_bank)
 seed_user("kandy.technician@bbms.test",  "technician",         "Synthetic Kandy Technician",   kandy_bank)

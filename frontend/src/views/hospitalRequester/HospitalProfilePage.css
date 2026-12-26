@@ -1,10 +1,10 @@
 .hospital-profile-page {
   box-sizing: border-box;
   width: 100%;
-  min-height: 100vh;
-  padding: 2rem;
+  min-height: 0;
+  padding: 0;
   color: #1f2329;
-  background: #f6f7f9;
+  background: none;
   text-align: left;
   color-scheme: light;
 }
@@ -127,9 +127,7 @@
 }
 
 @media (max-width: 650px) {
-  .hospital-profile-page {
-    padding: 1rem;
-  }
+  .hospital-profile-page { padding: 0; }
 
   .hospital-profile-card {
     padding: 1rem;

@@ -164,9 +164,8 @@ export default function MyRequestsPage() {
   }
 
   return (
-    <main className="my-requests-page">
+    <div className="my-requests-page">
       <header className="my-requests-page__header">
-        <h1>My requests</h1>
         <p>Track your hospital&apos;s requests and current fulfilment counts.</p>
       </header>
 
@@ -448,6 +447,6 @@ export default function MyRequestsPage() {
           </section>
         </>
       )}
-    </main>
+    </div>
   );
 }

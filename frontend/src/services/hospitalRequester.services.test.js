@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getRequesterProfile } from "./profile.service.js";
+import { getRequesterProfile } from "./hospitalProfile.service.js";
 import {
   cancelRequest,
   createRequest,

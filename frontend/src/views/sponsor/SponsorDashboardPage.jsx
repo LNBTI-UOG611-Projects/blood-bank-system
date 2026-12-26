@@ -20,8 +20,8 @@ export default function SponsorDashboardPage() {
       .catch(() => setError("Sponsor dashboard data could not be loaded."));
   }, []);
 
-  if (error) return <main className="sponsor-page"><div className="sponsor-alert sponsor-alert--error">{error}</div></main>;
-  if (!dashboard) return <main className="sponsor-page"><p>Loading sponsor dashboard…</p></main>;
+  if (error) return <div className="sponsor-page"><div className="sponsor-alert sponsor-alert--error">{error}</div></div>;
+  if (!dashboard) return <div className="sponsor-page"><p>Loading sponsor dashboard…</p></div>;
 
   const summaryCards = [
     ["Camps supported", dashboard.summary.supported_camps, "Accepted or fulfilled offers"],
@@ -30,14 +30,7 @@ export default function SponsorDashboardPage() {
   ];
 
   return (
-    <main className="sponsor-page">
-      <header className="sponsor-page__header">
-        <div>
-          <h1>Sponsor dashboard</h1>
-          <p>Your camp support activity · synthetic prototype data</p>
-        </div>
-      </header>
-
+    <div className="sponsor-page">
       <section className="sponsor-stats" aria-label="Sponsorship summary">
         {summaryCards.map(([label, value, description]) => (
           <article className="sponsor-stat" key={label}>
@@ -48,12 +41,12 @@ export default function SponsorDashboardPage() {
         ))}
       </section>
 
-      <div className="sponsor-dashboard-grid">
         <section className="sponsor-panel">
           <div className="sponsor-panel__heading">
             <h2>Upcoming supported camps</h2>
-            <button className="sponsor-link-button" type="button" onClick={() => navigate("/sponsor/offers")}>View all</button>
+            <button className="sponsor-link-button" type="button" onClick={() => navigate("/dashboard/sponsor/my-sponsorships")}>View all</button>
           </div>
+          <p className="sponsor-muted">{dashboard.summary.published_camps} published upcoming camp(s) are open for offers.</p>
           {dashboard.upcoming_offers.length === 0 ? (
             <p className="sponsor-empty">You have no upcoming active offers.</p>
           ) : (
@@ -72,15 +65,6 @@ export default function SponsorDashboardPage() {
             </div>
           )}
         </section>
-
-        <aside className="sponsor-panel sponsor-quick-actions">
-          <h2>Quick actions</h2>
-          <button className="sponsor-button sponsor-button--primary" type="button" onClick={() => navigate("/sponsor/offer")}>Offer sponsorship</button>
-          <button className="sponsor-button sponsor-button--secondary" type="button" onClick={() => navigate("/sponsor/camps")}>Find camps to support</button>
-          <button className="sponsor-button sponsor-button--secondary" type="button" onClick={() => navigate("/sponsor/offers")}>View my sponsorships</button>
-          <p className="sponsor-muted">{dashboard.summary.published_camps} published upcoming camp(s) are visible.</p>
-        </aside>
-      </div>
-    </main>
+    </div>
   );
 }

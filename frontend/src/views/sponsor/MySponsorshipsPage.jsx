@@ -56,10 +56,10 @@ export default function MySponsorshipsPage() {
   }
 
   return (
-    <main className="sponsor-page">
+    <div className="sponsor-page">
       <header className="sponsor-page__header">
-        <div><h1>My sponsorships</h1><p>Every offer you have made and its current status.</p></div>
-        <button className="sponsor-button sponsor-button--primary" type="button" onClick={() => navigate("/sponsor/offer")}>New offer</button>
+        <div><p>Every offer you have made and its current status.</p></div>
+        <button className="sponsor-button sponsor-button--primary" type="button" onClick={() => navigate("/dashboard/sponsor/offer-sponsorship")}>New offer</button>
       </header>
       {error && <div className="sponsor-alert sponsor-alert--error" role="alert">{error}</div>}
       {notice && <div className="sponsor-alert sponsor-alert--success" role="status">{notice}</div>}
@@ -105,7 +105,7 @@ export default function MySponsorshipsPage() {
                 <div><dt>Delivery date</dt><dd>{selected.delivery_date ? dateFormatter.format(new Date(`${selected.delivery_date}T00:00:00`)) : "Not specified"}</dd></div>
               </dl>
               {selected.status === "proposed" && <div className="sponsor-offer-actions">
-                <button className="sponsor-button sponsor-button--secondary" type="button" onClick={() => navigate(`/sponsor/offer?edit=${selected.id}`)}>Edit offer</button>
+                <button className="sponsor-button sponsor-button--secondary" type="button" onClick={() => navigate(`/dashboard/sponsor/offer-sponsorship?edit=${selected.id}`)}>Edit offer</button>
                 <label className="sponsor-field">Reason for withdrawal
                   <textarea rows="2" value={withdrawReason} onChange={(event) => setWithdrawReason(event.target.value)} />
                 </label>
@@ -125,6 +125,6 @@ export default function MySponsorshipsPage() {
           )}
         </div>
       )}
-    </main>
+    </div>
   );
 }

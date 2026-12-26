@@ -10,7 +10,7 @@ module Api
           banks = links.map(&:blood_bank)
 
           render json: {
-            requester: current_user.as_api_json,
+            requester: current_user.as_api_json.merge(active: current_user.active?),
             hospital: hospital.as_api_json,
             assigned_bank: banks.first&.as_api_json,
             assigned_banks: banks.map(&:as_api_json)

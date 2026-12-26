@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import BloodStockCard from "../../components/hospitalRequester/BloodStockCard";
-import { getRequesterProfile } from "../../services/profile.service";
+import { getRequesterProfile } from "../../services/hospitalProfile.service";
 import { createRequest } from "../../services/requests.service";
 import { getAssignedBankStock } from "../../services/stock.service";
 import "./NewBloodRequestPage.css";
@@ -35,7 +36,8 @@ const INITIAL_FORM = {
   note: "",
 };
 
-export default function NewBloodRequestPage({ onCreated }) {
+export default function NewBloodRequestPage() {
+  const navigate = useNavigate();
   const [minimumNeededBy] = useState(() =>
     new Date(Date.now() + 60_000).toISOString().slice(0, 16),
   );
@@ -159,7 +161,7 @@ export default function NewBloodRequestPage({ onCreated }) {
       });
       setNotice(`REQ-${request.id} was submitted with status Submitted.`);
       submissionKey.current = crypto.randomUUID();
-      onCreated?.(request);
+      navigate("/dashboard/hospital/my-requests");
     } catch (error) {
       if (error.status === 422 && error.fieldErrors) {
         setErrors(error.fieldErrors);
@@ -179,9 +181,8 @@ export default function NewBloodRequestPage({ onCreated }) {
   }
 
   return (
-    <main className="new-request-page">
+    <div className="new-request-page">
       <header className="new-request-page__header">
-        <h1>New blood request</h1>
 
         <p>
           Submit a request to your hospital&apos;s assigned blood bank.
@@ -472,6 +473,6 @@ export default function NewBloodRequestPage({ onCreated }) {
           </p>
         </aside>
       </div>
-    </main>
+    </div>
   );
 }

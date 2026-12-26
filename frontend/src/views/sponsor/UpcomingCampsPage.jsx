@@ -33,9 +33,9 @@ export default function UpcomingCampsPage() {
     : camps.filter((camp) => camp.district === district);
 
   return (
-    <main className="sponsor-page">
+    <div className="sponsor-page">
       <header className="sponsor-page__header">
-        <div><h1>Camps looking for sponsors</h1><p>Choose a published camp and offer non-monetary support.</p></div>
+        <div><p>Choose a published camp and offer non-monetary support.</p></div>
         <label className="sponsor-filter">District
           <select value={district} onChange={(event) => setDistrict(event.target.value)}>
             <option value="all">All districts</option>
@@ -68,12 +68,12 @@ export default function UpcomingCampsPage() {
                 <div><dt>Blood bank</dt><dd>{camp.blood_bank.name}</dd></div>
                 {camp.expected_donors != null && <div><dt>Expected attendance</dt><dd>{camp.expected_donors} people</dd></div>}
               </dl>
-              <button className="sponsor-button sponsor-button--primary" type="button" onClick={() => navigate(`/sponsor/offer?camp=${camp.id}`)}>Offer support</button>
+              <button className="sponsor-button sponsor-button--primary" type="button" onClick={() => navigate(`/dashboard/sponsor/offer-sponsorship?camp=${camp.id}`)}>Offer support</button>
             </div>
           </article>
         ))}
       </section>
       {!loading && !error && visibleCamps.length === 0 && <p className="sponsor-empty">No published upcoming camps match this filter.</p>}
-    </main>
+    </div>
   );
 }

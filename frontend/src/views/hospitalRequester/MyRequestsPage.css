@@ -26,10 +26,10 @@
 
   box-sizing: border-box;
   width: 100%;
-  min-height: 100vh;
-  padding: 2rem;
+  min-height: 0;
+  padding: 0;
   color: var(--color-text);
-  background: var(--color-bg);
+  background: none;
   text-align: left;
   color-scheme: light;
 }
@@ -490,9 +490,7 @@
 }
 
 @media (max-width: 700px) {
-  .my-requests-page {
-    padding: 1rem;
-  }
+  .my-requests-page { padding: 0; }
 
   .my-requests-page__stats,
   .request-detail-grid {

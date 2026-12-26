@@ -58,7 +58,7 @@ export default function OfferSponsorshipPage() {
     try {
       if (editId) await updateSponsorOffer(editId, form);
       else await createSponsorOffer(form);
-      navigate("/sponsor/offers", { replace: true });
+      navigate("/dashboard/sponsor/my-sponsorships", { replace: true });
     } catch (requestError) {
       const errors = requestError.response?.data?.errors;
       setError(errors ? Object.values(errors).flat().join(" ") : "The offer could not be saved.");
@@ -68,8 +68,8 @@ export default function OfferSponsorshipPage() {
   }
 
   return (
-    <main className="sponsor-page">
-      <header className="sponsor-page__header"><div><h1>{editId ? "Edit proposed offer" : "Offer sponsorship"}</h1><p>Support a published donation camp with non-monetary help.</p></div></header>
+    <div className="sponsor-page">
+      <header className="sponsor-page__header"><div>{editId && <h2>Edit proposed offer</h2>}<p>Support a published donation camp with non-monetary help.</p></div></header>
       {error && <div className="sponsor-alert sponsor-alert--error" role="alert">{error}</div>}
       {loading ? <p>Loading sponsorship form…</p> : (
         <section className="sponsor-panel sponsor-form-panel">
@@ -104,12 +104,12 @@ export default function OfferSponsorshipPage() {
               <textarea name="description" value={form.description} onChange={change} rows="5" required placeholder="Explain the support you can provide." />
             </label>
             <div className="sponsor-form__actions">
-              <button className="sponsor-button sponsor-button--secondary" type="button" onClick={() => navigate("/sponsor/offers")}>Cancel</button>
+              <button className="sponsor-button sponsor-button--secondary" type="button" onClick={() => navigate("/dashboard/sponsor/my-sponsorships")}>Cancel</button>
               <button className="sponsor-button sponsor-button--primary" type="submit" disabled={submitting}>{submitting ? "Saving…" : editId ? "Save proposed offer" : "Submit proposed offer"}</button>
             </div>
           </form>
         </section>
       )}
-    </main>
+    </div>
   );
 }

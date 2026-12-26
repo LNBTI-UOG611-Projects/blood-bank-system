@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import HospitalStatCard from "../../components/hospitalRequester/HospitalStatCard";
 import RecentRequestsTable from "../../components/hospitalRequester/RecentRequestsTable";
 import BloodStockCard from "../../components/hospitalRequester/BloodStockCard";
@@ -16,7 +17,8 @@ const OPEN_STATUSES = new Set([
   "cancellation_requested",
 ]);
 
-export default function HospitalDashboardPage({ onNavigate }) {
+export default function HospitalDashboardPage() {
+  const navigate = useNavigate();
   const [requests, setRequests] = useState([]);
   const [stock, setStock] = useState(null);
   const [state, setState] = useState("loading");
@@ -51,29 +53,7 @@ export default function HospitalDashboardPage({ onNavigate }) {
   );
 
   return (
-    <main className="hospital-dashboard">
-      <header className="hospital-dashboard__header">
-        <h1 className="hospital-dashboard__title">
-          Hospital Requester Dashboard
-        </h1>
-
-        <p className="hospital-dashboard__subtitle">
-          Synthetic prototype data for development only
-        </p>
-      </header>
-
-      <div className="hospital-dashboard__actions" aria-label="Quick actions">
-        <button type="button" onClick={() => onNavigate?.("/hospital/newRequest")}>
-          New blood request
-        </button>
-        <button type="button" onClick={() => onNavigate?.("/hospital/requests")}>
-          Track my requests
-        </button>
-        <button type="button" onClick={() => onNavigate?.("/hospital/stock")}>
-          Check blood stock
-        </button>
-      </div>
-
+    <div className="hospital-dashboard">
       {state === "loading" && (
         <p className="hospital-dashboard__state" role="status">
           Loading synthetic request and stock data…
@@ -118,7 +98,7 @@ export default function HospitalDashboardPage({ onNavigate }) {
 
         <RecentRequestsTable
           requests={requests.slice(0, 3)}
-          onOpenRequest={(requestId) => onNavigate?.(`/hospital/requests?request=${requestId}`)}
+          onOpenRequest={(requestId) => navigate(`/dashboard/hospital/my-requests?request=${requestId}`)}
         />
       </section>
 
@@ -150,6 +130,6 @@ export default function HospitalDashboardPage({ onNavigate }) {
         </div>
       </section>
       </>}
-    </main>
+    </div>
   );
 }

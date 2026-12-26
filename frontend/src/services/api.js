@@ -44,7 +44,7 @@ export const tokenStore = {
 // ---------- One shared HTTP client ----------
 // "/api/v1" goes to Vite, which forwards it to Rails (vite.config.js proxy).
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "/api/v1",
+  baseURL: import.meta.env?.VITE_API_URL || "/api/v1",
   headers: { Accept: "application/json" },
   timeout: 20000, // give up after 20 seconds instead of waiting forever
 });

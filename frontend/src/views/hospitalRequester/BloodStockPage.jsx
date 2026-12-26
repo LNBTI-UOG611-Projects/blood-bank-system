@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import BloodStockCard from "../../components/hospitalRequester/BloodStockCard";
-import { getRequesterProfile } from "../../services/profile.service";
+import { getRequesterProfile } from "../../services/hospitalProfile.service";
 import { getAssignedBankStock } from "../../services/stock.service";
 import "./BloodStockPage.css";
 
@@ -11,7 +12,8 @@ const COMPONENTS = [
   { value: "platelets", label: "Platelets" },
 ];
 
-export default function BloodStockPage({ onRequest }) {
+export default function BloodStockPage() {
+  const navigate = useNavigate();
   const [componentType, setComponentType] = useState("red_cells");
   const [bloodBankId, setBloodBankId] = useState("");
   const [assignedBanks, setAssignedBanks] = useState([]);
@@ -64,9 +66,8 @@ export default function BloodStockPage({ onRequest }) {
   }, [bloodBankId, componentType]);
 
   return (
-    <main className="blood-stock-page">
+    <div className="blood-stock-page">
       <header className="blood-stock-page__header">
-        <h1>Blood stock</h1>
         <p>View aggregate availability at your hospital&apos;s assigned bank.</p>
       </header>
 
@@ -125,7 +126,7 @@ export default function BloodStockPage({ onRequest }) {
           <span className="blood-stock-panel__synthetic">Synthetic data</span>
         </div>
 
-        <button type="button" className="blood-stock-panel__request" onClick={onRequest}>
+        <button type="button" className="blood-stock-panel__request" onClick={() => navigate("/dashboard/hospital/new-request")}>
           Request blood
         </button>
 
@@ -157,6 +158,6 @@ export default function BloodStockPage({ onRequest }) {
           decision.
         </p>
       </section>
-    </main>
+    </div>
   );
 }

@@ -38,7 +38,7 @@ class BloodCamp < ApplicationRecord
   def as_sponsor_json
     { id: id, name: name, venue: venue, district: district, starts_at: starts_at,
       ends_at: ends_at, expected_donors: expected_donors, capacity: capacity,
-      blood_bank_name: blood_bank&.name }
+      blood_bank_name: blood_bank&.name, blood_bank: { id: blood_bank_id, name: blood_bank&.name } }
   end
 
   private

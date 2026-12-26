@@ -1,74 +1,122 @@
-import { useContext, useState } from "react";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import { AuthContext } from "../context/AuthContext.js";
+import { useEffect, useRef, useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import Logo from "../components/Logo";
+import Icon from "../components/Icon";
+import { Avatar } from "../components/ui";
+import useAuth from "../controllers/useAuth";
+import useToast from "../controllers/useToast";
+import { ROLES, toSlug } from "../utils/roles";
+import { formatDate } from "../utils/format";
 import "./DashboardLayout.css";
 
-const NAVIGATION = {
-  hospital_requester: [["Dashboard", "/hospital/dashboard"], ["New request", "/hospital/newRequest"], ["My requests", "/hospital/requests"], ["Blood stock", "/hospital/stock"], ["Profile", "/hospital/profile"]],
-  technician: [["Dashboard", "/technician/dashboard"], ["Pre-check & donation", "/technician/donations"], ["Blood units", "/technician/units"], ["Issue units", "/technician/issues"], ["Deferrals", "/technician/deferrals"]],
-  sponsor: [["Dashboard", "/sponsor/dashboard"], ["Offer sponsorship", "/sponsor/offer"], ["My sponsorships", "/sponsor/offers"], ["Upcoming camps", "/sponsor/camps"], ["Sponsor profile", "/sponsor/profile"]],
-};
-
-const ROLE_LABELS = {
-  hospital_requester: "Hospital Requester",
-  technician: "Blood Bank Technician",
-  sponsor: "Sponsor",
-};
-
-export default function DashboardLayout() {
-  const auth = useContext(AuthContext);
+/**
+ * Sidebar (menu, Log out, profile) and top bar shared by every role's dashboard.
+ * Under 900px the sidebar becomes a slim top bar with a hamburger button; the same menu
+ * slides in from the left as a panel (closes on a link, the backdrop, the X or Escape).
+ */
+export default function DashboardLayout({ title, subtitle, children }) {
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const toast = useToast();
+  const role = ROLES[user.role];
+  const base = `/dashboard/${role.slug}`;
   const [menuOpen, setMenuOpen] = useState(false);
-  const roleLabel = ROLE_LABELS[auth.user.role] || auth.user.role;
+  const burgerRef = useRef(null);
+  const panelRef = useRef(null);
 
-  async function signOut() {
-    await auth.logout();
+  // While the phone menu is open: Escape closes it, the page behind does not scroll,
+  // and keyboard focus moves into the menu (and back to the button when it closes)
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    const burger = burgerRef.current;
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    panelRef.current?.querySelector("a, button")?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+      burger?.focus();
+    };
+  }, [menuOpen]);
+
+  const handleLogout = async () => {
+    await logout(); // the API cancels every token for this user (AD-5)
+    toast.info("You have logged out", "See you next time.");
     navigate("/login", { replace: true });
-  }
+  };
 
   return (
-    <div className="app-shell">
-      <button
-        type="button"
-        className="app-menu-button"
-        aria-controls="role-navigation"
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        {menuOpen ? "Close menu" : "Menu"}
-      </button>
-
-      {menuOpen && (
-        <button
-          type="button"
-          className="app-sidebar-backdrop"
-          aria-label="Close navigation"
-          onClick={() => setMenuOpen(false)}
-        />
-      )}
-
-      <aside id="role-navigation" className={`app-sidebar${menuOpen ? " is-open" : ""}`}>
-        <div className="app-brand"><strong>BBDMS</strong><span>Blood Bank &amp; Donor System</span></div>
-        <p className="app-role">{roleLabel}</p>
-        <nav aria-label={`${roleLabel} navigation`}>
-          {NAVIGATION[auth.user.role].map(([label, path]) => (
-            <NavLink
-              key={path}
-              to={path}
-              className={({ isActive }) => isActive ? "active" : ""}
-              onClick={() => setMenuOpen(false)}
-            >
-              {label}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="app-account">
-          <strong>{auth.user.full_name}</strong>
-          <span>{auth.user.institution?.name || "Independent sponsor account"}</span>
-          <button type="button" onClick={signOut}>Log out</button>
+    <div className="dash">
+      <aside className={`dash__sidebar${menuOpen ? " is-open" : ""}`}>
+        <div className="dash__brand">
+          <Logo />
+          <button type="button" ref={burgerRef} className="dash__burger" onClick={() => setMenuOpen(true)}
+            aria-label="Open menu" aria-expanded={menuOpen} aria-controls="dash-panel">
+            <Icon name="menu" />
+          </button>
         </div>
+
+        {/* Tapping any link inside (menu or profile) closes the phone menu */}
+        <div id="dash-panel" ref={panelRef} className="dash__panel"
+          onClick={(e) => e.target.closest("a") && setMenuOpen(false)}>
+          <div className="dash__panel-head">
+            <p className="dash__panel-role">{role.label}</p>
+            <button type="button" className="dash__close" onClick={() => setMenuOpen(false)} aria-label="Close menu">
+              <Icon name="x" />
+            </button>
+          </div>
+          <p className="dash__role">{role.label}</p>
+          <nav aria-label="Dashboard">
+            <ul className="dash__menu">
+              {role.menu.map((item, i) => (
+                <li key={item}>
+                  <NavLink
+                    to={i === 0 ? base : `${base}/${toSlug(item)}`}
+                    end={i === 0}
+                    className={({ isActive }) => `dash__link${isActive ? " is-active" : ""}`}
+                  >
+                    {item}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Bottom of the sidebar: Log out in ONE click, and the profile card opens "My profile" */}
+          <div className="dash__footer">
+            <button type="button" className="dash__logout" onClick={handleLogout} aria-label="Log out">
+              <Icon name="log-out" /> <span>Log out</span>
+            </button>
+            <NavLink
+              to={`${base}/account`}
+              className={({ isActive }) => `dash__profile${isActive ? " is-active" : ""}`}
+              aria-label={`My profile: ${user.fullName}`}
+            >
+              <Avatar name={user.fullName} src={user.avatar} size="md" />
+              <span className="dash__user-text">
+                <strong>{user.fullName}</strong>
+                <span>{user.institution?.name || role.label}</span>
+              </span>
+              <Icon name="arrow-right" className="dash__profile-arrow" />
+            </NavLink>
+          </div>
+        </div>
+        {menuOpen && <div className="dash__backdrop" onClick={() => setMenuOpen(false)} aria-hidden="true" />}
       </aside>
-      <div className="app-main"><Outlet /></div>
+
+      <div className="dash__main">
+        <header className="dash__topbar">
+          <div>
+            <h1 className="dash__title">{title}</h1>
+            {subtitle && <p className="dash__subtitle">{subtitle}</p>}
+          </div>
+          <span className="dash__date">
+            <Icon name="calendar" /> {formatDate(new Date().toISOString())}
+          </span>
+        </header>
+        <main className="dash__content">{children}</main>
+      </div>
     </div>
   );
 }

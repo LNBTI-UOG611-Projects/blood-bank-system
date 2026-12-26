@@ -50,8 +50,8 @@ export default function SponsorProfilePage() {
   }
 
   return (
-    <main className="sponsor-page">
-      <header className="sponsor-page__header"><div><h1>Sponsor profile</h1><p>Your own synthetic contact and sponsor details.</p></div></header>
+    <div className="sponsor-page">
+      <header className="sponsor-page__header"><div><p>Your own synthetic contact and sponsor details.</p></div></header>
       {error && <div className="sponsor-alert sponsor-alert--error" role="alert">{error}</div>}
       {notice && <div className="sponsor-alert sponsor-alert--success" role="status">{notice}</div>}
       {!form || !profile ? <p>Loading sponsor profile…</p> : (
@@ -95,6 +95,6 @@ export default function SponsorProfilePage() {
           </aside>
         </div>
       )}
-    </main>
+    </div>
   );
 }
