@@ -12,6 +12,13 @@ class BloodIssue < ApplicationRecord
   validates :initiated_at, presence: true
   validate :two_different_people
 
+  def as_technician_json
+    { id: id, blood_request_id: blood_request_id, blood_unit: blood_unit.as_technician_json,
+      reservation_id: reservation_id, initiated_by: { id: initiator.id, name: initiator.full_name },
+      initiated_at: initiated_at, confirmed_by: confirmer && { id: confirmer.id, name: confirmer.full_name },
+      confirmed_at: confirmed_at, status: status, outcome: outcome }
+  end
+
   private
 
   def two_different_people

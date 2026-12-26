@@ -1,0 +1,42 @@
+.hospital-stat-card {
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.hospital-stat-card__label {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.hospital-stat-card__value {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--color-text);
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.hospital-stat-card__description {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.hospital-stat-card--warning .hospital-stat-card__value {
+  color: var(--color-warning);
+}
+
+.hospital-stat-card--success .hospital-stat-card__value {
+  color: var(--color-success);
+}
+
+.hospital-stat-card--danger .hospital-stat-card__value {
+  color: var(--color-danger);
+}
+
+.hospital-stat-card--info .hospital-stat-card__value {
+  color: var(--color-blue);
+}

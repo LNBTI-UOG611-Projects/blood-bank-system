@@ -17,6 +17,11 @@ class DonorDeferral < ApplicationRecord
 
   def active?(day = Date.current) = start_date <= day && (end_date.nil? || end_date >= day)
 
+  def as_technician_json
+    { id: id, donor_id: donor_id, donor_name: donor.full_name, active: active?, category_code: category_code, start_date: start_date,
+      end_date: end_date, recorded_at: created_at }
+  end
+
   private
 
   def end_after_start

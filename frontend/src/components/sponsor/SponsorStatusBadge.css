@@ -1,0 +1,14 @@
+.sponsor-status {
+  display: inline-flex;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.sponsor-status--proposed { color: #92400e; background: #fef3c7; }
+.sponsor-status--accepted { color: #166534; background: #dcfce7; }
+.sponsor-status--fulfilled { color: #1d4ed8; background: #dbeafe; }
+.sponsor-status--declined,
+.sponsor-status--withdrawn { color: #475569; background: #e2e8f0; }

@@ -6,6 +6,7 @@ class Donor < ApplicationRecord
   STATUSES = %w[active inactive].freeze
 
   belongs_to :user, optional: true
+  has_many :donor_deferrals, dependent: :restrict_with_error
 
   normalizes :full_name, with: ->(name) { name.squish }
   normalizes :phone, with: ->(phone) { phone.to_s.gsub(/\s+/, "") }
@@ -28,6 +29,13 @@ class Donor < ApplicationRecord
       do_not_contact: do_not_contact, opted_out_at: opted_out_at, status: status,
       created_at: created_at
     }
+  end
+
+  def as_technician_json
+    current_deferral = donor_deferrals.active_on.order(end_date: :desc).first
+    { id: id, donor_code: "DN-#{id.to_s.rjust(5, "0")}", full_name: full_name,
+      blood_group: blood_group, date_of_birth: date_of_birth, district: district, status: status,
+      active_deferral: current_deferral&.as_technician_json }
   end
 
   private

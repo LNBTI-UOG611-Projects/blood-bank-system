@@ -17,6 +17,11 @@ class Reservation < ApplicationRecord
 
   def active? = status == "active"
   def current? = active? && expires_at > Time.current
-  def current? = active? && expires_at > Time.current
   def expired? = expires_at <= Time.current # the hold time is over (the sweep then sets status "expired")
+
+  def as_technician_json
+    { id: id, blood_request_id: blood_request_id, blood_unit_id: blood_unit_id,
+      blood_unit: { id: blood_unit_id, unit_code: blood_unit.unit_code },
+      reserved_at: reserved_at, expires_at: expires_at, status: status }
+  end
 end
