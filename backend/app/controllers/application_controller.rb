@@ -49,4 +49,7 @@ class ApplicationController < ActionController::API
     header = request.headers["Authorization"].to_s
     header.delete_prefix("Bearer ") if header.start_with?("Bearer ")
   end
+  rescue_from ServiceError do |e|
+    render json: { error: e.message, errors: { e.field => [e.message] } }, status: e.status
+  end
 end
