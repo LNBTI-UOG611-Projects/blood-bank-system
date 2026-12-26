@@ -12,7 +12,7 @@ class TechnicianApiTest < ActionDispatch::IntegrationTest
     @other_technician = create_user("other-tech@test.local", "technician", @other_bank)
     @requester = create_user("requester@test.local", "hospital_requester", @hospital)
     @admin = create_user("admin@test.local", "admin", nil)
-    @rule_set = RuleSet.create!(
+    @rule_set = RuleSet.active_set || RuleSet.create!(
       version: 100,
       label: "Synthetic test rules",
       settings: RuleSet::DEFAULT_SETTINGS.deep_dup,
@@ -141,7 +141,7 @@ class TechnicianApiTest < ActionDispatch::IntegrationTest
            params: {
              donor_deferral: {
                donor_id: @donor.id,
-               category_code: "low_haemoglobin",
+              category_code: "temporary",
                start_date: Date.current,
                end_date: 30.days.from_now.to_date
              }

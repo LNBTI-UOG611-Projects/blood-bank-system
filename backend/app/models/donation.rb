@@ -18,4 +18,9 @@ class Donation < ApplicationRecord
   validates :weight_kg, :haemoglobin, numericality: { greater_than: 0 }, allow_nil: true
 
   scope :for_bank, ->(bank_id) { where(blood_bank_id: bank_id) }
+
+  def as_technician_json
+    { id: id, donor: donor.as_technician_json, collected_at: collected_at, weight_kg: weight_kg,
+      haemoglobin: haemoglobin, precheck_outcome: precheck_outcome, volume_ml: volume_ml, status: status }
+  end
 end

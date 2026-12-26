@@ -42,6 +42,13 @@ class BloodUnit < ApplicationRecord
   def terminal? = TERMINAL.include?(status)
   def available_now? = status == "available" && screening_status == "passed" && !expired?
 
+  def as_technician_json
+    { id: id, unit_code: unit_code, donation_id: donation_id, blood_group: blood_group,
+      component_type: component_type, volume_ml: volume_ml, collected_at: collected_at,
+      expires_at: expires_at, storage_location: storage_location, screening_status: screening_status,
+      status: status, discard_reason: discard_reason }
+  end
+
   private
 
   def expiry_after_collection

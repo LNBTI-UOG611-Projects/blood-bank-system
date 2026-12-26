@@ -34,7 +34,7 @@ module TechnicianDonations
         :unit_code, :blood_group, :component_type, :volume_ml,
         :collected_at, :expires_at, :storage_location
       )
-      rule_set = RuleSet.active.first
+      rule_set = RuleSet.active_set
       raise ServiceError.new("No active synthetic rule set is configured", field: :rule_set) unless rule_set
 
       BloodUnit.create!(

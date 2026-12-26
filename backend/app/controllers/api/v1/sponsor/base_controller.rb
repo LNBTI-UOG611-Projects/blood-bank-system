@@ -16,7 +16,7 @@ module Api
         end
 
         def current_sponsor
-          @current_sponsor ||= Sponsor.find_by(user_id: current_user.id)
+          @current_sponsor ||= ::Sponsor.find_by(user_id: current_user.id)
         end
       end
     end

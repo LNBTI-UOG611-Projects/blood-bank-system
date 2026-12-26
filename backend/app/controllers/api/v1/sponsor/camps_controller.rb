@@ -7,7 +7,7 @@ module Api
           camps = camps.where("ends_at >= ?", Time.current) unless params[:include_past] == "true"
           camps = camps.where(district: params[:district]) if params[:district].present?
 
-          render json: { camps: camps.chronological.map(&:as_sponsor_json) }
+          render json: { camps: camps.order(:starts_at, :id).map(&:as_sponsor_json) }
         end
 
         def show
