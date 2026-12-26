@@ -27,7 +27,6 @@ class ActionDispatch::IntegrationTest
     # Fresh rate-limit counters, so earlier tests' logins never cause 429
     Api::V1::SessionsController::LOGIN_LIMIT_STORE.clear
     Api::V1::RegistrationsController::REGISTER_LIMIT_STORE.clear
-    Api::V1::ProfilesController::PASSWORD_LIMIT_STORE.clear
   end
 
   PASSWORD = "Synthetic#2026".freeze
