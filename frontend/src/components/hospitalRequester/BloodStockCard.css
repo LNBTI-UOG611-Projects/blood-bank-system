@@ -1,0 +1,45 @@
+.blood-stock-card {
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.blood-stock-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.blood-stock-card__group {
+  color: var(--color-text);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.blood-stock-card__availability {
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-success-light);
+  color: var(--color-success);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+
+.blood-stock-card__component {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.blood-stock-card__quantity {
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.blood-stock-card__quantity strong {
+  color: var(--color-text);
+  font-size: 1.5rem;
+}

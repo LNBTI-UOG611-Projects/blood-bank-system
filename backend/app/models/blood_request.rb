@@ -64,6 +64,15 @@ class BloodRequest < ApplicationRecord
     end
   end
 
+  def as_technician_json
+    { id: id, hospital: { id: hospital.id, name: hospital.name }, blood_group: blood_group,
+      component_type: component_type, quantity_requested: quantity_requested,
+      quantity_reserved: quantity_reserved, quantity_issued: quantity_issued,
+      quantity_remaining: quantity_remaining, urgency: urgency, status: status,
+      needed_by: needed_by, ward: ward, reference_code: reference_code,
+      active_reservations: reservations.active.includes(:blood_unit).map(&:as_technician_json) }
+  end
+
   private
 
   def quantity_invariant

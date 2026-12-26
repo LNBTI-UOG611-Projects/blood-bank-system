@@ -26,7 +26,11 @@ export const ROLES = {
       { label: "Pending offers", value: "1", note: "Waiting for camp manager", tone: "amber" },
       { label: "Donors reached", value: "1,240", note: "Across supported camps", tone: "teal" },
     ],
-    actions: ["Offer sponsorship", "Find camps to support", "View my sponsorships"],
+    actions: [
+      { label: "Offer sponsorship", to: "offer-sponsorship" },
+      { label: "Find camps to support", to: "upcoming-camps" },
+      { label: "View my sponsorships", to: "my-sponsorships" },
+    ],
   },
   hospital_requester: {
     label: "Hospital requester",
@@ -38,7 +42,11 @@ export const ROLES = {
       { label: "Approved", value: "2", note: "Being prepared", tone: "blue" },
       { label: "Issued this month", value: "14", note: "Units received", tone: "teal" },
     ],
-    actions: ["New blood request", "Track my requests", "Check blood stock"],
+    actions: [
+      { label: "New blood request", to: "new-request" },
+      { label: "Track my requests", to: "my-requests" },
+      { label: "Check blood stock", to: "blood-stock" },
+    ],
   },
   technician: {
     label: "Blood bank technician",
@@ -50,7 +58,11 @@ export const ROLES = {
       { label: "Under screening", value: "34", note: "Waiting for results", tone: "amber" },
       { label: "Collected today", value: "15", note: "Units created", tone: "teal" },
     ],
-    actions: ["Start pre-check", "Register a blood unit", "Issue units"],
+    actions: [
+      { label: "Start pre-check", to: "pre-check-and-donation" },
+      { label: "Register a blood unit", to: "blood-units" },
+      { label: "Issue units", to: "issue-units" },
+    ],
   },
   medical_officer: {
     label: "Medical Officer In-charge",

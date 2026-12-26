@@ -19,6 +19,21 @@ import CampApprovalsPage from "../views/medical-officer/CampApprovalsPage";
 import DonorRecordsPage from "../views/medical-officer/DonorRecordsPage";
 import EligibleDonorsPage from "../views/medical-officer/EligibleDonorsPage";
 import OfficerStats from "../views/medical-officer/OfficerStats";
+import HospitalDashboardPage from "../views/hospitalRequester/HospitalDashboardPage";
+import NewBloodRequestPage from "../views/hospitalRequester/NewBloodRequestPage";
+import MyRequestsPage from "../views/hospitalRequester/MyRequestsPage";
+import BloodStockPage from "../views/hospitalRequester/BloodStockPage";
+import HospitalProfilePage from "../views/hospitalRequester/HospitalProfilePage";
+import TechnicianDashboardPage from "../views/technician/TechnicianDashboardPage";
+import PrecheckDonationPage from "../views/technician/PrecheckDonationPage";
+import BloodUnitsPage from "../views/technician/BloodUnitsPage";
+import IssueUnitsPage from "../views/technician/IssueUnitsPage";
+import DeferralsPage from "../views/technician/DeferralsPage";
+import SponsorDashboardPage from "../views/sponsor/SponsorDashboardPage";
+import OfferSponsorshipPage from "../views/sponsor/OfferSponsorshipPage";
+import MySponsorshipsPage from "../views/sponsor/MySponsorshipsPage";
+import SponsorCampsPage from "../views/sponsor/UpcomingCampsPage";
+import SponsorProfilePage from "../views/sponsor/SponsorProfilePage";
 
 export const SECTION_PAGES = {
   admin: {
@@ -39,6 +54,24 @@ export const SECTION_PAGES = {
     reservations: ReservationsPage,
     "bank-activity": BankActivityPage,
   },
+  hospital_requester: {
+    "new-request": NewBloodRequestPage,
+    "my-requests": MyRequestsPage,
+    "blood-stock": BloodStockPage,
+    profile: HospitalProfilePage,
+  },
+  technician: {
+    "pre-check-and-donation": PrecheckDonationPage,
+    "blood-units": BloodUnitsPage,
+    "issue-units": IssueUnitsPage,
+    deferrals: DeferralsPage,
+  },
+  sponsor: {
+    "offer-sponsorship": OfferSponsorshipPage,
+    "my-sponsorships": MySponsorshipsPage,
+    "upcoming-camps": SponsorCampsPage,
+    "organisation-profile": SponsorProfilePage,
+  },
 };
 
 // Optional: live numbers on a role's dashboard home (instead of the sample figures in roles.js)
@@ -46,4 +79,7 @@ export const HOME_STATS = {
   admin: AdminStats,
   bank_manager: ManagerStats,
   medical_officer: OfficerStats,
+  hospital_requester: HospitalDashboardPage,
+  technician: TechnicianDashboardPage,
+  sponsor: SponsorDashboardPage,
 };
