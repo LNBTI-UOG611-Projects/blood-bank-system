@@ -122,6 +122,46 @@ Rails.application.routes.draw do
         # FR-43: audit log, read-only
         resources :audit_events, only: :index
       end
+      
+      namespace :camp_manager do
+        # FR-08, FR-09: plan camps, submit for approval
+        resources :camps, only: %i[index create update] do
+          member { post :submit }
+        end
+
+        # FR-10: who pre-registered for my blood bank's camps
+        resources :registrations, only: :index
+        
+        # FR-09: record the outcome of a published camp
+        resources :outcomes, only: %i[index update]
+        
+        # FR-36..FR-39: camp SMS notices (simulated gateway)
+        resources :sms_notices, only: %i[index create]
+        
+        # FR-12: sponsor offers for my blood bank's camps
+        resources :sponsorships, only: :index do
+          member { post :decide }
+        end
+      end
+
+      namespace :donor do
+        # FR-05, FR-37: donor profile and SMS preferences
+        resource :profile, only: %i[show create update], controller: "profile"
+        resource :sms_preferences, only: %i[show update], controller: "sms_preferences"
+
+        # FR-10: pre-register for a published camp, cancel my booking
+        resources :appointments, only: %i[index create] do
+          member { post :cancel }
+        end
+        
+        # FR-38: camp notices I received, and my replies
+        resources :sms_messages, only: :index do
+          member { post :respond }
+        end
+      end
+
+      # Public list of published camps (no login, no personal data)
+      get "camps/published", to: "camps#published"
     end
   end
   # Defines the root path route ("/")

@@ -15,4 +15,11 @@ class SmsLog < ApplicationRecord
 
   scope :to_send, -> { where(status: "queued") }
   scope :failed, -> { where(status: "failed") }
+
+  def as_api_json
+    {
+      id: id, sms_campaign_id: sms_campaign_id, status: status, attempts: attempts,
+      last_attempt_at: last_attempt_at, response: response, responded_at: responded_at
+    }
+  end
 end

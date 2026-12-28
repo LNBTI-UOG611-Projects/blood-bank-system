@@ -1,3 +1,4 @@
+# FR-11, FR-12: a non-monetary support offer for a camp (schema v1, table 10). NO money columns (AC-07).
 class CampSponsorship < ApplicationRecord
   SUPPORT_TYPES = %w[publicity refreshments venue transport other].freeze
   STATUSES = %w[proposed accepted declined withdrawn fulfilled].freeze
@@ -23,6 +24,16 @@ class CampSponsorship < ApplicationRecord
     TERMINAL_STATUSES.include?(status)
   end
 
+  # What the Camp manager sees when reviewing offers
+  def as_api_json
+    {
+      id: id, camp_id: camp_id, camp_name: camp&.name, sponsor_name: sponsor&.display_name,
+      support_type: support_type, description: description, quantity_detail: quantity_detail,
+      delivery_date: delivery_date, status: status, decided_at: decided_at, created_at: created_at
+    }
+  end
+
+  # What the sponsor sees about their own offers
   def as_sponsor_json(include_history: false)
     result = {
       id: id,
@@ -50,7 +61,7 @@ class CampSponsorship < ApplicationRecord
       {
         action: event.action,
         outcome: event.outcome,
-        status: event.details["status"],
+        status: event.details["status"] || event.details["to"], # "to" = decided by the Camp manager
         reason: event.reason,
         occurred_at: event.created_at
       }

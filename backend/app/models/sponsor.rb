@@ -1,3 +1,4 @@
+# FR-11: sponsor profile linked to a sponsor login (schema v1, table 7).
 class Sponsor < ApplicationRecord
   TYPES = %w[person organisation].freeze
 

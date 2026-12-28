@@ -1,0 +1,9 @@
+.donor-head h2 { margin: 0 0 4px; }
+.donor-head p { margin: 0 0 16px; color: #555; }
+.donor-card { background: #fff; border: 1px solid #e3e3e3; border-radius: 10px; padding: 20px; margin-bottom: 24px; }
+.donor-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.donor-table { width: 100%; border-collapse: collapse; }
+.donor-table th, .donor-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eee; }
+.donor-table th { font-size: 0.8rem; text-transform: uppercase; color: #666; }
+.donor-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; background: #dff3e4; color: #1d6b34; }
+.donor-empty { padding: 16px; color: #666; }

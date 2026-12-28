@@ -23,18 +23,29 @@ class SmsCampaign < ApplicationRecord
   validates :blood_group, inclusion: { in: BloodTypes::GROUPS }, if: -> { campaign_type == "call_up" }
   validates :rule_set, presence: true, if: -> { campaign_type == "call_up" }
   validates :camp, presence: true, if: -> { campaign_type == "camp_notice" }
+  validates :blood_group, absence: true, if: -> { campaign_type == "camp_notice" }
   validates :message_template, presence: true, length: { maximum: MAX_LENGTH }
   validates :target_count, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validate :no_sensitive_words
 
   scope :call_ups, -> { where(campaign_type: "call_up") }
   scope :for_bank, ->(bank_id) { where(blood_bank_id: bank_id) }
+  scope :newest_first, -> { order(created_at: :desc, id: :desc) }
 
   # The schema has no name column: the label is made from the group and the month ("O− call-up · Dec 2026")
   def label
     return "Camp notice · #{camp&.name}" if campaign_type == "camp_notice"
 
     "#{blood_group&.tr('-', '−')} call-up · #{created_at&.in_time_zone&.strftime('%b %Y')}"
+  end
+
+  # Camp notice JSON (camp manager and donor screens)
+  def as_api_json
+    {
+      id: id, campaign_type: campaign_type, camp_id: camp_id, camp_name: camp&.name,
+      district: district, message_template: message_template, target_count: target_count,
+      status: status, created_at: created_at
+    }
   end
 
   private

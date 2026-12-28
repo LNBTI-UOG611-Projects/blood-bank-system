@@ -18,6 +18,15 @@ import CallUpCampaignPage from "../views/medical-officer/CallUpCampaignPage";
 import CampApprovalsPage from "../views/medical-officer/CampApprovalsPage";
 import DonorRecordsPage from "../views/medical-officer/DonorRecordsPage";
 import EligibleDonorsPage from "../views/medical-officer/EligibleDonorsPage";
+import CampOutcomesPage from "../views/camp-manager/CampOutcomesPage";
+import CampSmsPage from "../views/camp-manager/CampSmsPage";
+import PlanCampPage from "../views/camp-manager/PlanCampPage";
+import RegistrationsPage from "../views/camp-manager/RegistrationsPage";
+import SponsorsPage from "../views/camp-manager/SponsorsPage";
+import MyDonationsPage from "../views/donor/MyDonationsPage";
+import ProfilePage from "../views/donor/ProfilePage";
+import SmsPreferencesPage from "../views/donor/SmsPreferencesPage";
+import UpcomingCampsPage from "../views/donor/UpcomingCampsPage";
 import OfficerStats from "../views/medical-officer/OfficerStats";
 import HospitalDashboardPage from "../views/hospitalRequester/HospitalDashboardPage";
 import NewBloodRequestPage from "../views/hospitalRequester/NewBloodRequestPage";
@@ -47,6 +56,19 @@ export const SECTION_PAGES = {
     "approve-camps": CampApprovalsPage,
     "call-up-campaigns": CallUpCampaignPage,
     "find-eligible-donors": EligibleDonorsPage,
+  },
+  camp_manager: {
+    "plan-camp": PlanCampPage,
+    registrations: RegistrationsPage,
+    sponsors: SponsorsPage,
+    "camp-outcomes": CampOutcomesPage,
+    "camp-sms": CampSmsPage,
+  },
+  donor: {
+    "upcoming-camps": UpcomingCampsPage,
+    "my-donations": MyDonationsPage,
+    "sms-preferences": SmsPreferencesPage,
+    profile: ProfilePage,
   },
   bank_manager: {
     inventory: InventoryPage,
