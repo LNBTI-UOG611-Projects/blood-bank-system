@@ -11,7 +11,7 @@
 
 .camp-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -42,3 +42,12 @@
 .camp-badge--published { background: #dff3e4; color: #1d6b34; }
 
 .camp-empty { padding: 16px; color: #666; }
+
+/* Phone screens: only the table scrolls, never the whole page */
+.camp-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.camp-table-wrap .camp-table { min-width: 560px; }
+
+@media (max-width: 480px) {
+  .camp-card { padding: 14px; }
+  .camp-actions .btn { flex: 1 1 100%; }
+}

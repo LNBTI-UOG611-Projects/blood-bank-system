@@ -126,6 +126,7 @@ export default function PlanCampPage() {
         {camps.loading && !camps.data && <p className="camp-empty">Loading camps…</p>}
         {!camps.loading && !list.length && <p className="camp-empty">No camps yet. Plan your first camp above.</p>}
         {list.length > 0 && (
+         <div className="camp-table-wrap">
           <table className="camp-table">
             <thead>
               <tr>
@@ -156,6 +157,7 @@ export default function PlanCampPage() {
               ))}
             </tbody>
           </table>
+         </div>
         )}
       </section>
     </>

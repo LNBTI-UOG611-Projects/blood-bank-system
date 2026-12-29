@@ -29,6 +29,7 @@ export default function MyDonationsPage() {
         {result.loading && !result.data && <p className="donor-empty">Loading…</p>}
         {!result.loading && !donations.length && <p className="donor-empty">No donations yet.</p>}
         {donations.length > 0 && (
+         <div className="donor-table-wrap">
           <table className="donor-table">
             <thead>
               <tr>
@@ -53,6 +54,7 @@ export default function MyDonationsPage() {
               ))}
             </tbody>
           </table>
+         </div>
         )}
       </section>
     </>

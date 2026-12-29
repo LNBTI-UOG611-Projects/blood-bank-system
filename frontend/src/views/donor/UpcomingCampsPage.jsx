@@ -57,6 +57,7 @@ export default function UpcomingCampsPage() {
         {camps.error && !camps.data && <p className="donor-empty">{apiError(camps.error).message}</p>}
         {!camps.loading && camps.data && !list.length && <p className="donor-empty">No camps match your search.</p>}
         {list.length > 0 && (
+         <div className="donor-table-wrap">
           <table className="donor-table">
             <thead>
               <tr>
@@ -92,6 +93,7 @@ export default function UpcomingCampsPage() {
               ))}
             </tbody>
           </table>
+         </div>
         )}
       </section>
     </>

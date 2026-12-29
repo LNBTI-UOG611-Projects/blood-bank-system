@@ -68,6 +68,7 @@ export default function CampOutcomesPage() {
         {camps.loading && !camps.data && <p className="camp-empty">Loading…</p>}
         {!camps.loading && camps.data && !done.length && <p className="camp-empty">No completed camps yet.</p>}
         {done.length > 0 && (
+         <div className="camp-table-wrap">
           <table className="camp-table">
             <thead>
               <tr>
@@ -90,6 +91,7 @@ export default function CampOutcomesPage() {
               ))}
             </tbody>
           </table>
+         </div>
         )}
       </section>
     </>
