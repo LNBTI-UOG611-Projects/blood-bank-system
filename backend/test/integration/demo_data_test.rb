@@ -81,4 +81,41 @@ class DemoDataTest < ActiveSupport::TestCase
     DemoData::MedicalOfficer.clear!(out: nil)
     assert_equal 0, BloodCamp.where("name LIKE 'Demo camp%'").count
   end
+
+  test "clear works after people used the demo rows in the app" do
+    officer = User.create!(email: "officer@bbms.test", full_name: "MO", role: "medical_officer", institution: @bank, password: "Synthetic#2026")
+    User.create!(email: "campmanager@bbms.test", full_name: "CM", role: "camp_manager", institution: @bank, password: "Synthetic#2026")
+    DemoData::BankManager.seed!(out: nil)
+    DemoData::MedicalOfficer.seed!(out: nil)
+    camp = BloodCamp.published.where("name LIKE 'Demo camp%'").first
+    demo_donor = Donor.find_by!(full_name: "Demo donor 01")
+
+    # a real donor books a demo camp and donates there
+    donor = Donor.create!(full_name: "Real Donor", date_of_birth: "1990-01-01", sex: "male", phone: "0711111111", district: "Colombo")
+    booking = Appointment.create!(donor: donor, camp: camp, scheduled_at: camp.starts_at)
+    donation = Donation.create!(donor: donor, blood_bank: @bank, camp: camp, appointment: booking, collected_by: users(:technician).id,
+                                collected_at: Time.current, precheck_outcome: "passed", volume_ml: 450)
+    Appointment.create!(donor: demo_donor, camp: camp, scheduled_at: camp.starts_at)
+    # a sponsor offers support, and a camp notice is sent
+    sponsor_user = User.create!(email: "s@bbms.test", full_name: "Sponsor", role: "sponsor", password: "Synthetic#2026")
+    sponsor = Sponsor.create!(user: sponsor_user, sponsor_type: "person", contact_person: "Sponsor", phone: "0112000000")
+    CampSponsorship.create!(camp: camp, sponsor: sponsor, support_type: "other", description: "Chairs")
+    notice = SmsCampaign.create!(blood_bank_id: @bank.id, campaign_type: "camp_notice", camp_id: camp.id, message_template: "Hello",
+                                 status: "completed", created_by: officer.id)
+    SmsLog.create!(sms_campaign: notice, donor: donor, status: "delivered", attempts: 1)
+    # a demo unit is held for a real request
+    unit = BloodUnit.available.for_bank(@bank.id).where("unit_code LIKE 'DEMO-%'").first
+    request = BloodRequest.create!(hospital: users(:requester).institution, blood_bank: @bank, requested_by: users(:requester).id,
+                                   reference_code: "REAL-1", blood_group: unit.blood_group, component_type: unit.component_type,
+                                   quantity_requested: 1, urgency: "standard")
+    Requests::ReserveUnits.call!(actor: users(:technician).reload, blood_request: request, unit_ids: [unit.id])
+
+    DemoData::BankManager.seed!(out: nil) # both start with clear!
+    DemoData::MedicalOfficer.seed!(out: nil)
+
+    assert_nil donation.reload.camp_id, "the real donation is kept, without the demo camp"
+    assert_equal [0, "waiting_for_stock"], [request.reload.quantity_reserved, request.status]
+    assert_equal 6, BloodCamp.where("name LIKE 'Demo camp%'").count
+    assert Sponsor.exists?(sponsor.id)
+  end
 end

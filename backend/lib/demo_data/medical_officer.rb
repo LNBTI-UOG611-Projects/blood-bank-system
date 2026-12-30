@@ -40,8 +40,20 @@ module DemoData
       out&.puts "Demo camps added: #{CAMPS.size} (#{CAMPS.count { |c| c[:status] == 'pending_approval' }} waiting for approval)."
     end
 
+    # Also removes what people added to the demo camps (bookings, sponsor offers, SMS notices), because
+    # those rows point at the camp. A real donor's donation at a demo camp is kept, without the camp.
     def clear!(out: $stdout)
-      count = BloodCamp.where("name LIKE ?", "#{PREFIX}%").delete_all
+      count = 0
+      BloodCamp.transaction do
+        camp_ids = BloodCamp.where("name LIKE ?", "#{PREFIX}%").pluck(:id)
+        notices = SmsCampaign.where(camp_id: camp_ids)
+        SmsLog.where(sms_campaign_id: notices.select(:id)).delete_all
+        notices.delete_all
+        CampSponsorship.where(camp_id: camp_ids).delete_all
+        Donation.where(camp_id: camp_ids).update_all(camp_id: nil, appointment_id: nil)
+        Appointment.where(camp_id: camp_ids).delete_all
+        count = BloodCamp.where(id: camp_ids).delete_all
+      end
       out&.puts "Demo camps removed: #{count}."
       count
     end

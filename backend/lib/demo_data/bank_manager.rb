@@ -268,17 +268,32 @@ module DemoData
       p
     end
 
-    # Deletes ONLY demo rows, children first (foreign keys). If real rows point at demo rows, nothing
-    # is deleted and you get the database error (the transaction rolls back).
+    # Deletes the demo rows and everything that was added TO them while trying the app (a unit made from a
+    # demo donor's donation, a hold on a demo unit, a demo donor's camp booking …), children first.
+    # Real requests are kept: if a demo unit was held for one, its "reserved" counter is corrected.
     def clear!(out: $stdout)
-      units = BloodUnit.where("unit_code LIKE ?", "#{UNIT_PREFIX}%")
-      requests = BloodRequest.where("reference_code LIKE ?", "#{UNIT_PREFIX}%")
       donors = Donor.where("full_name LIKE ?", "#{DONOR_PREFIX}%")
+      donations = Donation.where(donor_id: donors.select(:id))
       counts = {}
       ActiveRecord::Base.transaction do
-        counts[:issues] = BloodIssue.where(blood_unit_id: units.select(:id)).delete_all
-        counts[:reservations] = Reservation.where(blood_unit_id: units.select(:id)).delete_all
-        counts[:screening_events] = ScreeningEvent.where(blood_unit_id: units.select(:id)).delete_all
+        unit_ids = BloodUnit.where("unit_code LIKE ?", "#{UNIT_PREFIX}%")
+                            .or(BloodUnit.where(donation_id: donations.select(:id))).pluck(:id)
+        request_ids = BloodRequest.where("reference_code LIKE ?", "#{UNIT_PREFIX}%").pluck(:id)
+        units = BloodUnit.where(id: unit_ids)
+        requests = BloodRequest.where(id: request_ids)
+        holds = Reservation.where(blood_unit_id: unit_ids).or(Reservation.where(blood_request_id: request_ids))
+        real_requests = BloodRequest.where(id: holds.active.pluck(:blood_request_id) - request_ids).to_a
+        real_units = BloodUnit.where(id: holds.active.pluck(:blood_unit_id) - unit_ids, status: "reserved").to_a
+
+        counts[:issues] = BloodIssue.where(blood_unit_id: unit_ids).or(BloodIssue.where(blood_request_id: request_ids)).delete_all
+        counts[:reservations] = holds.delete_all
+        real_units.each { |unit| unit.update!(status: "available") }
+        real_requests.each do |request|
+          request.quantity_reserved = request.reservations.active.count
+          request.status = request.allocation_status
+          request.save!
+        end
+        counts[:screening_events] = ScreeningEvent.where(blood_unit_id: unit_ids).delete_all
         counts[:units] = units.delete_all
         counts[:requests] = requests.delete_all
         # Call-ups the officer sent to demo donors: their messages go first (foreign key), then any
@@ -286,7 +301,8 @@ module DemoData
         counts[:sms_messages] = SmsLog.where(donor_id: donors.select(:id)).delete_all
         counts[:sms_campaigns] = SmsCampaign.call_ups.where.not(id: SmsLog.select(:sms_campaign_id)).delete_all
         counts[:deferrals] = DonorDeferral.where(donor_id: donors.select(:id)).delete_all
-        counts[:donations] = Donation.where(donor_id: donors.select(:id)).delete_all
+        counts[:donations] = donations.delete_all
+        counts[:bookings] = Appointment.where(donor_id: donors.select(:id)).delete_all
         counts[:donors] = donors.delete_all
       end
       out&.puts "Demo data removed: #{counts.map { |k, v| "#{v} #{k}" }.join(', ')}."
