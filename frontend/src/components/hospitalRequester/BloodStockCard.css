@@ -28,6 +28,11 @@
   font-weight: var(--fw-semibold);
 }
 
+.blood-stock-card__availability.is-empty {
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+}
+
 .blood-stock-card__component {
   margin-top: var(--space-2);
   color: var(--color-text-muted);

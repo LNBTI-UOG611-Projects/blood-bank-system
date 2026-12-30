@@ -12,7 +12,9 @@ export default function BloodStockCard({
     >
       <div className="blood-stock-card__header">
         <strong className="blood-stock-card__group">{bloodGroup}</strong>
-        <span className="blood-stock-card__availability">Available</span>
+        <span className={`blood-stock-card__availability${availableUnits > 0 ? "" : " is-empty"}`}>
+          {availableUnits > 0 ? "Available" : "No stock"}
+        </span>
       </div>
 
       <p className="blood-stock-card__component">{componentLabel}</p>
