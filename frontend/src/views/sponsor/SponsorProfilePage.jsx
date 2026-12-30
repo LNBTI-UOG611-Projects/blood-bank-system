@@ -3,6 +3,8 @@ import {
   getSponsorProfile,
   updateSponsorProfile,
 } from "../../services/sponsor.service.js";
+import useToast from "../../controllers/useToast";
+import errorText from "../../utils/errorText";
 import "./sponsor.css";
 
 export default function SponsorProfilePage() {
@@ -10,7 +12,7 @@ export default function SponsorProfilePage() {
   const [form, setForm] = useState(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
+  const toast = useToast();
 
   useEffect(() => {
     getSponsorProfile()
@@ -35,15 +37,12 @@ export default function SponsorProfilePage() {
   async function submit(event) {
     event.preventDefault();
     setSaving(true);
-    setError("");
-    setNotice("");
     try {
       const updated = await updateSponsorProfile(form);
       setProfile(updated);
-      setNotice("Sponsor profile updated successfully.");
+      toast.success("Profile saved", "Your sponsor details were updated.");
     } catch (requestError) {
-      const errors = requestError.response?.data?.errors;
-      setError(errors ? Object.values(errors).flat().join(" ") : "Profile changes could not be saved.");
+      toast.error("Could not save", errorText(requestError, "Please try again."));
     } finally {
       setSaving(false);
     }
@@ -53,7 +52,6 @@ export default function SponsorProfilePage() {
     <div className="sponsor-page">
       <header className="sponsor-page__header"><div><p>Your own synthetic contact and sponsor details.</p></div></header>
       {error && <div className="sponsor-alert sponsor-alert--error" role="alert">{error}</div>}
-      {notice && <div className="sponsor-alert sponsor-alert--success" role="status">{notice}</div>}
       {!form || !profile ? <p>Loading sponsor profile…</p> : (
         <div className="sponsor-profile-layout">
           <section className="sponsor-panel">

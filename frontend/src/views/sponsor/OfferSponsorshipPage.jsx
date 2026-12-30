@@ -6,6 +6,8 @@ import {
   listPublishedCamps,
   updateSponsorOffer,
 } from "../../services/sponsor.service.js";
+import useToast from "../../controllers/useToast";
+import errorText from "../../utils/errorText";
 import "./sponsor.css";
 
 const EMPTY_FORM = {
@@ -26,6 +28,7 @@ export default function OfferSponsorshipPage() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const toast = useToast();
 
   useEffect(() => {
     const requests = [listPublishedCamps({ include_past: editId ? "true" : undefined })];
@@ -54,14 +57,13 @@ export default function OfferSponsorshipPage() {
   async function submit(event) {
     event.preventDefault();
     setSubmitting(true);
-    setError("");
     try {
       if (editId) await updateSponsorOffer(editId, form);
       else await createSponsorOffer(form);
+      toast.success(editId ? "Offer updated" : "Offer sent", editId ? "Your changes were saved." : "The camp manager will review it.");
       navigate("/dashboard/sponsor/my-sponsorships", { replace: true });
     } catch (requestError) {
-      const errors = requestError.response?.data?.errors;
-      setError(errors ? Object.values(errors).flat().join(" ") : "The offer could not be saved.");
+      toast.error("Could not save the offer", errorText(requestError, "Please try again."));
     } finally {
       setSubmitting(false);
     }

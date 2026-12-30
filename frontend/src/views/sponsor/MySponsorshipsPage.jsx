@@ -6,6 +6,8 @@ import {
   listSponsorOffers,
   withdrawSponsorOffer,
 } from "../../services/sponsor.service.js";
+import useToast from "../../controllers/useToast";
+import errorText from "../../utils/errorText";
 import "./sponsor.css";
 
 const FILTERS = ["all", "proposed", "accepted", "fulfilled", "declined", "withdrawn"];
@@ -20,7 +22,7 @@ export default function MySponsorshipsPage() {
   const [withdrawReason, setWithdrawReason] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
+  const toast = useToast();
 
   useEffect(() => {
     listSponsorOffers()
@@ -36,22 +38,20 @@ export default function MySponsorshipsPage() {
   const visibleOffers = filter === "all" ? offers : offers.filter((offer) => offer.status === filter);
 
   async function openDetails(id) {
-    setError("");
     try { setSelected(await getSponsorOffer(id)); }
-    catch { setError("Offer details could not be loaded."); }
+    catch { toast.error("Could not open the offer", "Please try again."); }
   }
 
   async function withdraw() {
     if (!selected || !withdrawReason.trim()) return;
-    setError("");
     try {
       const updated = await withdrawSponsorOffer(selected.id, withdrawReason.trim());
       setOffers((current) => current.map((offer) => offer.id === updated.id ? updated : offer));
       setSelected(updated);
       setWithdrawReason("");
-      setNotice("The proposed offer was withdrawn and its history was preserved.");
+      toast.success("Offer withdrawn", "It stays in your list with its history.");
     } catch (requestError) {
-      setError(requestError.response?.data?.error || "The offer could not be withdrawn.");
+      toast.error("Could not withdraw", errorText(requestError, "Please try again."));
     }
   }
 
@@ -62,7 +62,6 @@ export default function MySponsorshipsPage() {
         <button className="sponsor-button sponsor-button--primary" type="button" onClick={() => navigate("/dashboard/sponsor/offer-sponsorship")}>New offer</button>
       </header>
       {error && <div className="sponsor-alert sponsor-alert--error" role="alert">{error}</div>}
-      {notice && <div className="sponsor-alert sponsor-alert--success" role="status">{notice}</div>}
 
       <div className="sponsor-tabs" aria-label="Filter sponsorships">
         {FILTERS.map((status) => (

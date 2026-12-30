@@ -6,6 +6,7 @@ import {
   cancelRequest,
   listRequests,
 } from "../../services/requests.service";
+import useToast from "../../controllers/useToast";
 import "./MyRequestsPage.css";
 
 const OPEN_STATUSES = new Set([
@@ -53,7 +54,7 @@ export default function MyRequestsPage() {
   const [cancellationTarget, setCancellationTarget] = useState(null);
   const [cancellationReason, setCancellationReason] = useState("");
   const [cancellationError, setCancellationError] = useState("");
-  const [notice, setNotice] = useState("");
+  const toast = useToast();
   const [state, setState] = useState("loading");
   const [error, setError] = useState("");
   const requestedId = searchParams.get("request");
@@ -146,11 +147,8 @@ export default function MyRequestsPage() {
           request.id === updated.id ? updated : request,
         ),
       );
-      setNotice(
-        updated.status === "cancelled"
-          ? `REQ-${updated.id} was cancelled in this synthetic preview.`
-          : `Cancellation was requested for REQ-${updated.id}.`,
-      );
+      if (updated.status === "cancelled") toast.success("Request cancelled", `REQ-${updated.id} was cancelled.`);
+      else toast.success("Cancellation requested", `The blood bank will review REQ-${updated.id}.`);
       setCancellationTarget(null);
       setCancellationReason("");
       setCancellationError("");
@@ -158,7 +156,7 @@ export default function MyRequestsPage() {
       if (requestError.fieldErrors?.cancellationReason) {
         setCancellationError(requestError.fieldErrors.cancellationReason);
       } else {
-        setNotice(requestError.message || "The request could not be cancelled.");
+        toast.error("Could not cancel", requestError.message || "Please try again.");
       }
     }
   }
@@ -168,12 +166,6 @@ export default function MyRequestsPage() {
       <header className="my-requests-page__header">
         <p>Track your hospital&apos;s requests and current fulfilment counts.</p>
       </header>
-
-      {notice && (
-        <p className="my-requests-page__notice" role="status">
-          {notice}
-        </p>
-      )}
 
       {state === "loading" && (
         <p className="my-requests-page__state" role="status">
@@ -422,7 +414,6 @@ export default function MyRequestsPage() {
                     type="button"
                     className="request-cancellation__danger"
                     onClick={() => {
-                      setNotice("");
                       setCancellationReason("");
                       setCancellationError("");
                       setCancellationTarget(selectedRequest);

@@ -4,6 +4,7 @@ import BloodStockCard from "../../components/hospitalRequester/BloodStockCard";
 import { getRequesterProfile } from "../../services/hospitalProfile.service";
 import { createRequest } from "../../services/requests.service";
 import { getAssignedBankStock } from "../../services/stock.service";
+import useToast from "../../controllers/useToast";
 import "./NewBloodRequestPage.css";
 
 const BLOOD_GROUPS = [
@@ -43,7 +44,7 @@ export default function NewBloodRequestPage() {
   );
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
-  const [notice, setNotice] = useState("");
+  const toast = useToast();
   const [stock, setStock] = useState(null);
   const [assignedBanks, setAssignedBanks] = useState([]);
   const [stockError, setStockError] = useState("");
@@ -103,8 +104,6 @@ export default function NewBloodRequestPage() {
       ...currentErrors,
       [name]: undefined,
     }));
-
-    setNotice("");
   }
 
   function validateForm() {
@@ -147,9 +146,9 @@ export default function NewBloodRequestPage() {
     const nextErrors = validateForm();
 
     setErrors(nextErrors);
-    setNotice("");
 
     if (Object.keys(nextErrors).length > 0) {
+      toast.error("Please check the form", "Some fields need your attention.");
       return;
     }
 
@@ -159,14 +158,15 @@ export default function NewBloodRequestPage() {
       const request = await createRequest(form, {
         idempotencyKey: submissionKey.current,
       });
-      setNotice(`REQ-${request.id} was submitted with status Submitted.`);
+      toast.success("Request submitted", `REQ-${request.id} was sent to the blood bank.`);
       submissionKey.current = crypto.randomUUID();
       navigate("/dashboard/hospital/my-requests");
     } catch (error) {
       if (error.status === 422 && error.fieldErrors) {
         setErrors(error.fieldErrors);
+        toast.error("Please check the form", "Some fields need your attention.");
       } else {
-        setNotice("The request could not be submitted. Your entries were kept.");
+        toast.error("Could not submit", "Your entries were kept. Please try again.");
       }
     } finally {
       setSubmitting(false);
@@ -176,7 +176,6 @@ export default function NewBloodRequestPage() {
   function handleClear() {
     setForm({ ...INITIAL_FORM, bloodBankId: form.bloodBankId });
     setErrors({});
-    setNotice("");
     submissionKey.current = crypto.randomUUID();
   }
 
@@ -414,12 +413,6 @@ export default function NewBloodRequestPage() {
             </small>
             {errors.note && <small id="request-note-error" className="new-request-form__error">{errors.note}</small>}
           </div>
-
-          {notice && (
-            <p className="new-request-form__notice" role="status">
-              {notice}
-            </p>
-          )}
 
           <div className="new-request-form__actions">
             <button
