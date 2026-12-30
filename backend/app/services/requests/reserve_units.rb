@@ -1,6 +1,6 @@
 module Requests
   class ReserveUnits
-    HOLD_TIME = 30.minutes
+    DEFAULT_HOLD_MINUTES = 30 # only when no rule set is active
 
     def self.call!(actor:, blood_request:, unit_ids:, ip: nil)
       ids = Array(unit_ids).map(&:to_i).uniq
@@ -16,13 +16,14 @@ module Requests
 
         units.each { |unit| validate_unit!(unit, blood_request) }
         now = Time.current
+        hold = (RuleSet.active_set&.reservation_minutes || DEFAULT_HOLD_MINUTES).minutes # FR-45: Admin > Rule settings
         reservations = units.map do |unit|
           reservation = Reservation.create!(
             blood_request: blood_request,
             blood_unit: unit,
             reserver: actor,
             reserved_at: now,
-            expires_at: now + HOLD_TIME,
+            expires_at: now + hold,
             status: "active"
           )
           unit.update!(status: "reserved")

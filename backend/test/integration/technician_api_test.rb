@@ -93,6 +93,18 @@ class TechnicianApiTest < ActionDispatch::IntegrationTest
     assert_equal "reserved", unit.reload.status
   end
 
+  test "the hold time comes from the active rule set" do
+    @rule_set.update_columns(settings: @rule_set.settings.merge("reservation_minutes" => 45))
+    request = create_request(quantity: 1)
+    unit = create_unit("HOLD-001")
+
+    post "/api/v1/technician/blood_requests/#{request.id}/reserve",
+         params: { unit_ids: [ unit.id ] }, headers: auth(@technician), as: :json
+    assert_response :created
+    reservation = Reservation.find_by!(blood_unit_id: unit.id)
+    assert_in_delta 45.minutes, reservation.expires_at - reservation.reserved_at, 1
+  end
+
   test "issue requires a different technician and reconciles all records" do
     request = create_request(quantity: 1)
     unit = create_unit("ISSUE-001")

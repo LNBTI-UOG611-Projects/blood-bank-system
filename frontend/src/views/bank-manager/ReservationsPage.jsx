@@ -37,7 +37,7 @@ export default function ReservationsPage() {
   return (
     <>
       <PageHeader icon="lock" title="Reservations"
-        description="Units held for a request for 30 minutes (synthetic rule). You can release a valid, unissued reservation with a reason; the unit goes back to stock only if it is still valid." />
+        description="Units held for a request for a short time (set by the Admin in Rule settings). You can release a valid, unissued reservation with a reason; the unit goes back to stock only if it is still valid." />
 
       <div className="segmented" role="tablist" aria-label="Reservation status">
         {Object.entries(RESERVATION_STATUSES).map(([value, s]) => (
