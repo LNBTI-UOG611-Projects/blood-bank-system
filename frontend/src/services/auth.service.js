@@ -20,7 +20,9 @@ export async function login({ email, password, remember }) {
 }
 
 /** POST /auth/register → { token, user }  — donors and sponsors only (FR-02, FR-07, FR-11) */
-export async function register({ fullName, email, password, confirmPassword, role }) {
+export async function register(form) {
+  if (form.role === "sponsor") return registerSponsor(form);
+  const { fullName, email, password, confirmPassword, role } = form;
   const { data } = await api.post("/auth/register", {
     user: {
       full_name: fullName,
@@ -28,6 +30,25 @@ export async function register({ fullName, email, password, confirmPassword, rol
       password,
       password_confirmation: confirmPassword,
       role,
+    },
+  });
+  tokenStore.set(data.token, false);
+  return toAppUser(data.user);
+}
+
+/** POST /auth/register/sponsor: the account AND its sponsor details together, so the sponsor pages open at once (FR-11). */
+async function registerSponsor(form) {
+  const isOrganisation = form.sponsorType === "organisation";
+  const { data } = await api.post("/auth/register/sponsor", {
+    sponsor: {
+      email: form.email,
+      password: form.password,
+      password_confirmation: form.confirmPassword,
+      full_name: form.fullName,
+      contact_person: form.fullName,
+      sponsor_type: form.sponsorType,
+      organisation_name: isOrganisation ? form.organisationName.trim() : null,
+      phone: form.phone.replace(/\s/g, ""),
     },
   });
   tokenStore.set(data.token, false);
@@ -63,6 +84,9 @@ export function errorMessage(error, fallback = "Something went wrong. Please try
 const FORM_FIELD = {
   full_name: "fullName",
   password_confirmation: "confirmPassword",
+  contact_person: "fullName",
+  organisation_name: "organisationName",
+  sponsor_type: "sponsorType",
 };
 
 export function fieldErrors(error) {

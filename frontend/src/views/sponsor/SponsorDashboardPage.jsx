@@ -17,7 +17,13 @@ export default function SponsorDashboardPage() {
   useEffect(() => {
     getSponsorDashboard()
       .then(setDashboard)
-      .catch(() => setError("Sponsor dashboard data could not be loaded."));
+      .catch((requestError) =>
+        setError(
+          requestError.response?.status === 403
+            ? "This account has no active sponsor details, so the sponsor pages cannot open. Register again as a sponsor, or ask the Admin."
+            : "Sponsor dashboard data could not be loaded."
+        )
+      );
   }, []);
 
   if (error) return <div className="sponsor-page"><div className="sponsor-alert sponsor-alert--error">{error}</div></div>;

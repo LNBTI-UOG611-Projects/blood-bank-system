@@ -17,6 +17,11 @@ const ACCOUNT_TYPES = [
   { value: "sponsor", title: "Sponsor", text: "Support donation camps with your organisation" },
 ];
 
+const SPONSOR_TYPES = [
+  { value: "organisation", label: "Organisation" },
+  { value: "person", label: "Individual" },
+];
+
 export default function RegisterPage() {
   const { user, register } = useAuth();
   const toast = useToast();
@@ -29,6 +34,10 @@ export default function RegisterPage() {
     email: "",
     password: "",
     confirmPassword: "",
+    // Only used (and only shown) for sponsors
+    sponsorType: "organisation",
+    organisationName: "",
+    phone: "",
   });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
@@ -105,16 +114,54 @@ export default function RegisterPage() {
         </fieldset>
 
         <FormField
-          label={isSponsor ? "Organisation or contact name" : "Full name"}
+          label={isSponsor ? "Your name (contact person)" : "Full name"}
           name="fullName"
           autoComplete="name"
-          placeholder={isSponsor ? "e.g. Lanka Foods (Pvt) Ltd" : "e.g. Kasuni Silva"}
-          icon={isSponsor ? "building" : "user"}
+          placeholder="e.g. Kasuni Silva"
+          icon="user"
           autoFocus
           value={form.fullName}
           onChange={update}
           error={errors.fullName}
         />
+        {isSponsor && (
+          <>
+            <div className="field-row">
+              <FormField
+                label="Sponsor type"
+                name="sponsorType"
+                as="select"
+                options={SPONSOR_TYPES}
+                placeholder="Choose…"
+                value={form.sponsorType}
+                onChange={update}
+                error={errors.sponsorType}
+              />
+              <FormField
+                label="Phone"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                placeholder="0112345678"
+                value={form.phone}
+                onChange={update}
+                error={errors.phone}
+              />
+            </div>
+            {form.sponsorType === "organisation" && (
+              <FormField
+                label="Organisation name"
+                name="organisationName"
+                autoComplete="organization"
+                placeholder="e.g. Lanka Foods (Pvt) Ltd"
+                icon="building"
+                value={form.organisationName}
+                onChange={update}
+                error={errors.organisationName}
+              />
+            )}
+          </>
+        )}
         <FormField
           label="Email"
           name="email"

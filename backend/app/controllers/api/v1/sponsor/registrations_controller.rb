@@ -4,6 +4,10 @@ module Api
       class RegistrationsController < ApplicationController
         skip_before_action :authenticate_user!, only: :create
 
+        # Same limit (and the same counter) as the donor sign-up
+        rate_limit to: 5, within: 10.minutes, only: :create, store: Api::V1::RegistrationsController::REGISTER_LIMIT_STORE,
+                   with: -> { render json: { error: "Too many sign-ups from this computer. Try again later." }, status: :too_many_requests }
+
         def create
           sponsor = SponsorAccounts::Register.call!(
             attributes: registration_params,

@@ -2,6 +2,7 @@
 // Numbers match the Admin "Rule settings" screen (minimum age 18).
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SL_PHONE_RE = /^0\d{9}$/; // any Sri Lankan number, mobile or landline
 const SL_MOBILE_RE = /^07\d{8}$/; // Sri Lankan mobile: 07X XXX XXXX
 
 export const MIN_DONOR_AGE = 18;
@@ -19,7 +20,7 @@ export function validateLogin({ email, password }) {
 }
 
 /** Register form (account only). Same password rule as the server: at least 8 characters. */
-export function validateRegister({ fullName, email, password, confirmPassword, role }) {
+export function validateRegister({ fullName, email, password, confirmPassword, role, sponsorType, organisationName = "", phone = "" }) {
   const errors = {};
   if (!["donor", "sponsor"].includes(role)) errors.role = "Choose donor or sponsor.";
   if (fullName.trim().length < 3) errors.fullName = "Enter your full name (or organisation name).";
@@ -30,6 +31,11 @@ export function validateRegister({ fullName, email, password, confirmPassword, r
     errors.password = "Include at least one letter and one number.";
   }
   if (confirmPassword !== password) errors.confirmPassword = "Passwords do not match.";
+  if (role === "sponsor") {
+    if (!sponsorType) errors.sponsorType = "Choose organisation or individual.";
+    if (sponsorType === "organisation" && organisationName.trim().length < 3) errors.organisationName = "Enter the organisation name.";
+    if (!SL_PHONE_RE.test(phone.replace(/\s/g, ""))) errors.phone = "Enter a 10-digit phone number like 0112345678.";
+  }
   return errors;
 }
 
