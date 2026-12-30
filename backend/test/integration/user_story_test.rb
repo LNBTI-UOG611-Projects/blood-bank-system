@@ -53,12 +53,14 @@ class UserStoryTest < ActionDispatch::IntegrationTest
     manager  = users(:bank_manager)
     group    = "AB-"
 
-    # 1. Admin creates the second technician
+    # 1. Admin creates the second technician, and corrects the name
     api :post, "/admin/users", as: users(:admin), status: :created, params: {
-      user: { email: "story.technician@bbms.test", full_name: "Story Technician", role: "technician", institution_id: institutions(:colombo_bank).id }
+      user: { email: "story.technician@bbms.test", full_name: "Story Tech", role: "technician", institution_id: institutions(:colombo_bank).id }
     }
     api :post, "/auth/login", params: { email: "story.technician@bbms.test", password: json["temporary_password"] }, status: :created
     second_technician = json["token"]
+    technician_id = json.dig("user", "id")
+    api :patch, "/admin/users/#{technician_id}", as: users(:admin), params: { user: { full_name: "Story Technician" } }
 
     # 2. Hospital requester: the shelf is empty, so ask for one unit
     api :get, "/hospital_requester/stock?component_type=#{data[:component]}", as: users(:requester)
@@ -68,6 +70,13 @@ class UserStoryTest < ActionDispatch::IntegrationTest
                        component_type: data[:component], quantity_requested: 1, urgency: "standard", needed_by: 1.day.from_now.iso8601 }
     }
     request_id = json.dig("blood_request", "id")
+    # … the same request was sent twice by mistake, so the second one is cancelled
+    api :post, "/hospital_requester/requests", as: users(:requester), status: :created, params: {
+      blood_request: { blood_bank_id: institutions(:colombo_bank).id, ward: data[:ward], reference_code: "#{data[:ref]}B", blood_group: group,
+                       component_type: data[:component], quantity_requested: 1, urgency: "standard", needed_by: 1.day.from_now.iso8601 }
+    }
+    api :post, "/hospital_requester/requests/#{json.dig('blood_request', 'id')}/cancel", as: users(:requester), params: { reason: "Sent twice by mistake" }
+    assert_equal "cancelled", json.dig("blood_request", "status")
 
     # 3. Blood bank manager moves it to High
     api :post, "/bank_manager/blood_requests/#{request_id}/change_priority", as: manager,
@@ -90,12 +99,19 @@ class UserStoryTest < ActionDispatch::IntegrationTest
     sponsor = json["token"]
     api :get, "/sponsor/dashboard", as: sponsor
     api :post, "/sponsor/offers", as: sponsor, status: :created, params: {
-      offer: { camp_id: camp_id, support_type: data[:support], description: "Support for the story camp", quantity_detail: data[:quantity] }
+      offer: { camp_id: camp_id, support_type: data[:support], description: "Support for the story camp", quantity_detail: "To be confirmed" }
     }
     offer_id = json.dig("offer", "id")
+    api :patch, "/sponsor/offers/#{offer_id}", as: sponsor, params: { offer: { quantity_detail: data[:quantity] } }
+    assert_equal data[:quantity], json.dig("offer", "quantity_detail")
+    api :post, "/sponsor/offers", as: sponsor, status: :created, params: {
+      offer: { camp_id: camp_id, support_type: "other", description: "Chairs for the waiting area", quantity_detail: "10 chairs" }
+    }
+    api :post, "/sponsor/offers/#{json.dig('offer', 'id')}/withdraw", as: sponsor, params: { reason: "The chairs are not available" }
+    assert_equal "withdrawn", json.dig("offer", "status")
     api :post, "/camp_manager/sponsorships/#{offer_id}/decide", as: camp_manager, params: { decision: "accepted" }
     api :get, "/sponsor/offers/#{offer_id}", as: sponsor
-    assert_equal %w[proposed accepted], json.dig("offer", "status_history").map { |h| h["status"] }
+    assert_equal %w[proposed proposed accepted], json.dig("offer", "status_history").map { |h| h["status"] }
 
     # 8. Donor registers, completes the profile and books the camp
     donor = register_donor(:created)
@@ -105,6 +121,9 @@ class UserStoryTest < ActionDispatch::IntegrationTest
       profile: { full_name: "Story Donor", date_of_birth: "1995-05-20", sex: "male", blood_group: group, phone: "0770002026", district: "Colombo" },
       sms_consent: true
     }
+    api :post, "/donor/appointments", as: donor, params: { camp_id: camp_id }, status: :created
+    # … cancelled by mistake, so the donor books again
+    api :post, "/donor/appointments/#{json.dig('appointment', 'id')}/cancel", as: donor
     api :post, "/donor/appointments", as: donor, params: { camp_id: camp_id }, status: :created
 
     # 9. Camp manager sends the camp notice, 10. Medical officer sends an urgent call-up; the donor answers both
@@ -133,23 +152,35 @@ class UserStoryTest < ActionDispatch::IntegrationTest
                     collected_at: Time.current.iso8601, expires_at: data[:expiry_days].days.from_now.iso8601, storage_location: "Fridge 1, shelf A" }
     }
     unit_id = json.dig("blood_unit", "id")
+    donation_id = json.dig("donation", "id")
     assert_equal "pending_screening", json.dig("blood_unit", "status")
     api :post, "/technician/blood_units/#{unit_id}/screening", as: users(:technician),
         params: { screening: { status: "passed", source_reference: "STORY-SCREEN" } }
     assert_equal "available", json.dig("blood_unit", "status")
 
+    # … a second bag from the same donation is damaged, so it is discarded
+    api :post, "/technician/blood_units", as: users(:technician), status: :created, params: {
+      blood_unit: { donation_id: donation_id, unit_code: "STORY-X1", blood_group: group, component_type: "plasma", volume_ml: 200,
+                    collected_at: Time.current.iso8601, expires_at: 30.days.from_now.iso8601, storage_location: "Freezer 1" }
+    }
+    api :post, "/technician/blood_units/#{json.dig('blood_unit', 'id')}/discard", as: users(:technician), params: { reason: "Bag seal damaged" }
+    assert_equal "discarded", json.dig("blood_unit", "status")
+
     # 12. The donor and the camp manager see it
     api :get, "/donor/donations", as: donor
     assert_equal [1, data[:camp]], [json.dig("summary", "total"), json["donations"].first["place"]]
     api :get, "/camp_manager/registrations?camp_id=#{camp_id}", as: camp_manager
-    assert_equal ["attended"], json["registrations"].map { |r| r["status"] }
+    assert_equal %w[attended cancelled], json["registrations"].map { |r| r["status"] }.sort
 
     # 13. Technician reserves the unit and starts the issue; only a DIFFERENT technician may confirm it
     api :get, "/technician/blood_requests/#{request_id}", as: users(:technician)
     assert_equal [data[:unit]], json["candidate_units"].map { |u| u["unit_code"] }
     api :post, "/technician/blood_requests/#{request_id}/reserve", as: users(:technician), params: { unit_ids: [unit_id] }, status: :created
-    reservation_id = json["reservations"].first["id"]
+    # … the manager releases it once to check the label, so it is reserved again
     api :get, "/bank_manager/reservations", as: manager
+    api :post, "/bank_manager/reservations/#{json['reservations'].first['id']}/release", as: manager, params: { reason: "Label must be checked again" }
+    api :post, "/technician/blood_requests/#{request_id}/reserve", as: users(:technician), params: { unit_ids: [unit_id] }, status: :created
+    reservation_id = json["reservations"].first["id"]
     api :post, "/technician/issues", as: users(:technician), params: { reservation_ids: [reservation_id] }, status: :created
     issue_id = json["blood_issues"].first["id"]
     api :post, "/technician/issues/#{issue_id}/confirm", as: users(:technician), status: :forbidden
@@ -163,10 +194,11 @@ class UserStoryTest < ActionDispatch::IntegrationTest
     api :patch, "/camp_manager/outcomes/#{camp_id}", as: camp_manager, params: { attended_count: data[:attended] }
     assert_equal ["completed", data[:attended], 1], json["camp"].values_at("status", "attended_count", "collected")
 
-    # 16. Admin finds the story in the audit log
+    # 16. Admin finds the story in the audit log and disables the temporary technician account
     api :get, "/admin/audit_events", as: users(:admin)
+    api :post, "/admin/users/#{technician_id}/disable", as: users(:admin), params: { reason: "Temporary account for the camp" }
     actions = AuditEvent.pluck(:action)
-    %w[user.created blood_request.created camp.approved sponsor.registered sponsorship.accepted appointment.registered
+    %w[user.created user.disabled blood_request.cancelled sponsorship.withdrawn appointment.cancelled blood_unit.discarded reservation.released blood_request.created camp.approved sponsor.registered sponsorship.accepted appointment.registered
        donation.recorded blood_issue.confirmed camp.completed].each { |action| assert_includes actions, action }
   end
 
