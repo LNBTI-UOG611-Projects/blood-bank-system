@@ -6,7 +6,7 @@ module Inventory
         :collected_at, :expires_at, :storage_location
       )
       donation = Donation.for_bank(actor.institution_id).find(values.delete(:donation_id))
-      rule_set = RuleSet.active.first
+      rule_set = RuleSet.active_set
       raise ServiceError.new("No active synthetic rule set is configured", field: :rule_set) unless rule_set
 
       BloodUnit.transaction do
