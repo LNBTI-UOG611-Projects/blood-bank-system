@@ -5,6 +5,9 @@ module HospitalRequests
       quantity_requested urgency needed_by note
     ].freeze
 
+    # FR-04: no patient identity. The same words as the form's own check, plus ID-shaped numbers.
+    IDENTIFYING_NOTE = /\b(patient|nic|national\s+id|passport)\b/i
+
     def self.call!(actor:, attributes:, ip: nil)
       raise ServiceError.new("A hospital institution is required", field: :institution) unless actor.institution&.hospital?
 
@@ -12,7 +15,7 @@ module HospitalRequests
       link = assigned_link(actor.institution_id, values.delete(:blood_bank_id))
 
       BloodRequest.transaction do
-        blood_request = BloodRequest.create!(
+        blood_request = BloodRequest.new(
           values.merge(
             hospital: actor.institution,
             blood_bank: link.blood_bank,
@@ -23,6 +26,8 @@ module HospitalRequests
             tier_entered_at: Time.current
           )
         )
+        check!(blood_request)
+        blood_request.save!
 
         Audit.record!(
           actor: actor,
@@ -51,6 +56,19 @@ module HospitalRequests
       raise ServiceError.new("The hospital is not linked to that blood bank", field: :blood_bank_id)
     end
 
-    private_class_method :assigned_link
+    # Only for NEW requests: an old request may of course have a needed-by time in the past.
+    def self.check!(request)
+      if request.needed_by && request.needed_by <= Time.current
+        raise ServiceError.new("Needed-by time must be in the future", field: :needed_by)
+      end
+      if request.note.to_s.match?(IDENTIFYING_NOTE) || request.note.to_s.match?(BloodRequest::ID_LIKE)
+        raise ServiceError.new("Remove patient or personal identifiers from the note", field: :note)
+      end
+      return unless request.ward.to_s.match?(BloodRequest::ID_LIKE)
+
+      raise ServiceError.new("Remove the ID number from the ward", field: :ward)
+    end
+
+    private_class_method :assigned_link, :check!
   end
 end

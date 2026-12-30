@@ -64,6 +64,18 @@ class HospitalRequesterApiTest < ActionDispatch::IntegrationTest
     assert_equal first_id, response.parsed_body.dig("blood_request", "id")
   end
 
+  test "refuses a needed-by time in the past and patient details" do
+    good = { ward: "Ward 8", blood_group: "A+", component_type: "red_cells", quantity_requested: 1, urgency: "high", needed_by: 1.day.from_now }
+    { needed_by: 1.hour.ago, note: "Patient name is on the form", ward: "Ward 199012345678" }.each do |field, value|
+      assert_no_difference [ "BloodRequest.count", "AuditEvent.count" ] do
+        post "/api/v1/hospital_requester/requests", params: { blood_request: good.merge(field => value) },
+             headers: auth_headers(@requester_a), as: :json
+      end
+      assert_response :unprocessable_content
+      assert response.parsed_body.fetch("errors").key?(field.to_s), "#{field} has its own message"
+    end
+  end
+
   test "cancels unallocated requests and requests cancellation after a partial issue" do
     assert_difference "AuditEvent.count", 1 do
       post "/api/v1/hospital_requester/requests/#{@request_a.id}/cancel",
