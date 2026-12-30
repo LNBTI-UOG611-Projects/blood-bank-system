@@ -8,3 +8,10 @@
 .tech-button--secondary:hover:not(:disabled) { background: #fef2f2; }
 .tech-list__item:has(input) { cursor: pointer; }
 .tech-list__item:has(input):hover { border-color: #b91c1c; }
+
+/* Laptop: the unit and request tables fit beside the form, so the Manage / Select button is visible without scrolling */
+@media (min-width: 1051px) {
+  .tech-split .tech-table { min-width: 0; font-size: 0.875rem; }
+  .tech-split .tech-table th, .tech-split .tech-table td { padding: 0.65rem 0.4rem; }
+  .tech-split .tech-table .tech-button { padding: 0.5rem 0.7rem; }
+}

@@ -9,7 +9,8 @@
 .donor-empty { padding: 16px; color: #666; }
 
 /* Phone screens: only the table scrolls, never the whole page */
-.donor-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* position: relative keeps the hidden "Action" label inside the scroll box, not the page */
+.donor-table-wrap { position: relative; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .donor-table-wrap .donor-table { min-width: 520px; }
 
 @media (max-width: 480px) {

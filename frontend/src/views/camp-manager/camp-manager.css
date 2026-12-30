@@ -44,7 +44,8 @@
 .camp-empty { padding: 16px; color: #666; }
 
 /* Phone screens: only the table scrolls, never the whole page */
-.camp-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* position: relative keeps the hidden "Actions" label inside the scroll box, not the page */
+.camp-table-wrap { position: relative; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .camp-table-wrap .camp-table { min-width: 560px; }
 
 @media (max-width: 480px) {
