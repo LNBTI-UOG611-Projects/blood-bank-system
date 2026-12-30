@@ -54,3 +54,7 @@
   outline: 3px solid rgba(183, 28, 28, 0.2);
   outline-offset: 2px;
 }
+
+/* Hover: buttons react to the mouse, like the shared .btn */
+.recent-requests-table__action { transition: background-color 0.15s; }
+.recent-requests-table__action:hover { background: #fef2f2; }

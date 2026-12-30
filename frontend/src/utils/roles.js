@@ -14,7 +14,11 @@ export const ROLES = {
       { label: "Total donations", value: "6", note: "Since 2022", tone: "red" },
       { label: "Next appointment", value: "22 Nov", note: "Town Hall, Colombo 07", tone: "blue" },
     ],
-    actions: ["Find a camp", "View my donations", "Update SMS preferences"],
+    actions: [
+      { label: "Find a camp", to: "upcoming-camps" },
+      { label: "View my donations", to: "my-donations" },
+      { label: "Update SMS preferences", to: "sms-preferences" },
+    ],
   },
   sponsor: {
     label: "Sponsor",
@@ -91,7 +95,11 @@ export const ROLES = {
       { label: "Pending approval", value: "1", note: "Sent to Medical Officer", tone: "amber" },
       { label: "Pre-registered donors", value: "214", note: "Across upcoming camps", tone: "blue" },
     ],
-    actions: ["Plan a new camp", "View registrations", "Send camp SMS"],
+    actions: [
+      { label: "Plan a new camp", to: "plan-camp" },
+      { label: "View registrations", to: "registrations" },
+      { label: "Send camp SMS", to: "camp-sms" },
+    ],
   },
   bank_manager: {
     label: "Blood bank manager",

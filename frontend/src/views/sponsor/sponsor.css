@@ -157,3 +157,10 @@
   .sponsor-field--full,
   .sponsor-form__actions { grid-column: auto; }
 }
+
+/* Hover: buttons react to the mouse, like the shared .btn */
+.sponsor-button, .sponsor-link-button, .sponsor-tabs button { transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+.sponsor-button--primary:hover:not(:disabled) { background: #991b1b; border-color: #991b1b; }
+.sponsor-button--secondary:hover:not(:disabled) { background: #f4f5f7; border-color: #98a2b3; }
+.sponsor-link-button:hover { text-decoration: underline; }
+.sponsor-tabs button:hover { color: #20242a; }

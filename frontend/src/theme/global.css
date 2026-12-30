@@ -57,6 +57,15 @@ textarea {
   color: inherit;
 }
 
+/* Everything that can be clicked shows the hand cursor, in every role's pages.
+   :where() has no weight, so a page can still set its own cursor. */
+:where(button, select, summary, input[type="checkbox"], input[type="radio"]) {
+  cursor: pointer;
+}
+:where(button, select, input):disabled {
+  cursor: not-allowed;
+}
+
 :focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);

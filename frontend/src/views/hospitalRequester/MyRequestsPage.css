@@ -523,3 +523,9 @@
     width: 100%;
   }
 }
+
+/* Hover: buttons react to the mouse, like the shared .btn */
+.my-requests-filters button:not(.is-active):hover { background: #ffffff; }
+.my-requests-table__request:hover { text-decoration: underline; }
+.request-cancellation__actions button:hover:not(:disabled),
+.request-cancellation__danger:hover:not(:disabled) { filter: brightness(0.92); }

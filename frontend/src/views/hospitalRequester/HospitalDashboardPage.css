@@ -141,3 +141,8 @@
 
 
 }
+
+/* Hover: buttons react to the mouse, like the shared .btn */
+.hospital-dashboard__actions button { transition: background-color 0.15s; }
+.hospital-dashboard__actions button:hover { background: #fef2f2; }
+.hospital-dashboard__actions button:first-child:hover { background: #8f1515; }
