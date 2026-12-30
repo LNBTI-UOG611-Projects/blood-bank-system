@@ -27,7 +27,7 @@ module Api
 
         def donation_params
           params.require(:donation).permit(
-            :donor_id, :camp_id, :collected_at, :weight_kg, :haemoglobin,
+            :donor_id, :camp_id, :appointment_id, :collected_at, :weight_kg, :haemoglobin,
             :precheck_outcome, :volume_ml, :status
           )
         end

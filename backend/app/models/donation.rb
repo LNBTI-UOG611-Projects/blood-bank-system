@@ -7,6 +7,7 @@ class Donation < ApplicationRecord
   belongs_to :donor
   belongs_to :blood_bank, class_name: "Institution"
   belongs_to :camp, class_name: "BloodCamp", optional: true
+  belongs_to :appointment, optional: true # the camp booking this donation came from (FR-10, FR-13)
   belongs_to :collector, class_name: "User", foreign_key: :collected_by
   belongs_to :assessor,  class_name: "User", foreign_key: :assessed_by, optional: true
   has_many :blood_units, dependent: :restrict_with_error
