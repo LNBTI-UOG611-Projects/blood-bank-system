@@ -116,6 +116,9 @@ Rails.application.routes.draw do
           member { post :cancel }
         end
         
+        # My donation history (read-only)
+        resources :donations, only: :index
+        
         # FR-38: camp notices I received, and my replies
         resources :sms_messages, only: :index do
           member { post :respond }
