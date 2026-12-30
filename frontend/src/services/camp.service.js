@@ -49,6 +49,15 @@ export async function listMyCamps() {
   return data.camps.map(toCamp);
 }
 
+/** GET /camp_manager/dashboard: the numbers of the home page in one request. */
+export async function getCampDashboard() {
+  const { data } = await api.get("/camp_manager/dashboard");
+  return {
+    upcoming: data.upcoming_camps, nextCamp: data.next_camp && { startsAt: data.next_camp.starts_at, venue: data.next_camp.venue },
+    pending: data.pending_approval, booked: data.booked_donors, offers: data.offers_waiting,
+  };
+}
+
 /** POST /camp_manager/camps: always created as a draft. */
 export async function createDraft(values) {
   const { data } = await api.post("/camp_manager/camps", {

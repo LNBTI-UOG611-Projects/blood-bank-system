@@ -20,9 +20,11 @@ import DonorRecordsPage from "../views/medical-officer/DonorRecordsPage";
 import EligibleDonorsPage from "../views/medical-officer/EligibleDonorsPage";
 import CampOutcomesPage from "../views/camp-manager/CampOutcomesPage";
 import CampSmsPage from "../views/camp-manager/CampSmsPage";
+import CampStats from "../views/camp-manager/CampStats";
 import PlanCampPage from "../views/camp-manager/PlanCampPage";
 import RegistrationsPage from "../views/camp-manager/RegistrationsPage";
 import SponsorsPage from "../views/camp-manager/SponsorsPage";
+import DonorStats from "../views/donor/DonorStats";
 import MyDonationsPage from "../views/donor/MyDonationsPage";
 import ProfilePage from "../views/donor/ProfilePage";
 import SmsPreferencesPage from "../views/donor/SmsPreferencesPage";
@@ -104,4 +106,6 @@ export const HOME_STATS = {
   hospital_requester: HospitalDashboardPage,
   technician: TechnicianDashboardPage,
   sponsor: SponsorDashboardPage,
+  donor: DonorStats,
+  camp_manager: CampStats,
 };

@@ -119,6 +119,20 @@ export async function getMyDonations() {
   };
 }
 
+/** Donor home: my donation summary and my next booked camp, from three small requests. */
+export async function getDonorHome() {
+  const [{ summary }, bookings, published] = await Promise.all([
+    getMyDonations(),
+    api.get("/donor/appointments"),
+    api.get("/camps/published"),
+  ]);
+  const next = bookings.data.appointments
+    .filter((a) => a.status === "booked" && new Date(a.scheduled_at) > new Date())
+    .sort((a, b) => new Date(a.scheduled_at) - new Date(b.scheduled_at))[0];
+  const camp = next && published.data.camps.find((c) => c.id === next.camp_id);
+  return { summary, nextBooking: next ? { at: next.scheduled_at, venue: camp?.venue || "" } : null };
+}
+
 function toMessage(m) {
   return {
     id: m.id, message: m.message, campName: m.camp_name, sentAt: m.sent_at,

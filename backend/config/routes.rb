@@ -124,6 +124,8 @@ Rails.application.routes.draw do
       end
       
       namespace :camp_manager do
+        get "dashboard", to: "dashboard#show"
+
         # FR-08, FR-09: plan camps, submit for approval
         resources :camps, only: %i[index create update] do
           member { post :submit }
