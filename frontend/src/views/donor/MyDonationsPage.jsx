@@ -30,6 +30,7 @@ export default function MyDonationsPage() {
         {result.error && !result.data && <p className="donor-empty">{apiError(result.error).message}</p>}
         {result.data && !donations.length && <p className="donor-empty">No donations yet.</p>}
         {donations.length > 0 && (
+         <div className="donor-table-wrap">
           <table className="donor-table">
             <thead>
               <tr>
@@ -54,6 +55,7 @@ export default function MyDonationsPage() {
               ))}
             </tbody>
           </table>
+         </div>
         )}
       </section>
     </>

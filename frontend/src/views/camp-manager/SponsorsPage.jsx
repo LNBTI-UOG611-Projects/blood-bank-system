@@ -43,6 +43,7 @@ export default function SponsorsPage() {
         {offers.error && !offers.data && <p className="camp-empty">{apiError(offers.error).message}</p>}
         {offers.data && !open.length && <p className="camp-empty">No offers waiting.</p>}
         {open.length > 0 && (
+         <div className="camp-table-wrap">
           <table className="camp-table">
             <thead>
               <tr>
@@ -70,6 +71,7 @@ export default function SponsorsPage() {
               ))}
             </tbody>
           </table>
+         </div>
         )}
       </section>
 
@@ -77,6 +79,7 @@ export default function SponsorsPage() {
         <h3>Decided offers ({decided.length})</h3>
         {offers.data && !decided.length && <p className="camp-empty">Nothing decided yet.</p>}
         {decided.length > 0 && (
+         <div className="camp-table-wrap">
           <table className="camp-table">
             <thead>
               <tr>
@@ -97,6 +100,7 @@ export default function SponsorsPage() {
               ))}
             </tbody>
           </table>
+         </div>
         )}
       </section>
     </>

@@ -54,6 +54,7 @@ export default function RegistrationsPage() {
         {campId && regs.loading && !regs.data && <p className="camp-empty">Loading registrations…</p>}
         {campId && !regs.loading && !list.length && <p className="camp-empty">No registrations found.</p>}
         {list.length > 0 && (
+         <div className="camp-table-wrap">
           <table className="camp-table">
             <thead>
               <tr>
@@ -76,6 +77,7 @@ export default function RegistrationsPage() {
               ))}
             </tbody>
           </table>
+         </div>
         )}
       </section>
     </>

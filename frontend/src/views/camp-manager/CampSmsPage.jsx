@@ -63,6 +63,7 @@ export default function CampSmsPage() {
         {notices.error && !notices.data && <p className="camp-empty">{apiError(notices.error).message}</p>}
         {notices.data && !list.length && <p className="camp-empty">No notices sent yet.</p>}
         {list.length > 0 && (
+         <div className="camp-table-wrap">
           <table className="camp-table">
             <thead>
               <tr>
@@ -87,6 +88,7 @@ export default function CampSmsPage() {
               ))}
             </tbody>
           </table>
+         </div>
         )}
       </section>
     </>
