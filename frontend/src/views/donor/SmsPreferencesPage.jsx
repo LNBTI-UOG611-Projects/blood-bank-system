@@ -73,11 +73,11 @@ export default function SmsPreferencesPage() {
         )}
       </section>
       <section className="donor-card">
-        <h3>My camp notices</h3>
-        {!inbox.length && <p className="donor-empty">No camp notices yet.</p>}
+        <h3>My messages</h3>
+        {!inbox.length && <p className="donor-empty">No messages yet.</p>}
         {inbox.map((m) => (
           <div key={m.id} style={{ borderTop: "1px solid #eee", padding: "10px 0" }}>
-            <strong>{m.campName}</strong>
+            <strong>{m.campName || "Urgent call-up from the blood bank"}</strong>
             <p>{m.message}</p>
             {m.status === "replied" ? (
               <span className="donor-badge">You replied: {m.response}</span>

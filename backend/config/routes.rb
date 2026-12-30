@@ -153,6 +153,8 @@ Rails.application.routes.draw do
         resources :appointments, only: %i[index create] do
           member { post :cancel }
         end
+
+        resources :donations, only: :index
         
         # FR-38: camp notices I received, and my replies
         resources :sms_messages, only: :index do

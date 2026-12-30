@@ -77,10 +77,12 @@ export default function UpcomingCampsPage() {
                   <td>
                     {c.registered ? (
                       <>
-                        <span className="donor-badge">Registered</span>{" "}
-                        <button type="button" className="btn btn--ghost btn--sm" onClick={() => handleCancel(c)}>
-                          Cancel booking
-                        </button>
+                        <span className="donor-badge">{c.attended ? "Attended" : "Registered"}</span>{" "}
+                        {c.appointmentId && (
+                          <button type="button" className="btn btn--ghost btn--sm" onClick={() => handleCancel(c)}>
+                            Cancel booking
+                          </button>
+                        )}
                       </>
                     ) : (
                       <button type="button" className="btn btn--primary btn--sm" onClick={() => handleRegister(c)}>

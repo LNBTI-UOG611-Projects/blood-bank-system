@@ -1,5 +1,5 @@
 import useLoader from "../../controllers/useLoader";
-import { getMyDonations } from "../../services/donor.service";
+import { apiError, getMyDonations } from "../../services/donor.service";
 import "./donor.css";
 
 const showDate = (value) => (value ? value.slice(0, 10) : "—");
@@ -27,7 +27,8 @@ export default function MyDonationsPage() {
       <section className="donor-card">
         <h3>Donation history</h3>
         {result.loading && !result.data && <p className="donor-empty">Loading…</p>}
-        {!result.loading && !donations.length && <p className="donor-empty">No donations yet.</p>}
+        {result.error && !result.data && <p className="donor-empty">{apiError(result.error).message}</p>}
+        {result.data && !donations.length && <p className="donor-empty">No donations yet.</p>}
         {donations.length > 0 && (
           <table className="donor-table">
             <thead>
@@ -42,7 +43,7 @@ export default function MyDonationsPage() {
               {donations.map((d) => (
                 <tr key={d.id}>
                   <td>{showDate(d.collectedAt)}</td>
-                  <td>{d.bloodBank}</td>
+                  <td>{d.place}</td>
                   <td>{d.volumeMl ? `${d.volumeMl} ml` : "—"}</td>
                   <td>
                     <span className="donor-badge">

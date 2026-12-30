@@ -5,8 +5,6 @@ import { apiError } from "./admin.service";
 
 export { apiError };
 
-const wait = (value) => new Promise((resolve) => setTimeout(() => resolve(value), 150));
-
 // ---------- Donor profile (FR-05) ----------
 function toProfile(p) {
   if (!p) return null;
@@ -81,14 +79,17 @@ export async function listPublishedCamps({ district = "", q = "" } = {}) {
     api.get("/donor/appointments"),
   ]);
   const booked = new Map(
-    mineRes.data.appointments.filter((a) => a.status === "booked").map((a) => [a.camp_id, a.id])
+    mineRes.data.appointments.filter((a) => a.status !== "cancelled").map((a) => [a.camp_id, a])
   );
   const needle = q.trim().toLowerCase();
   return campsRes.data.camps
     .map(toCamp)
     .filter((c) => !district || c.district === district)
     .filter((c) => !needle || c.venue.toLowerCase().includes(needle) || c.name.toLowerCase().includes(needle))
-    .map((c) => ({ ...c, registered: booked.has(c.id), appointmentId: booked.get(c.id) || null }));
+    .map((c) => {
+      const mine = booked.get(c.id);
+      return { ...c, registered: Boolean(mine), attended: mine?.status === "attended", appointmentId: mine?.status === "booked" ? mine.id : null };
+    });
 }
 
 /** POST /donor/appointments */
@@ -102,38 +103,22 @@ export async function cancelRegistration(appointmentId) {
   const { data } = await api.post(`/donor/appointments/${appointmentId}/cancel`);
   return data.appointment;
 }
-// ---------- Donation history (FR-13 read side) ----------
-// MOCK. Field names follow the donations table. Synthetic data only.
-const DONATION_INTERVAL_DAYS = 120; // rule_sets.settings.donation_interval_days (synthetic)
 
-const mockDonations = [
-  { id: 1, collectedAt: "2026-08-02T09:30", bloodBank: "National Blood Centre", volumeMl: 450, precheckOutcome: "passed", status: "completed" },
-  { id: 2, collectedAt: "2026-03-18T10:00", bloodBank: "Town Hall camp, Colombo 07", volumeMl: 450, precheckOutcome: "passed", status: "completed" },
-  { id: 3, collectedAt: "2025-10-10T11:00", bloodBank: "University of Colombo camp", volumeMl: null, precheckOutcome: "deferred", status: "incomplete" },
-  { id: 4, collectedAt: "2025-06-02T09:15", bloodBank: "National Blood Centre", volumeMl: 450, precheckOutcome: "passed", status: "completed" },
-];
-
+/** GET /donor/donations → my own donations (newest first) and a short summary (FR-13). */
 export async function getMyDonations() {
-  const completed = mockDonations.filter((d) => d.status === "completed");
-  const last = completed.length ? completed[0].collectedAt.slice(0, 10) : null;
-  let nextEligible = null;
-  if (last) {
-    const next = new Date(last);
-    next.setDate(next.getDate() + DONATION_INTERVAL_DAYS);
-    nextEligible = next.toISOString().slice(0, 10);
-  }
-  return wait({
-    donations: mockDonations.map((d) => ({ ...d })),
+  const { data } = await api.get("/donor/donations");
+  return {
+    donations: data.donations.map((d) => ({
+      id: d.id, collectedAt: d.collected_at, place: d.place, volumeMl: d.volume_ml,
+      precheckOutcome: d.precheck_outcome, status: d.status,
+    })),
     summary: {
-      total: completed.length,
-      totalVolumeMl: completed.reduce((sum, d) => sum + (d.volumeMl || 0), 0),
-      lastDonation: last,
-      nextEligible,
+      total: data.summary.total, totalVolumeMl: data.summary.total_volume_ml,
+      lastDonation: data.summary.last_donation_on, nextEligible: data.summary.next_eligible_on,
     },
-  });
+  };
 }
 
-// ---------- Camp notices I received (FR-38): REAL API ----------
 function toMessage(m) {
   return {
     id: m.id, message: m.message, campName: m.camp_name, sentAt: m.sent_at,
