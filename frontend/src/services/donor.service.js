@@ -5,8 +5,6 @@ import { apiError } from "./admin.service";
 
 export { apiError };
 
-const wait = (value) => new Promise((resolve) => setTimeout(() => resolve(value), 150));
-
 // ---------- Donor profile (FR-05) ----------
 function toProfile(p) {
   if (!p) return null;
@@ -102,35 +100,20 @@ export async function cancelRegistration(appointmentId) {
   const { data } = await api.post(`/donor/appointments/${appointmentId}/cancel`);
   return data.appointment;
 }
-// ---------- Donation history (FR-13 read side) ----------
-// MOCK. Field names follow the donations table. Synthetic data only.
-const DONATION_INTERVAL_DAYS = 120; // rule_sets.settings.donation_interval_days (synthetic)
-
-const mockDonations = [
-  { id: 1, collectedAt: "2026-08-02T09:30", bloodBank: "National Blood Centre", volumeMl: 450, precheckOutcome: "passed", status: "completed" },
-  { id: 2, collectedAt: "2026-03-18T10:00", bloodBank: "Town Hall camp, Colombo 07", volumeMl: 450, precheckOutcome: "passed", status: "completed" },
-  { id: 3, collectedAt: "2025-10-10T11:00", bloodBank: "University of Colombo camp", volumeMl: null, precheckOutcome: "deferred", status: "incomplete" },
-  { id: 4, collectedAt: "2025-06-02T09:15", bloodBank: "National Blood Centre", volumeMl: 450, precheckOutcome: "passed", status: "completed" },
-];
-
+// ---------- Donation history (FR-13 read side): REAL API ----------
+/** GET /donor/donations (read-only) */
 export async function getMyDonations() {
-  const completed = mockDonations.filter((d) => d.status === "completed");
-  const last = completed.length ? completed[0].collectedAt.slice(0, 10) : null;
-  let nextEligible = null;
-  if (last) {
-    const next = new Date(last);
-    next.setDate(next.getDate() + DONATION_INTERVAL_DAYS);
-    nextEligible = next.toISOString().slice(0, 10);
-  }
-  return wait({
-    donations: mockDonations.map((d) => ({ ...d })),
+  const { data } = await api.get("/donor/donations");
+  return {
+    donations: data.donations.map((d) => ({
+      id: d.id, collectedAt: d.collected_at, bloodBank: d.blood_bank, volumeMl: d.volume_ml,
+      precheckOutcome: d.precheck_outcome, status: d.status,
+    })),
     summary: {
-      total: completed.length,
-      totalVolumeMl: completed.reduce((sum, d) => sum + (d.volumeMl || 0), 0),
-      lastDonation: last,
-      nextEligible,
+      total: data.summary.total, totalVolumeMl: data.summary.total_volume_ml,
+      lastDonation: data.summary.last_donation, nextEligible: data.summary.next_eligible,
     },
-  });
+  };
 }
 
 // ---------- Camp notices I received (FR-38): REAL API ----------
