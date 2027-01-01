@@ -86,6 +86,7 @@ Rails.application.routes.draw do
       end
       
       namespace :camp_manager do
+        get "dashboard", to: "dashboard#show"
         # FR-08, FR-09: plan camps, submit for approval
         resources :camps, only: %i[index create update] do
           member { post :submit }
@@ -107,6 +108,7 @@ Rails.application.routes.draw do
       end
 
       namespace :donor do
+        get "dashboard", to: "dashboard#show"
         # FR-05, FR-37: donor profile and SMS preferences
         resource :profile, only: %i[show create update], controller: "profile"
         resource :sms_preferences, only: %i[show update], controller: "sms_preferences"
