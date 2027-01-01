@@ -28,6 +28,8 @@ import ProfilePage from "../views/donor/ProfilePage";
 import SmsPreferencesPage from "../views/donor/SmsPreferencesPage";
 import UpcomingCampsPage from "../views/donor/UpcomingCampsPage";
 import OfficerStats from "../views/medical-officer/OfficerStats";
+import CampManagerStats from "../views/camp-manager/CampManagerStats";
+import DonorStats from "../views/donor/DonorStats";
 
 export const SECTION_PAGES = {
   admin: {
@@ -68,4 +70,6 @@ export const HOME_STATS = {
   admin: AdminStats,
   bank_manager: ManagerStats,
   medical_officer: OfficerStats,
+  camp_manager: CampManagerStats,
+  donor: DonorStats,
 };

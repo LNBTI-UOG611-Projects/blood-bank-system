@@ -149,3 +149,14 @@ export async function sendNotice(campId, message) {
   const { data } = await api.post("/camp_manager/sms_notices", { camp_id: campId, message });
   return toNotice(data.notice);
 }
+
+// ---------- Dashboard numbers ----------
+/** GET /camp_manager/dashboard */
+export async function getCampManagerDashboard() {
+  const { data } = await api.get("/camp_manager/dashboard");
+  return {
+    upcoming: data.upcoming, pendingApproval: data.pending_approval, drafts: data.drafts,
+    completed: data.completed, registeredDonors: data.registered_donors,
+    nextCamp: data.next_camp && { id: data.next_camp.id, name: data.next_camp.name, startsAt: data.next_camp.starts_at },
+  };
+}

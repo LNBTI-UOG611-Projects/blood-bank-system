@@ -135,3 +135,14 @@ export async function respondToMessage(id, response) {
   const { data } = await api.post(`/donor/sms_messages/${id}/respond`, { response });
   return toMessage(data.message);
 }
+
+// ---------- Dashboard numbers ----------
+/** GET /donor/dashboard */
+export async function getDonorDashboard() {
+  const { data } = await api.get("/donor/dashboard");
+  return {
+    profileCompleted: data.profile_completed, bloodGroup: data.blood_group,
+    totalDonations: data.total_donations, lastDonation: data.last_donation, nextEligible: data.next_eligible,
+    nextCamp: data.next_camp && { name: data.next_camp.name, startsAt: data.next_camp.starts_at },
+  };
+}
